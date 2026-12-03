@@ -1,8 +1,13 @@
+export type ProductFilterKey = 'saas' | 'fintech' | 'landing' | 'ecommerce' | 'ai' | 'consultoria';
+
 export interface Product {
   id: string;
+  filterKey: ProductFilterKey;
   cover?: string;
   /** Duas cores para a capa em gradiente (usada quando não há `cover`) */
   gradient: [string, string];
+  badge?: { pt: string; en: string };
+  delivery?: { pt: string; en: string };
   category: { pt: string; en: string };
   title: { pt: string; en: string };
   short: { pt: string; en: string };
@@ -17,12 +22,15 @@ export interface Product {
 export const products: Product[] = [
   {
     id: 'labs-email',
+    filterKey: 'saas',
     cover: '/products/labs-email.png',
-    gradient: ['#0f172a', '#10b981'],
-    category: { pt: 'Plataforma SaaS & E-mail Mkt', en: 'SaaS & Email Marketing' },
-    title: { pt: 'LABS EMAIL | Disparo de E-mails em Massa', en: 'LABS EMAIL | Bulk Email Platform' },
+    gradient: ['#2c3b4d', '#1b2632'],
+    badge: { pt: 'Mais pedido', en: 'Best seller' },
+    delivery: { pt: '3–6 semanas', en: '3–6 weeks' },
+    category: { pt: 'Plataforma SaaS', en: 'SaaS Platform' },
+    title: { pt: 'LABS EMAIL | Plataforma SaaS', en: 'LABS EMAIL | Bulk Email SaaS' },
     short: {
-      pt: 'Plataforma corporativa de envio de e-mails em massa com gestão de campanhas, upload de planilhas e métricas em tempo real.',
+      pt: 'Plataforma corporativa de envio de e-mails em massa com gestão de campanhas, planilhas e métricas em tempo real.',
       en: 'Enterprise bulk email dispatch platform with campaign management, spreadsheet imports, and real-time metrics.',
     },
     description: {
@@ -52,17 +60,20 @@ export const products: Product[] = [
       ],
     },
     stack: ['React', 'TypeScript', 'Node.js', 'SMTP / Email Gateway', 'Analytics', 'Segurança'],
+    price: { pt: 'Sob orçamento', en: 'Custom quote' },
     link: 'https://app.labsemail.com.br/',
   },
   {
     id: 'cartoes-bs',
+    filterKey: 'fintech',
     cover: '/products/cartoes-bs.png',
-    gradient: ['#00167a', '#2563eb'],
+    gradient: ['#2c3b4d', '#3e536b'],
+    delivery: { pt: '3–5 semanas', en: '3–5 weeks' },
     category: { pt: 'Fintech & Segurança', en: 'Fintech & Security' },
-    title: { pt: 'BS Seguros | Cadastro de Cartão Seguro', en: 'BS Seguros | Secure Card Registration' },
+    title: { pt: 'BS Seguros | Cadastro Seguro', en: 'BS Seguros | Secure Card Flow' },
     short: {
-      pt: 'Sistema seguro e tokenizado de cadastro e validação de cartões de crédito com criptografia e exclusão automática.',
-      en: 'Secure tokenized credit card registration and validation system with encryption and automated deletion.',
+      pt: 'Sistema seguro e tokenizado de cadastro e validação de cartões de crédito com criptografia e LGPD.',
+      en: 'Secure tokenized credit card registration and validation system with encryption and LGPD compliance.',
     },
     description: {
       pt: 'Aplicação web desenvolvida para a BS Seguros (parceria Porto Seguro) com foco em segurança de dados e conformidade estrita com a LGPD. O sistema realiza o cadastro seguro e tokenizado de dados de cartão de crédito com validação dinâmica em tempo real (bandeiras, algoritmo de Luhn), visualização interativa do cartão 3D e rotina programada de exclusão automática dos dados em até 48 horas.',
@@ -85,50 +96,57 @@ export const products: Product[] = [
       ],
     },
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Criptografia', 'LGPD'],
+    price: { pt: 'Sob orçamento', en: 'Custom quote' },
     link: 'https://cartoes.segurosbs.com.br/',
   },
   {
     id: 'paloma-mendes-saldanha',
+    filterKey: 'landing',
     cover: '/products/paloma-mendes.png',
-    gradient: ['#059669', '#34d399'],
-    category: { pt: 'Landing Page Jurídica', en: 'Legal Landing Page' },
-    title: { pt: 'Drª Paloma Mendes Saldanha', en: 'Dr. Paloma Mendes Saldanha' },
+    gradient: ['#a35139', '#7d3b28'],
+    badge: { pt: 'Entrega rápida', en: 'Fast delivery' },
+    delivery: { pt: '1–2 semanas', en: '1–2 weeks' },
+    category: { pt: 'Landing Page', en: 'Landing Page' },
+    title: { pt: 'Landing Page Institucional Premium', en: 'Premium Institutional Landing Page' },
     short: {
-      pt: 'Landing page institucional completa para advogada, professora e pesquisadora em Direito Digital e IA.',
-      en: 'Complete institutional landing page for digital law attorney, professor, and AI researcher.',
+      pt: 'Site institucional sob medida para especialistas e empresas, focado em autoridade, SEO e conversão.',
+      en: 'Tailor-made institutional landing page for experts and companies, focused on authority, SEO, and conversion.',
     },
     description: {
-      pt: 'Desenvolvimento de landing page completa para a Drª Paloma Mendes Saldanha (Doutora e Mestre em Direito, especialista em Proteção de Dados, Ética e Inteligência Artificial). O projeto reúne seções de áreas de atuação, trajetória acadêmica, galeria de eventos e palestras, vitrine de livros e artigos publicados, integração com o projeto placamae.org_ e canais de contato direto.',
-      en: 'Full landing page development for Dr. Paloma Mendes Saldanha (Ph.D. and Master in Law, specialist in Data Protection, Ethics, and AI). The project includes practice areas, academic trajectory, event and lecture gallery, published books and articles showcase, placamae.org_ project integration, and direct contact channels.',
+      pt: 'Desenvolvimento de landing page completa (case Drª Paloma Mendes Saldanha — Doutora e Mestre em Direito, especialista em Proteção de Dados, Ética e IA). Reúne áreas de atuação, trajetória, galeria de eventos e palestras, vitrine de publicações e canais de contato direto.',
+      en: 'Full landing page development (case Dr. Paloma Mendes Saldanha — Ph.D. in Law, Data Protection & AI specialist). Includes practice areas, trajectory, events gallery, publications showcase, and direct contact channels.',
     },
     features: {
       pt: [
         'Design responsivo e institucional premium',
-        'Apresentação de áreas de atuação e bio acadêmica',
-        'Vitrine de livros e artigos científicos publicados',
+        'Apresentação de áreas de atuação e bio profissional',
+        'Vitrine de publicações, artigos ou portfólio',
         'Galeria de eventos, palestras e premiações',
-        'Integração direta com WhatsApp e formulário de contato',
+        'SEO otimizado, alta performance e formulário integrado',
       ],
       en: [
         'Responsive and premium institutional design',
-        'Practice areas and academic biography showcase',
-        'Published books and scientific articles showcase',
+        'Practice areas and professional biography showcase',
+        'Publications, articles, or portfolio showcase',
         'Events, lectures, and awards gallery',
-        'Direct WhatsApp and contact form integration',
+        'Optimized SEO, high performance, and integrated contact form',
       ],
     },
     stack: ['React', 'TypeScript', 'SEO Otimizado', 'Mobile First', 'Design System'],
+    price: { pt: 'Sob orçamento', en: 'Custom quote' },
     link: 'https://www.palomamendesaldanha.com/',
   },
   {
     id: 'basicourbano',
+    filterKey: 'ecommerce',
     cover: '/products/basico-urbano.png',
-    gradient: ['#10b981', '#047857'],
-    category: { pt: 'E-commerce & Gateway', en: 'E-commerce & Gateway' },
-    title: { pt: 'Básico Urbano | Moda & E-commerce', en: 'Básico Urbano | Fashion E-commerce' },
+    gradient: ['#2c3b4d', '#a35139'],
+    delivery: { pt: '2–4 semanas', en: '2–4 weeks' },
+    category: { pt: 'E-commerce', en: 'E-commerce' },
+    title: { pt: 'Básico Urbano | Loja Virtual Completa', en: 'Básico Urbano | Full Online Store' },
     short: {
-      pt: 'Loja virtual de moda feminina com catálogo de variações, cálculo de frete e múltiplos gateways de pagamento.',
-      en: 'Fashion e-commerce store with product variations, dynamic shipping, and payment gateways.',
+      pt: 'Loja virtual com catálogo de variações, cálculo de frete em tempo real e checkout com PIX e cartão.',
+      en: 'Online store with product variations, real-time shipping calculation, and PIX/card checkout.',
     },
     description: {
       pt: 'Desenvolvimento e estruturação de loja virtual moderna e responsiva para a marca Básico Urbano. A plataforma conta com catálogo dinâmico de moda com variações (tamanhos e cores), carrinho de compras interativo, cálculo de frete em tempo real e integração com gateway de pagamento seguro para recebimento via PIX, boleto e cartão de crédito.',
@@ -145,13 +163,81 @@ export const products: Product[] = [
       en: [
         'Dynamic product catalog with variations (size/color)',
         'Integrated payment gateway (PIX, Card, and Bank slip)',
-        'Real-time shipping calculation and order tracking',
+        'Real-time shipping calculation and tracking',
         'Checkout optimized for high conversion rates',
         'Smooth mobile-first and desktop shopping experience',
       ],
     },
     stack: ['E-commerce', 'Payment Gateway', 'API de Frete', 'JavaScript', 'Checkout Seguro'],
+    price: { pt: 'Sob orçamento', en: 'Custom quote' },
     link: 'https://www.basicourbano.com.br/',
+  },
+  {
+    id: 'ai-agents-mcp',
+    filterKey: 'ai',
+    gradient: ['#2c3b4d', '#a35139'],
+    badge: { pt: 'Destaque IA', en: 'AI Featured' },
+    delivery: { pt: '2–4 semanas', en: '2–4 weeks' },
+    category: { pt: 'IA & Agentes', en: 'AI & Agents' },
+    title: { pt: 'Agentes de IA, RAG & Automação MCP', en: 'AI Agents, RAG & MCP Automation' },
+    short: {
+      pt: 'Assistentes inteligentes, fluxos com RAG, servidores MCP e agentes autônomos integrados ao seu negócio.',
+      en: 'Intelligent assistants, RAG pipelines, MCP servers, and autonomous agents integrated with your business.',
+    },
+    description: {
+      pt: 'Arquitetura e desenvolvimento sob medida de soluções com Inteligência Artificial Generativa: agentes autônomos com Mastra/SDKs oficiais, servidores MCP conectados aos seus dados internos, pipelines de RAG para busca inteligente em documentos e automação de processos operacionais.',
+      en: 'Custom Generative AI engineering: autonomous agents with Mastra/official SDKs, MCP servers connected to internal systems, RAG pipelines for smart document retrieval, and workflow automation.',
+    },
+    features: {
+      pt: [
+        'Agentes autônomos conectados às ferramentas da empresa',
+        'Servidores MCP (Tools, Resources e Prompts) sob medida',
+        'Pipelines de RAG com busca semântica na base interna',
+        'Context Engineering, Rules e Skills para alta precisão',
+        'Integração com Gemini, Claude, OpenAI e APIs existentes',
+      ],
+      en: [
+        'Autonomous agents connected to company tools',
+        'Custom MCP Servers (Tools, Resources, and Prompts)',
+        'RAG pipelines with semantic search over internal docs',
+        'Context Engineering, Rules, and Skills for high precision',
+        'Integration with Gemini, Claude, OpenAI, and existing APIs',
+      ],
+    },
+    stack: ['AI Agents', 'MCPs', 'RAG', 'Mastra', 'TypeScript', 'NestJS'],
+    price: { pt: 'Sob orçamento', en: 'Custom quote' },
+  },
+  {
+    id: 'consultoria-tech',
+    filterKey: 'consultoria',
+    gradient: ['#3b4d61', '#2c3b4d'],
+    delivery: { pt: 'Sessão ou sprint', en: 'Session or sprint' },
+    category: { pt: 'Consultoria', en: 'Consulting' },
+    title: { pt: 'Consultoria de Arquitetura & IA', en: 'Architecture & AI Consulting' },
+    short: {
+      pt: 'Diagnóstico técnico, revisão de arquitetura Full Stack e plano prático de adoção de IA para times.',
+      en: 'Technical assessment, Full Stack architecture review, and practical AI adoption roadmap for teams.',
+    },
+    description: {
+      pt: 'Consultoria técnica focada em destravar gargalos de arquitetura, performance front-end/back-end e adoção prática de IA Generativa no fluxo de engenharia (Spec-Driven Development, Rules, Skills e governança de código).',
+      en: 'Technical consulting focused on resolving architecture bottlenecks, front-end/back-end performance, and practical Generative AI adoption in engineering workflows (Spec-Driven Development, Rules, Skills, and code governance).',
+    },
+    features: {
+      pt: [
+        'Auditoria de arquitetura (React, Next.js, NestJS, Micro Frontends)',
+        'Plano prático de adoção de IA no time de engenharia',
+        'Definição de Rules, Skills, MCPs e padrões de código',
+        'Mentoria técnica para squads e lideranças',
+      ],
+      en: [
+        'Architecture audit (React, Next.js, NestJS, Micro Frontends)',
+        'Practical AI adoption roadmap for engineering teams',
+        'Setup of Rules, Skills, MCPs, and code standards',
+        'Technical mentoring for squads and tech leads',
+      ],
+    },
+    stack: ['Arquitetura', 'Spec-Driven Dev', 'Code Review', 'IA em Times'],
+    price: { pt: 'Sob orçamento', en: 'Custom quote' },
   },
 ];
 

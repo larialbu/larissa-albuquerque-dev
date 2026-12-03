@@ -1,7 +1,7 @@
 import type { UI } from '../../ui';
 import { Icon } from '../atoms/Icons';
 
-export type PortfolioTab = 'core' | 'produtos' | 'comunidades' | 'embaixadorias' | 'mediakit';
+export type PortfolioTab = 'core' | 'produtos' | 'comunidades' | 'mediakit' | 'galeria' | 'projetos';
 
 interface ViewSelectorProps {
   u: UI;
@@ -26,18 +26,18 @@ export function ViewSelector({ u, activeTab, onChangeTab }: ViewSelectorProps) {
       badge: 'Liderança',
     },
     {
-      id: 'embaixadorias' as PortfolioTab,
-      label: u.tab_ambassador,
-      desc: u.tab_ambassador_desc,
-      icon: Icon.star,
-      badge: 'Open Source',
-    },
-    {
       id: 'mediakit' as PortfolioTab,
       label: u.tab_mediakit,
       desc: u.tab_mediakit_desc,
       icon: Icon.megaphone,
       badge: 'Publi',
+    },
+    {
+      id: 'galeria' as PortfolioTab,
+      label: u.tab_gallery,
+      desc: u.tab_gallery_desc,
+      icon: Icon.star,
+      badge: '2021–2026',
     },
   ];
 

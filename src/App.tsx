@@ -5,8 +5,9 @@ import { Nav } from './components/organisms/Nav';
 import type { PortfolioTab } from './components/molecules/ViewSelector';
 import { CoreProfissionalView } from './components/views/CoreProfissionalView';
 import { ComunidadesLiderancaView } from './components/views/ComunidadesLiderancaView';
-import { EmbaixadoriasOpenSourceView } from './components/views/EmbaixadoriasOpenSourceView';
 import { ParceriasMediaKitView } from './components/views/ParceriasMediaKitView';
+import { GaleriaAnosView } from './components/views/GaleriaAnosView';
+import { SkillsRoadmapProjetosView } from './components/views/SkillsRoadmapProjetosView';
 import { Produtos } from './components/sections/Produtos';
 import { Contato } from './components/sections/Contato';
 
@@ -20,11 +21,11 @@ function getInitialTab(): PortfolioTab {
   if (hash === 'comunidades' || hash === 'lideranca' || hash === 'participacao') {
     return 'comunidades';
   }
-  if (hash === 'embaixadorias' || hash === 'opensource' || hash === 'open-source') {
-    return 'embaixadorias';
-  }
-  if (hash === 'mediakit' || hash === 'publi' || hash === 'parcerias') {
+  if (hash === 'embaixadorias' || hash === 'opensource' || hash === 'open-source' || hash === 'mediakit' || hash === 'publi' || hash === 'parcerias') {
     return 'mediakit';
+  }
+  if (hash === 'galeria' || hash === 'anos' || hash === 'gallery') {
+    return 'galeria';
   }
   return 'core';
 }
@@ -116,14 +117,19 @@ function App() {
           <ComunidadesLiderancaView t={t} u={u} lang={lang} />
         )}
 
-        {/* Visão 3: Embaixadorias & Open Source */}
-        {activeTab === 'embaixadorias' && (
-          <EmbaixadoriasOpenSourceView t={t} u={u} lang={lang} />
+        {/* Visão 4: Embaixadorias, Parcerias & Media Kit (Unificada) */}
+        {activeTab === 'mediakit' && (
+          <ParceriasMediaKitView t={t} u={u} lang={lang} />
         )}
 
-        {/* Visão 4: Parcerias & Media Kit (NOVO) */}
-        {activeTab === 'mediakit' && (
-          <ParceriasMediaKitView u={u} lang={lang} />
+        {/* Visão 5: Galeria dos Anos (2021 — 2026) */}
+        {activeTab === 'galeria' && (
+          <GaleriaAnosView lang={lang} />
+        )}
+
+        {/* Visão 6: Skills, Roadmaps, Projetos Pessoais & Open Source */}
+        {activeTab === 'projetos' && (
+          <SkillsRoadmapProjetosView t={t} u={u} lang={lang} />
         )}
 
         {/* Seção de Contato Universal */}

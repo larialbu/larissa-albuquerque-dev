@@ -67,52 +67,50 @@ export function Parcerias({ t, u, lang = 'pt' }: ParceriasProps) {
   };
 
   return (
-    <section id="parcerias" className="section" style={{ paddingBottom: 20 }}>
-      <div className="container">
-        <div className="glass partners-full-wrap reveal">
-          <div className="section-head" style={{ marginBottom: 24 }}>
-            <div>
-              <span className="eyebrow">{u.partners_title}</span>
-              <h2 className="section-title">
-                <span className="grad-text">{isPt ? 'Parcerias & Cupons' : 'Partners & Coupons'}</span>
-              </h2>
-              <p style={{ marginTop: 8, maxWidth: 580 }}>
-                {isPt
-                  ? 'Aproveite descontos e benefícios exclusivos para ferramentas de tecnologia, cursos, livros e hospedagem com meus cupons de embaixadora.'
-                  : 'Enjoy exclusive discounts and benefits for dev tools, courses, books, and hosting using my official ambassador coupons.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="partners-five-grid">
-            {partners.map((p) => (
-              <article key={p.id} className="partner-mini-card">
-                <div className="partner-mini-head">
-                  <span className="partner-name">{p.name}</span>
-                  {p.coupon && (
-                    <button
-                      className="coupon"
-                      onClick={() => copy(p.coupon!)}
-                      id={`coupon-${p.id}`}
-                      title={u.copy}
-                    >
-                      {copied === p.coupon ? u.copied : p.coupon} {Icon.copy}
-                    </button>
-                  )}
-                </div>
-                <h4 style={{ fontSize: '.92rem', margin: '4px 0 2px', color: 'var(--text)', fontWeight: 600 }}>{p.title}</h4>
-                <p style={{ fontSize: '.82rem', color: 'var(--muted)', margin: 0, lineHeight: 1.5 }}>{p.desc}</p>
-                <div style={{ marginTop: 8 }}>
-                  <a className="btn btn-ghost btn-sm" href={p.link} target="_blank" rel="noreferrer" id={`partner-${p.id}`}>
-                    {p.btn} {Icon.arrow}
-                  </a>
-                </div>
-              </article>
-            ))}
+    <div id="parcerias" className="partners-embedded-block reveal in">
+      <div className="glass partners-full-wrap">
+        <div className="section-head" style={{ marginBottom: 24 }}>
+          <div>
+            <h2 className="section-title">
+              {isPt ? 'Cupons & Descontos Exclusivos' : 'Exclusive Coupons & Discounts'}
+            </h2>
+            <p style={{ marginTop: 8, maxWidth: 580 }}>
+              {isPt
+                ? 'Aproveite benefícios exclusivos em cursos, hospedagem, livros e moda dev usando meus cupons de embaixadora.'
+                : 'Enjoy exclusive discounts on dev tools, courses, books, and hosting using my official ambassador coupons.'}
+            </p>
           </div>
         </div>
+
+        <div className="partners-five-grid">
+          {partners.map((p) => (
+            <article key={p.id} className="partner-mini-card">
+              <div className="partner-mini-head">
+                <span className="partner-name">{p.name}</span>
+                {p.coupon && (
+                  <button
+                    type="button"
+                    className="coupon"
+                    onClick={() => copy(p.coupon!)}
+                    id={`coupon-${p.id}`}
+                    title={u.copy}
+                  >
+                    {copied === p.coupon ? u.copied : p.coupon} {Icon.copy}
+                  </button>
+                )}
+              </div>
+              <h4 style={{ fontSize: '.96rem', margin: '4px 0 2px', color: 'var(--blue-fantastic)', fontWeight: 700 }}>{p.title}</h4>
+              <p style={{ fontSize: '.84rem', color: 'var(--muted)', margin: 0, lineHeight: 1.55, flex: 1 }}>{p.desc}</p>
+              <div style={{ marginTop: 10 }}>
+                <a className="btn btn-ghost btn-sm" href={p.link} target="_blank" rel="noreferrer" id={`partner-${p.id}`}>
+                  {p.btn} {Icon.arrow}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
 

@@ -19,12 +19,13 @@ export function Nav({
   onSelectTab,
   onContactClick,
 }: NavProps) {
-  const options: { id: PortfolioTab; label: string }[] = [
+  const options: { id: PortfolioTab; label: string; disabled?: boolean }[] = [
     { id: 'core', label: u.nav_about_me },
     { id: 'produtos', label: u.nav_products },
     { id: 'comunidades', label: u.tab_community },
-    { id: 'embaixadorias', label: u.tab_ambassador },
     { id: 'mediakit', label: u.tab_mediakit },
+    { id: 'galeria', label: u.tab_gallery },
+    { id: 'projetos', label: u.tab_projects, disabled: true },
   ];
 
   const currentOption = options.find((opt) => opt.id === activeTab) || options[0];
@@ -66,7 +67,7 @@ export function Nav({
           }}
         >
           {options.map((opt) => (
-            <option key={opt.id} value={opt.id}>
+            <option key={opt.id} value={opt.id} disabled={opt.disabled}>
               {opt.label}
             </option>
           ))}

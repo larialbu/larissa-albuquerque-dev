@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { TranslationSet } from '../../translations';
 import type { UI, Lang } from '../../ui';
 import { Icon } from '../atoms/Icons';
@@ -12,6 +12,7 @@ interface EmbaixadoriasOpenSourceViewProps {
 
 interface AmbassadorDetail {
   id: string;
+  icon: ReactNode;
   badge: string;
   role: string;
   brand: string;
@@ -20,19 +21,28 @@ interface AmbassadorDetail {
   impactTitle: string;
   impacts: string[];
   tags: string[];
-  link?: { label: string; href: string };
+  coupon?: string;
+  links?: { label: string; href: string }[];
 }
 
 export function EmbaixadoriasOpenSourceView({ t, u, lang }: EmbaixadoriasOpenSourceViewProps) {
   const [selectedDetail, setSelectedDetail] = useState<AmbassadorDetail | null>(null);
+  const [copiedCoupon, setCopiedCoupon] = useState<string | null>(null);
   const isPt = lang === 'pt';
+
+  const copyCoupon = (code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopiedCoupon(code);
+    setTimeout(() => setCopiedCoupon(null), 1800);
+  };
 
   const ambassadorItems: AmbassadorDetail[] = [
     {
       id: 'google',
+      icon: Icon.sparkles,
       badge: 'Google',
       brand: 'Google',
-      role: isPt ? 'Google Student Ambassador (2026)' : 'Google Student Ambassador (2026)',
+      role: 'Google Student Ambassador (2026)',
       title: t.proj_google_title,
       desc: t.proj_google_desc,
       impactTitle: t.proj_google_impact,
@@ -44,14 +54,15 @@ export function EmbaixadoriasOpenSourceView({ t, u, lang }: EmbaixadoriasOpenSou
           ? 'Capacitação prática em Gemini, Inteligência Artificial e ecossistema de APIs para estudantes.'
           : 'Hands-on training in Gemini, Artificial Intelligence, and developer APIs for students.',
       ],
-      tags: ['Google', 'Gemini AI', 'CIn-UFPE', 'Embaixadoria', 'Workshops'],
-      link: { label: 'Centro de Informática UFPE', href: 'https://www.cin.ufpe.br' },
+      tags: ['Google', 'Gemini AI', 'CIn-UFPE', 'Workshops'],
+      links: [{ label: 'Centro de Informática UFPE', href: 'https://www.cin.ufpe.br' }],
     },
     {
       id: 'alura',
+      icon: Icon.star,
       badge: 'Alura Stars',
       brand: 'Alura',
-      role: isPt ? 'Embaixadora & Criadora Técnica (Alura Stars)' : 'Ambassador & Tech Creator (Alura Stars)',
+      role: isPt ? 'Embaixadora & Criadora Técnica' : 'Ambassador & Tech Creator',
       title: t.proj_alura_title,
       desc: t.proj_alura_desc,
       impactTitle: t.proj_alura_impact,
@@ -62,14 +73,16 @@ export function EmbaixadoriasOpenSourceView({ t, u, lang }: EmbaixadoriasOpenSou
           ? 'Divulgação de cursos, lives técnicas e mentoria de novos alunos na comunidade Alura.'
           : 'Spreading tech courses, technical livestreams, and onboarding new developers in Alura.',
         isPt
-          ? 'Cupom exclusivo STAR_LARI para democratizar o acesso à educação em programação.'
-          : 'Exclusive discount coupon STAR_LARI to make tech education accessible.',
+          ? 'Cupom exclusivo star_lari para democratizar o acesso à educação em programação.'
+          : 'Exclusive discount coupon star_lari to make tech education accessible.',
       ],
-      tags: ['Alura', 'Alura Stars', 'Educação Tech', 'Comunidade Dev', 'Mentoria'],
-      link: { label: 'Indicação Alura Stars', href: 'https://www.alura.com.br/indique-e-ganhe/larissaamca' },
+      tags: ['Alura Stars', 'Educação Tech', 'Mentoria'],
+      coupon: 'star_lari',
+      links: [{ label: 'Indicação Alura Stars', href: 'https://www.alura.com.br/indique-e-ganhe/larissaamca' }],
     },
     {
       id: 'hostgator',
+      icon: Icon.monitor,
       badge: 'HostGator',
       brand: 'HostGator',
       role: isPt ? 'Embaixadora Oficial HostGator' : 'Official HostGator Ambassador',
@@ -84,26 +97,31 @@ export function EmbaixadoriasOpenSourceView({ t, u, lang }: EmbaixadoriasOpenSou
           ? 'Cupom oficial LARIDEV oferecendo até 60% de desconto em hospedagem e infraestrutura.'
           : 'Official LARIDEV coupon delivering up to 60% off web hosting and cloud infrastructure.',
       ],
-      tags: ['HostGator', 'HostGator AllPass', 'Infraestrutura Cloud', 'Deploy', 'IA'],
-      link: { label: 'Portal HostGator AllPass', href: 'https://www.hostgator.com.br/allpass' },
+      tags: ['HostGator AllPass', 'Cloud', 'Deploy', 'IA'],
+      coupon: 'LARIDEV',
+      links: [{ label: 'Portal HostGator AllPass', href: 'https://www.hostgator.com.br/allpass' }],
     },
     {
-      id: 'laridev-opensource',
-      badge: isPt ? 'Ecossistema' : 'Ecosystem',
-      brand: '@laridev/br',
+      id: 'lari-devcode',
+      icon: Icon.instagram,
+      badge: '@lari.devcode',
+      brand: '@lari.devcode',
       role: isPt ? 'Criadora de Conteúdo & Comunidade' : 'Content Creator & Community',
-      title: isPt ? 'Ecossistema @laridev/br & Projetos' : '@laridev/br Ecosystem & Projects',
+      title: isPt ? 'Ecossistema @lari.devcode' : '@lari.devcode Ecosystem',
       desc: isPt
-        ? 'Iniciativa focada em disseminar conhecimento prático, criar repositórios de referência para desenvolvedores, fornecer templates arquiteturais de alto padrão (React, Next.js, APIs em Node e automações com IA) e compartilhar boas práticas com a comunidade.'
-        : 'Dedicated initiative focused on tech education, high-grade starter templates (React, Next.js, Node.js APIs, and AI automations), developer resources, and practical projects shared with the community.',
+        ? 'Produção de conteúdo técnico, carreira em engenharia de software, IA aplicada e projetos open source compartilhados com mais de 500k de alcance na comunidade tech.'
+        : 'Technical content creation, software engineering career guidance, applied AI, and open-source projects reaching 500k+ developers.',
       impactTitle: isPt ? 'Destaques e Iniciativas' : 'Highlights & Initiatives',
       impacts: [
-        isPt ? 'Repositórios públicos no GitHub com foco em boas práticas e acessibilidade' : 'Public GitHub repositories featuring clean code and accessibility',
-        isPt ? 'Templates prontos com TypeScript, micro frontends e integração com APIs de IA' : 'Ready-to-use templates with TypeScript, micro frontends, and AI integrations',
-        isPt ? 'Comunidade engajada com mais de 500k de alcance aprendendo desenvolvimento' : 'Engaged community with 500k+ reach learning software engineering',
+        isPt ? 'Conteúdo prático sobre Engenharia de Software, IA Generativa e rotina dev no Instagram @lari.devcode' : 'Practical content on Software Engineering, Generative AI, and dev life on Instagram @lari.devcode',
+        isPt ? 'Repositórios públicos no GitHub com boas práticas, TypeScript e integração com IA' : 'Public GitHub repositories with clean code, TypeScript, and AI integrations',
+        isPt ? 'Comunidade engajada com mais de 500k de alcance impulsionando mulheres e novos talentos na tecnologia' : 'Engaged community with 500k+ reach empowering women and new tech talent',
       ],
-      tags: ['Comunidade', 'GitHub', '@laridev/br', 'TypeScript', 'Tech'],
-      link: { label: 'GitHub @larialbu', href: 'https://github.com/larialbu' },
+      tags: ['@lari.devcode', 'Conteúdo Tech', 'GitHub', 'IA'],
+      links: [
+        { label: 'Instagram @lari.devcode', href: 'https://www.instagram.com/lari.devcode' },
+        { label: 'GitHub', href: 'https://github.com/larissa-albuquerque' },
+      ],
     },
   ];
 
@@ -113,48 +131,58 @@ export function EmbaixadoriasOpenSourceView({ t, u, lang }: EmbaixadoriasOpenSou
         <div className="container">
           <div className="section-head reveal in">
             <div>
-              <span className="eyebrow">{u.tab_ambassador}</span>
               <h2 className="section-title">
                 {isPt ? 'Embaixadorias Globais & Atuação Oficial' : 'Global Ambassadorships & Official Roles'}
               </h2>
-              <p style={{ marginTop: 8, maxWidth: 680 }}>
+              <p className="section-sub" style={{ maxWidth: 660 }}>
                 {isPt
-                  ? 'Representação oficial de grandes empresas de tecnologia (Google, Alura, HostGator) combinada com iniciativas de capacitação e produção técnica sob o ecossistema @laridev/br.'
-                  : 'Official representation of leading tech brands (Google, Alura, HostGator) combined with developer education under the @laridev/br ecosystem.'}
+                  ? 'Representação oficial de grandes marcas de tecnologia (Google, Alura e HostGator) e produção técnica no ecossistema @lari.devcode.'
+                  : 'Official representation of leading tech brands (Google, Alura, and HostGator) and technical content under @lari.devcode.'}
               </p>
             </div>
           </div>
 
-          <div className="grid grid-2">
+          <div className="trajetoria-dual-grid">
             {ambassadorItems.map((item) => (
-              <article
+              <button
+                type="button"
                 key={item.id}
                 id={`card-ambassador-${item.id}`}
-                className="glass spot clickable card reveal in"
+                className="trajetoria-dual-card amb-card reveal in"
                 onClick={() => setSelectedDetail(item)}
               >
-                <div className="card-meta">
-                  <span className="chip mint">{item.badge}</span>
-                  <span className="hub-hint">{u.details}</span>
-                </div>
-                <h3 style={{ marginTop: 10, marginBottom: 4 }}>{item.title}</h3>
-                <span className="mono" style={{ color: 'var(--accent-olive)', fontSize: '.84rem', fontWeight: 600 }}>
-                  {item.role}
-                </span>
-                <p className="clamp" style={{ marginTop: 10 }}>
-                  {item.desc}
-                </p>
-                <div className="tags" style={{ marginTop: 12 }}>
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="tag">{tag}</span>
-                  ))}
-                </div>
-                <div className="card-foot" style={{ marginTop: 'auto', paddingTop: 16 }}>
-                  <span className="more">
-                    {u.details} {Icon.arrow}
+                <div className="trajetoria-dual-head">
+                  <div className="trajetoria-dual-title-group">
+                    <span className="trajetoria-dual-icon" aria-hidden="true">
+                      {item.icon}
+                    </span>
+                    <div className="amb-card-head-text">
+                      <span className="amb-card-brand mono">{item.badge}</span>
+                      <h3 className="trajetoria-dual-title">{item.title}</h3>
+                    </div>
+                  </div>
+                  <span className="trajetoria-dual-open-icon" aria-hidden="true">
+                    {Icon.external}
                   </span>
                 </div>
-              </article>
+
+                <span className="amb-card-role">{item.role}</span>
+
+                <p className="trajetoria-dual-desc clamp">{item.desc}</p>
+
+                <div className="tags">
+                  {item.tags.slice(0, 3).map((tag) => (
+                    <span key={tag} className="tag tag-sm mono">{tag}</span>
+                  ))}
+                </div>
+
+                <div className="trajetoria-dual-footer">
+                  <span className="trajetoria-dual-cta-pill">
+                    <span>{isPt ? 'Ver atuação' : 'View details'}</span>
+                    <span className="arrow-shift" aria-hidden="true">{Icon.arrow}</span>
+                  </span>
+                </div>
+              </button>
             ))}
           </div>
         </div>
@@ -164,35 +192,54 @@ export function EmbaixadoriasOpenSourceView({ t, u, lang }: EmbaixadoriasOpenSou
       <Modal
         open={!!selectedDetail}
         onClose={() => setSelectedDetail(null)}
+        wide
         label={selectedDetail?.title}
       >
         {selectedDetail && (
-          <div className="modal-inner">
-            <span className="chip mint">{selectedDetail.badge}</span>
-            <h2 style={{ marginTop: 8 }}>{selectedDetail.title}</h2>
-            <span className="mono" style={{ color: 'var(--accent-olive)', fontWeight: 600 }}>
-              {selectedDetail.role}
-            </span>
+          <div className="modal-inner modal-trajetoria-inner">
+            <div className="modal-trajetoria-head">
+              <h2>{selectedDetail.title}</h2>
+              <span className="mono" style={{ color: 'var(--truffle-trouble)', fontSize: '0.86rem', fontWeight: 600 }}>
+                {selectedDetail.role} · {selectedDetail.brand}
+              </span>
+            </div>
+
             <div className="divider" />
-            <p style={{ lineHeight: 1.65 }}>{selectedDetail.desc}</p>
-            <span className="modal-label" style={{ marginTop: 16 }}>{selectedDetail.impactTitle}</span>
+
+            <p style={{ lineHeight: 1.65, color: 'var(--muted)', margin: 0 }}>{selectedDetail.desc}</p>
+
+            <span className="modal-label" style={{ marginTop: 8 }}>{selectedDetail.impactTitle}</span>
             <ul className="modal-list">
               {selectedDetail.impacts.map((impact, i) => (
                 <li key={i}>{impact}</li>
               ))}
             </ul>
-            {selectedDetail.link && (
-              <div className="modal-actions" style={{ marginTop: 24 }}>
+
+            <div className="modal-actions" style={{ marginTop: 14, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+              {selectedDetail.links?.map((link) => (
                 <a
-                  href={selectedDetail.link.href}
+                  key={link.label}
+                  href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-yudi-primary"
                 >
-                  {Icon.external} {selectedDetail.link.label}
+                  {Icon.external} {link.label}
                 </a>
-              </div>
-            )}
+              ))}
+              {selectedDetail.coupon && (
+                <button
+                  type="button"
+                  className="coupon"
+                  onClick={() => copyCoupon(selectedDetail.coupon!)}
+                  title={u.copy}
+                  style={{ padding: '10px 16px', fontSize: '0.84rem' }}
+                >
+                  {isPt ? 'Cupom:' : 'Coupon:'}{' '}
+                  {copiedCoupon === selectedDetail.coupon ? u.copied : selectedDetail.coupon} {Icon.copy}
+                </button>
+              )}
+            </div>
           </div>
         )}
       </Modal>

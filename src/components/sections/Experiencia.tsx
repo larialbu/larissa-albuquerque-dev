@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import type { TranslationSet } from '../../translations';
 import type { UI, Lang } from '../../ui';
+import { Icon } from '../atoms/Icons';
+import { Modal } from '../organisms/Modal';
 
 interface ExperienciaProps {
   t: TranslationSet;
@@ -7,8 +10,17 @@ interface ExperienciaProps {
   lang?: Lang;
 }
 
-export function Experiencia({ t, u, lang = 'pt' }: ExperienciaProps) {
+function calculateDevYears() {
+  const today = new Date();
+  let years = today.getFullYear() - 2022;
+  if (today.getMonth() < 1) years--;
+  return Math.max(1, years);
+}
+
+export function Experiencia({ t, lang = 'pt' }: ExperienciaProps) {
   const isPt = lang === 'pt';
+  const [isOpen, setIsOpen] = useState(false);
+  const devYears = calculateDevYears();
 
   const items = [
     {
@@ -77,62 +89,94 @@ export function Experiencia({ t, u, lang = 'pt' }: ExperienciaProps) {
   ];
 
   return (
-    <section id="experiencia" className="section" style={{ paddingTop: 20 }}>
-      <div className="container">
-        <div className="section-head reveal in">
-          <div>
-            <span className="eyebrow">{u.experience_eyebrow}</span>
-            <h2 className="section-title">{t.exp_h1}</h2>
-            <p style={{ marginTop: 8, maxWidth: 660 }}>
-              {isPt
-                ? 'Trajetória completa com 7 empresas de grande porte, liderança técnica, inteligência artificial e atuação Full Stack.'
-                : 'Complete career timeline across 7 prominent companies, technical leadership, artificial intelligence, and Full Stack engineering.'}
-            </p>
+    <>
+      <button
+        type="button"
+        id="card-experiencia"
+        className="trajetoria-dual-card reveal in"
+        onClick={() => setIsOpen(true)}
+      >
+        <div className="trajetoria-dual-head">
+          <div className="trajetoria-dual-title-group">
+            <span className="trajetoria-dual-icon" aria-hidden="true">
+              {Icon.briefcase}
+            </span>
+            <h3 className="trajetoria-dual-title">{t.exp_h1}</h3>
           </div>
+          <span className="trajetoria-dual-open-icon" aria-hidden="true">
+            {Icon.external}
+          </span>
         </div>
 
-        {/* Linha do Tempo Aberta e Elegante (Conforme solicitado) */}
-        <div className="career-timeline modal-timeline reveal in">
-          {items.map((it) => (
-            <div
-              key={it.id}
-              className={`career-timeline-item modal-timeline-item ${it.current ? 'current' : ''}`}
-            >
-              <div className="career-timeline-dot modal-timeline-dot" />
-              <div className="career-timeline-content modal-timeline-content">
-                <div className="career-timeline-header modal-timeline-header">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                    <span className={`chip ${it.current ? 'mint' : ''}`}>
-                      {it.current ? '● ' : ''}
-                      {it.date}
-                    </span>
-                    {it.current && (
-                      <span className="timeline-badge-current">
-                        {isPt ? 'Posição Atual' : 'Current Role'}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="career-item-title modal-item-title">{it.company}</h3>
-                  <span className="career-item-role modal-item-role">{it.role}</span>
-                </div>
-                <div
-                  className="career-item-desc modal-item-desc"
-                  dangerouslySetInnerHTML={{ __html: it.desc }}
-                />
-                {it.tags && it.tags.length > 0 && (
-                  <div className="tags career-tags" style={{ marginTop: 14 }}>
-                    {it.tags.map((tg) => (
-                      <span key={tg} className="tag tag-sm">
-                        {tg}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+        <p className="trajetoria-dual-desc">
+          {isPt
+            ? `${devYears}+ anos atuando em Engenharia Full Stack, IA Generativa e liderança técnica em grandes empresas.`
+            : `${devYears}+ years in Full Stack Engineering, Generative AI, and technical leadership across 7 companies.`}
+        </p>
+
+        <div className="trajetoria-dual-footer">
+          <span className="trajetoria-dual-cta-pill">
+            <span>{isPt ? 'Ver linha do tempo' : 'View timeline'}</span>
+            <span className="arrow-shift" aria-hidden="true">{Icon.arrow}</span>
+          </span>
         </div>
-      </div>
-    </section>
+      </button>
+
+      <Modal open={isOpen} onClose={() => setIsOpen(false)} wide label={t.exp_h1}>
+        <div className="modal-inner modal-trajetoria-inner">
+          <div className="modal-trajetoria-head">
+            <h2>{t.exp_h1}</h2>
+            <p className="modal-trajetoria-sub">
+              {isPt
+                ? 'Trajetória completa em Engenharia Full Stack, Inteligência Artificial e liderança técnica.'
+                : 'Complete career timeline in Full Stack Engineering, Artificial Intelligence, and technical leadership.'}
+            </p>
+          </div>
+
+          <div className="divider" />
+
+          <div className="career-timeline in-modal">
+            {items.map((it) => (
+              <div
+                key={it.id}
+                className={`career-timeline-item ${it.current ? 'current' : ''}`}
+              >
+                <div className="career-timeline-dot" />
+                <div className="career-timeline-content">
+                  <div className="career-timeline-header">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                      <span className={`chip ${it.current ? 'mint' : ''}`}>
+                        {it.current ? '● ' : ''}
+                        {it.date}
+                      </span>
+                      {it.current && (
+                        <span className="timeline-badge-current">
+                          {isPt ? 'Posição Atual' : 'Current Role'}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="career-item-title">{it.company}</h3>
+                    <span className="career-item-role">{it.role}</span>
+                  </div>
+                  <div
+                    className="career-item-desc"
+                    dangerouslySetInnerHTML={{ __html: it.desc }}
+                  />
+                  {it.tags && it.tags.length > 0 && (
+                    <div className="tags career-tags" style={{ marginTop: 14 }}>
+                      {it.tags.map((tg) => (
+                        <span key={tg} className="tag tag-sm">
+                          {tg}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Modal>
+    </>
   );
 }
