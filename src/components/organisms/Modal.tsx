@@ -14,9 +14,11 @@ export function Modal({ open, onClose, children, wide, label }: ModalProps) {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('modal-open');
     document.body.classList.add('modal-open');
     return () => {
       document.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('modal-open');
       document.body.classList.remove('modal-open');
     };
   }, [open, onClose]);

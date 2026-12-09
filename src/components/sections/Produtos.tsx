@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { UI, Lang } from '../../ui';
 import { products, type Product, type ProductFilterKey } from '../../data/products';
@@ -99,6 +99,16 @@ export function Produtos({ u, lang }: ProdutosProps) {
   const [clientNotes, setClientNotes] = useState('');
   const [orderCode, setOrderCode] = useState('');
   const [copiedSummary, setCopiedSummary] = useState(false);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+    return () => {
+      document.documentElement.classList.remove('modal-open');
+      document.body.classList.remove('modal-open');
+    };
+  }, [drawerOpen]);
 
   const selected = products.find((p) => p.id === openId);
   const cartItems = products.filter((p) => cartIds.includes(p.id));

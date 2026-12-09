@@ -1170,11 +1170,18 @@ body {
 /* ==========================================================================
    6. ALL MODALS & POPUPS — SPACE AGE INSTRUMENT DECK (ZERO LEGACY BLEED)
    ========================================================================== */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
 .modal-backdrop {
   background: rgba(17, 19, 24, 0.6) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
   padding: 20px !important;
+  overscroll-behavior: contain !important;
 }
 
 .modal {
@@ -1262,6 +1269,9 @@ body {
 .modal-scroll-area {
   overflow-y: auto;
   flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
 }
 
@@ -1752,6 +1762,14 @@ body {
   border-color: var(--marigold) !important;
   color: var(--ink) !important;
   box-shadow: none !important;
+}
+
+.store-drawer-backdrop {
+  overscroll-behavior: contain !important;
+}
+
+.store-drawer-body {
+  overscroll-behavior: contain !important;
 }
 
 .store-drawer {
