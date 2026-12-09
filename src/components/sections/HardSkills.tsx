@@ -443,6 +443,12 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
               {Icon.external}
             </span>
           </div>
+
+          <svg className="bento-kinetic-geo geo-skills" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+            <circle cx="130" cy="60" r="48" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
+            <circle cx="130" cy="60" r="24" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="82" cy="60" r="5.5" fill="#FFD23F" />
+          </svg>
         </button>
       )}
 
@@ -463,7 +469,7 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
           </div>
 
           <div className="roadmap-container fade-in">
-            {/* Switch de Trilha estilo Yudi Ganeko */}
+            {/* Switch de Trilha Space Age + Barra de Progresso da Trilha */}
             <div className="roadmap-switch-wrap reveal in">
               <nav className="roadmap-switch" aria-label="Trilhas do Roadmap">
                 <button
@@ -488,10 +494,29 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
                   {isPt ? 'Pesquisa (CIn/UFPE)' : 'Research (CIn/UFPE)'}
                 </button>
               </nav>
+
+              <div className="roadmap-track-meter mono" aria-hidden="true">
+                <span className="meter-label">
+                  {currentRoadmapPhases.filter((p) => p.status === 'done').length}/
+                  {currentRoadmapPhases.length} {isPt ? 'concluídas' : 'done'}
+                </span>
+                <span className="meter-bar">
+                  <span
+                    className="meter-fill"
+                    style={{
+                      width: `${Math.round(
+                        (currentRoadmapPhases.filter((p) => p.status === 'done').length /
+                          currentRoadmapPhases.length) *
+                          100
+                      )}%`,
+                    }}
+                  />
+                </span>
+              </div>
             </div>
 
-            {/* Cards das Fases do Roadmap abertos */}
-            <div className="roadmap-grid reveal in">
+            {/* Cards das Fases do Roadmap abertos com transição coreografada */}
+            <div className="roadmap-grid panel-morph" key={roadmapTrack}>
               {currentRoadmapPhases.map((phase) => (
                 <div
                   key={phase.id}
@@ -513,7 +538,11 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
                   <ul className="roadmap-card-list">
                     {phase.bullets[lang === 'en' ? 'en' : 'pt'].map((bullet) => (
                       <li key={bullet}>
-                        <span className="roadmap-check-icon">✓</span>
+                        <span className="roadmap-check-icon" aria-hidden="true">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -566,7 +595,7 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
             ))}
           </div>
 
-          <div className="modal-acad-card" key={current.id} role="tabpanel">
+          <div className="modal-acad-card panel-morph" key={current.id} role="tabpanel">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
               <h3>{current.label}</h3>
               <span className="chip" style={{ fontSize: '0.78rem' }}>

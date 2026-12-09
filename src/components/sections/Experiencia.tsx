@@ -114,12 +114,25 @@ export function Experiencia({ t, lang = 'pt' }: ExperienciaProps) {
             : `${devYears}+ years in Full Stack Engineering, Generative AI, and technical leadership across 7 companies.`}
         </p>
 
+        <div className="bento-company-strip" aria-hidden="true">
+          <span className="bento-mini-pill">BBTS</span>
+          <span className="bento-mini-pill">Banco do Brasil</span>
+          <span className="bento-mini-pill">SENAC PE</span>
+          <span className="bento-mini-pill">FCx Labs</span>
+        </div>
+
         <div className="trajetoria-dual-footer">
           <span className="trajetoria-dual-cta-pill">
             <span>{isPt ? 'Ver linha do tempo' : 'View timeline'}</span>
             <span className="arrow-shift" aria-hidden="true">{Icon.arrow}</span>
           </span>
         </div>
+
+        <svg className="bento-kinetic-geo geo-exp" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <circle cx="95" cy="95" r="56" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
+          <circle cx="95" cy="95" r="32" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="56" cy="55" r="6" fill="#FFD23F" stroke="#111318" strokeWidth="1.5" />
+        </svg>
       </button>
 
       <Modal open={isOpen} onClose={() => setIsOpen(false)} wide label={t.exp_h1}>

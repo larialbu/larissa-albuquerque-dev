@@ -21,9 +21,14 @@ const ADDONS = [
 
 function Cover({ p, lang }: { p: Product; lang: Lang }) {
   if (p.cover) return <img src={p.cover} alt={p.title[lang]} loading="lazy" />;
+  const isAi = p.filterKey === 'ai';
   return (
-    <div className="cover-fallback store-cover-fallback" style={{ background: `linear-gradient(135deg, ${p.gradient[0]}, ${p.gradient[1]})` }}>
-      <span className="store-fallback-cat">{p.category[lang]}</span>
+    <div className={`cover-fallback store-cover-fallback ${isAi ? 'fallback-klein' : 'fallback-sun'}`}>
+      <div className="fallback-bauhaus-art" aria-hidden="true">
+        <span className="fb-orb" />
+        <span className="fb-arch" />
+      </div>
+      <span className="store-fallback-cat mono">{p.category[lang]}</span>
       <span className="store-fallback-title">{p.title[lang]}</span>
     </div>
   );
@@ -41,6 +46,26 @@ const SearchIcon = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="11" cy="11" r="8" />
     <line x1="21" y1="21" x2="16.65" y2="16.65" />
+  </svg>
+);
+
+const ClockIcon = (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="9" />
+    <polyline points="12 7 12 12 15.5 14" />
+  </svg>
+);
+
+const CheckIcon = (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const CloseIcon = (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
   </svg>
 );
 
@@ -214,7 +239,8 @@ export function Produtos({ u, lang }: ProdutosProps) {
               className={`store-filter-pill fav-pill ${filter === 'favorites' ? 'active' : ''}`}
               onClick={() => setFilter('favorites')}
             >
-              ♥ {isPt ? `Favoritos (${favorites.length})` : `Saved (${favorites.length})`}
+              <HeartIcon filled />{' '}
+              <span>{isPt ? `Favoritos (${favorites.length})` : `Saved (${favorites.length})`}</span>
             </button>
           )}
         </div>
@@ -289,7 +315,9 @@ export function Produtos({ u, lang }: ProdutosProps) {
                     <div className="store-card-meta">
                       <span className="store-card-cat mono">{p.category[lang]}</span>
                       {p.delivery && (
-                        <span className="store-card-delivery mono">⏱ {p.delivery[lang]}</span>
+                        <span className="store-card-delivery mono">
+                          {ClockIcon} <span>{p.delivery[lang]}</span>
+                        </span>
                       )}
                     </div>
 
@@ -329,7 +357,8 @@ export function Produtos({ u, lang }: ProdutosProps) {
                     >
                       {inCart ? (
                         <>
-                          <span>✓ {isPt ? 'Na sacola' : 'In bag'}</span>
+                          {CheckIcon}
+                          <span>{isPt ? 'Na sacola' : 'In bag'}</span>
                         </>
                       ) : (
                         <>
@@ -388,8 +417,8 @@ export function Produtos({ u, lang }: ProdutosProps) {
                 <span className="chip">{selected.category[lang]}</span>
                 {selected.link && <span className="chip mint">● Online</span>}
                 {selected.delivery && (
-                  <span className="mono" style={{ fontSize: '0.8rem', color: 'var(--faint)' }}>
-                    ⏱ {selected.delivery[lang]}
+                  <span className="store-modal-delivery mono">
+                    {ClockIcon} <span>{selected.delivery[lang]}</span>
                   </span>
                 )}
               </div>
@@ -472,7 +501,7 @@ export function Produtos({ u, lang }: ProdutosProps) {
                   onClick={() => setDrawerOpen(false)}
                   aria-label={u.close}
                 >
-                  ✕
+                  {CloseIcon}
                 </button>
               </div>
 
@@ -506,7 +535,9 @@ export function Produtos({ u, lang }: ProdutosProps) {
                             <span className="store-bag-item-cat mono">{item.category[lang]}</span>
                             <h4>{item.title[lang]}</h4>
                             {item.delivery && (
-                              <span className="store-bag-item-time">⏱ {item.delivery[lang]}</span>
+                              <span className="store-bag-item-time">
+                                {ClockIcon} <span>{item.delivery[lang]}</span>
+                              </span>
                             )}
                           </div>
                           <button
@@ -516,7 +547,7 @@ export function Produtos({ u, lang }: ProdutosProps) {
                             aria-label={isPt ? 'Remover item' : 'Remove item'}
                             title={isPt ? 'Remover' : 'Remove'}
                           >
-                            ✕
+                            {CloseIcon}
                           </button>
                         </div>
                       ))}

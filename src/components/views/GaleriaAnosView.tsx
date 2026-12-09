@@ -147,7 +147,12 @@ const YEAR_GALLERY: YearEntry[] = [
 export function GaleriaAnosView({ lang }: GaleriaAnosViewProps) {
   const isPt = lang === 'pt';
   const [selectedYear, setSelectedYear] = useState<string>('all');
-  const [lightboxPhoto, setLightboxPhoto] = useState<{ src: string; alt: string; year: string } | null>(null);
+  const [lightboxPhoto, setLightboxPhoto] = useState<{
+    src: string;
+    alt: string;
+    caption: string;
+    year: string;
+  } | null>(null);
 
   const visibleYears =
     selectedYear === 'all'
@@ -195,11 +200,23 @@ export function GaleriaAnosView({ lang }: GaleriaAnosViewProps) {
           </div>
 
           {/* Linha do Tempo / Galeria por Ano */}
-          <div className="years-gallery-list">
-            {visibleYears.map((entry) => (
+          <div className="years-gallery-list panel-morph" key={selectedYear}>
+            {visibleYears.map((entry, idx) => (
               <article key={entry.year} id={`year-${entry.year}`} className="year-card reveal in">
                 <div className="year-card-header">
-                  <span className="year-pill mono">{entry.year}</span>
+                  <span
+                    className={`year-pill mono year-pill-${
+                      idx % 3 === 0 ? 'klein' : idx % 3 === 1 ? 'sun' : 'coral'
+                    }`}
+                  >
+                    <span
+                      className={`marquee-geo ${
+                        idx % 3 === 0 ? 'geo-circle' : idx % 3 === 1 ? 'geo-triangle' : 'geo-square'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {entry.year}
+                  </span>
                   <h3 className="year-card-title">{entry.title[lang]}</h3>
                 </div>
 
@@ -225,6 +242,7 @@ export function GaleriaAnosView({ lang }: GaleriaAnosViewProps) {
                           setLightboxPhoto({
                             src: photo.src,
                             alt: photo.alt,
+                            caption: photo.caption[lang],
                             year: entry.year,
                           })
                         }
@@ -245,12 +263,16 @@ export function GaleriaAnosView({ lang }: GaleriaAnosViewProps) {
         open={!!lightboxPhoto}
         onClose={() => setLightboxPhoto(null)}
         wide
-        label={lightboxPhoto?.alt}
+        label={lightboxPhoto ? `${lightboxPhoto.year} · ${lightboxPhoto.caption}` : ''}
       >
         {lightboxPhoto && (
-          <div className="modal-inner modal-trajetoria-inner" style={{ alignItems: 'center', padding: 18 }}>
+          <div className="modal-inner modal-trajetoria-inner" style={{ alignItems: 'center', padding: 20 }}>
             <div className="year-lightbox-frame">
               <img src={lightboxPhoto.src} alt={lightboxPhoto.alt} />
+            </div>
+            <div className="year-lightbox-caption">
+              <span className="year-pill mono">{lightboxPhoto.year}</span>
+              <span>{lightboxPhoto.caption}</span>
             </div>
           </div>
         )}

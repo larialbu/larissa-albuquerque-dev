@@ -6,6 +6,7 @@ interface NavProps {
   u: UI;
   activeTab: PortfolioTab;
   lang: 'pt' | 'en';
+  scrolled?: boolean;
   onToggleLang: () => void;
   onSelectTab: (tab: PortfolioTab) => void;
   onContactClick?: () => void;
@@ -15,6 +16,7 @@ export function Nav({
   u,
   activeTab,
   lang,
+  scrolled = false,
   onToggleLang,
   onSelectTab,
   onContactClick,
@@ -32,10 +34,10 @@ export function Nav({
   const currentLabel = currentOption.label;
 
   return (
-    <nav className="nav" aria-label="Principal">
+    <nav className={`nav-floating-capsule ${scrolled ? 'is-scrolled' : ''}`} aria-label="Principal">
       <a
         href="#top"
-        className="nav-logo"
+        className="nav-capsule-logo"
         aria-label="Início"
         onClick={(e) => {
           e.preventDefault();
@@ -43,12 +45,18 @@ export function Nav({
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       >
-        LA
+        <span>LA</span>
       </a>
 
-      {/* Select central adaptável: "Sobre mim" já vem como padrão e as outras opções ficam aqui dentro */}
+      <span className="nav-bauhaus-triad" aria-hidden="true">
+        <span className="triad-circle" />
+        <span className="triad-square" />
+        <span className="triad-triangle" />
+      </span>
+
       <div className="nav-select-wrapper is-active">
         <span className="nav-select-display">
+          <span className="nav-select-led" aria-hidden="true" />
           <span className="nav-select-text">{currentLabel}</span>
           <span className="nav-select-chevron" aria-hidden="true">
             {Icon.chevronDown}
@@ -74,11 +82,10 @@ export function Nav({
         </select>
       </div>
 
-      {/* O Contato é o ÚNICO que fica fora */}
       <a
         id="nav-contato"
         href="#contato"
-        className="nav-link"
+        className="nav-capsule-link"
         onClick={(e) => {
           if (onContactClick) {
             e.preventDefault();
@@ -90,7 +97,7 @@ export function Nav({
       </a>
 
       <button
-        className="lang-toggle"
+        className="nav-capsule-lang"
         onClick={onToggleLang}
         id="lang-toggle"
         aria-label="Mudar idioma"

@@ -12,6 +12,7 @@ import { Produtos } from './components/sections/Produtos';
 import { Contato } from './components/sections/Contato';
 
 import './index.css';
+import './styles/redesign.css';
 
 function getInitialTab(): PortfolioTab {
   const hash = window.location.hash.replace('#', '').toLowerCase();
@@ -37,9 +38,30 @@ function App() {
   });
 
   const [activeTab, setActiveTab] = useState<PortfolioTab>(getInitialTab);
+  const [scrolled, setScrolled] = useState(false);
 
   const t = translations[lang];
   const u = ui[lang];
+
+  // Detecta scroll para dinamismo da cápsula flutuante e barra de progresso Bauhaus
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 28);
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+        ticking = false;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [activeTab]);
 
   // Sincroniza idioma e remove resquícios de tema escuro
   useEffect(() => {
@@ -50,11 +72,39 @@ function App() {
     document.documentElement.classList.remove('dark');
   }, [lang]);
 
-  // Atualiza hash da URL e rola suavemente para o topo ao trocar de aba
+  // Transição cinematográfica entre abas usando View Transitions API (com fallback suave)
   const handleTabChange = (tab: PortfolioTab) => {
-    setActiveTab(tab);
-    window.location.hash = tab === 'core' ? 'profissional' : tab;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const apply = () => {
+      setActiveTab(tab);
+      window.location.hash = tab === 'core' ? 'profissional' : tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+    if (
+      docWithVT.startViewTransition &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      docWithVT.startViewTransition(apply);
+    } else {
+      apply();
+    }
+  };
+
+  const handleToggleLang = () => {
+    const next: Lang = lang === 'pt' ? 'en' : 'pt';
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+    if (
+      docWithVT.startViewTransition &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      docWithVT.startViewTransition(() => setLang(next));
+    } else {
+      setLang(next);
+    }
   };
 
   const handleContactClick = () => {
@@ -87,14 +137,16 @@ function App() {
 
   return (
     <>
+      <div className="bauhaus-scroll-bar" aria-hidden="true" />
       <div id="top" />
 
-      {/* Barra de Navegação Corporativa */}
+      {/* Barra de Navegação Cápsula Flutuante */}
       <Nav
         u={u}
         activeTab={activeTab}
         lang={lang}
-        onToggleLang={() => setLang(lang === 'pt' ? 'en' : 'pt')}
+        scrolled={scrolled}
+        onToggleLang={handleToggleLang}
         onSelectTab={handleTabChange}
         onContactClick={handleContactClick}
       />

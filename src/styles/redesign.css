@@ -1,0 +1,2979 @@
+/* ==========================================================================
+   LARISSA ALBUQUERQUE — BAUHAUS × SPACE AGE × DOPAMINE MINIMALIST
+   Authentic Weimar/Dessau Bauhaus Geometry (● Klein · ■ Vermilion · ▲ Marigold)
+   1968 Space Age Molded Porcelain Capsules & Recessed Bezels
+   Dopamine Minimalist Color-Blocking on Calm Gallery Chalk (#F6F5F0)
+   ========================================================================== */
+
+:root {
+  --bg: #f6f5f0;
+  --bg-soft: #ebe8de;
+  --surface: #ffffff;
+  --surface-muted: #eae6dc;
+
+  --ink: #111318;
+  --text: #111318;
+  --text-pure: #111318;
+  --blue-fantastic: #111318;
+  --muted: #454b58;
+  --faint: #626977;
+
+  /* Bauhaus Primary Triad + Dopamine Minimalist Accents */
+  --klein: #1a4bff;
+  --klein-soft: #eaf0ff;
+  --coral: #ff4d2a;
+  --coral-ink: #c43013;
+  --coral-soft: #fff0ec;
+  --marigold: #ffd23f;
+  --marigold-soft: #fff4cc;
+  --mint: #00a86b;
+  --mint-soft: #e5f8f0;
+
+  --truffle-trouble: #c43013;
+  --dopamine-cobalt: #1a4bff;
+  --dopamine-coral: #ff4d2a;
+  --dopamine-coral-ink: #c43013;
+  --dopamine-sun: #ffd23f;
+  --dopamine-sun-ink: #8a5a00;
+
+  --line: #111318;
+  --line-soft: rgba(17, 19, 24, 0.15);
+  --border: rgba(17, 19, 24, 0.18);
+  --border-strong: #111318;
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1080px;
+}
+
+/* ==========================================================================
+   0. BROWSER SURFACES & BAUHAUS GEOMETRIC PRIMITIVES
+   ========================================================================== */
+html {
+  background: var(--bg);
+  color: var(--ink);
+  scroll-padding-top: 90px;
+  scrollbar-color: var(--ink) var(--bg-soft);
+  scrollbar-width: thin;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  caret-color: var(--klein);
+  text-underline-offset: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg-soft);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--klein);
+}
+
+::selection {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--klein) !important;
+  outline-offset: 3px !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kandinsky Bauhaus Primary Triad: Blue Circle · Vermilion Square · Marigold Triangle */
+.nav-bauhaus-triad,
+.hero-bauhaus-triad,
+.modal-bauhaus-triad,
+.bauhaus-triad-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.triad-circle,
+.marquee-geo.geo-circle {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--klein);
+  border: 1.5px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.triad-square,
+.marquee-geo.geo-square {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--coral);
+  border: 1.5px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.triad-triangle,
+.marquee-geo.geo-triangle {
+  position: relative;
+  display: inline-block;
+  width: 11px;
+  height: 10px;
+  background: var(--ink);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  flex-shrink: 0;
+}
+
+.triad-triangle::after,
+.marquee-geo.geo-triangle::after {
+  content: '';
+  position: absolute;
+  inset: 2px 1.8px 1.4px;
+  background: var(--marigold);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* ==========================================================================
+   1. CENTERED FLOATING SPACE AGE CAPSULE NAVBAR
+   ========================================================================== */
+.nav-floating-capsule {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 0 rgba(17, 19, 24, 0.06),
+    0 14px 30px -12px rgba(17, 19, 24, 0.2);
+  max-width: calc(100vw - 20px);
+}
+
+.nav-capsule-logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #ffffff;
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.nav-capsule-logo:hover {
+  background: var(--klein);
+  transform: scale(1.06);
+}
+
+.nav-bauhaus-triad {
+  padding: 0 4px 0 2px;
+}
+
+.nav-select-wrapper.is-active .nav-select-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.nav-select-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--marigold);
+  flex-shrink: 0;
+}
+
+.nav-select-wrapper:hover .nav-select-display {
+  background: var(--klein);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.nav-capsule-link {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.nav-capsule-link:hover {
+  border-color: var(--ink);
+  background: var(--bg);
+}
+
+.nav-capsule-lang {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--marigold);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.nav-capsule-lang:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   2. HERO — OPEN UNBOXED EDITORIAL × SPACE AGE DOME & BAUHAUS ORBITALS
+   ========================================================================== */
+.hero-orbital-section {
+  padding-top: clamp(108px, 11.5vw, 138px);
+  padding-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-orbital-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.86fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+  padding-bottom: clamp(44px, 5.5vw, 68px);
+}
+
+.hero-orbital-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+}
+
+.hero-status-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.hero-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.18);
+}
+
+.hero-index {
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+}
+
+.hero-meta-sep {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.hero-display-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.8vw, 4.65rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.036em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.hero-coral-dot {
+  color: var(--coral);
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+.hero-display-title:hover .hero-coral-dot {
+  transform: scale(1.24) rotate(8deg);
+}
+
+.hero-statement {
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 52ch;
+  margin: 0;
+}
+
+.hero-statement strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.ink-klein {
+  color: var(--klein) !important;
+}
+
+.ink-coral {
+  color: var(--coral-ink) !important;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.btn-studio-primary {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  background: var(--klein);
+  color: #ffffff;
+  border: 1.5px solid var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+
+.btn-studio-primary svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-studio-primary .arrow-shift {
+  display: inline-flex;
+  transition: transform 0.22s var(--ease);
+}
+
+.btn-studio-primary:hover {
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+.btn-studio-primary:hover .arrow-shift {
+  transform: translateX(4px);
+}
+
+.btn-studio-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-studio-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 #ffffff;
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+
+.btn-studio-outline svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-studio-outline:hover {
+  background: var(--marigold);
+  transform: translateY(-2px);
+}
+
+/* Open Floating Social Pills */
+.hero-orbital-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.orbital-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.orbital-social-pill svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.orbital-social-pill:hover {
+  transform: translateY(-2px);
+}
+
+.orbital-social-pill.pill-coral:hover {
+  background: var(--coral-soft);
+  color: var(--coral-ink);
+}
+
+.orbital-social-pill.pill-klein:hover {
+  background: var(--klein-soft);
+  color: var(--klein);
+}
+
+.orbital-social-pill.pill-sun:hover {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+/* Right Column: Open Floating Space Age Dome + Bauhaus Geometric Elements Around It */
+.hero-orbital-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.orbital-sculpture {
+  position: relative;
+  width: 292px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bauhaus Marigold Sun Disc behind top-left of portrait */
+.orbital-sun-disc {
+  position: absolute;
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  background: var(--marigold);
+  border: 1.5px solid var(--ink);
+  top: -10px;
+  left: -18px;
+  z-index: 0;
+  transition: transform 0.45s var(--ease);
+}
+
+/* Bauhaus Vermilion Rounded Square behind bottom-right of portrait */
+.orbital-coral-block {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--coral);
+  border: 1.5px solid var(--ink);
+  bottom: 10px;
+  right: -10px;
+  z-index: 0;
+  transform: rotate(10deg);
+  transition: transform 0.45s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-sun-disc {
+  transform: translate(-5px, -5px) scale(1.04);
+}
+
+.orbital-sculpture:hover .orbital-coral-block {
+  transform: translate(4px, 4px) rotate(18deg);
+}
+
+/* Space Age Dashed Orbital Ring + Satellites */
+.orbital-ring-svg {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  color: rgba(17, 19, 24, 0.28);
+  z-index: 1;
+  pointer-events: none;
+  transition: color 0.35s var(--ease), transform 0.45s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-ring-svg {
+  color: var(--klein);
+  transform: rotate(1.8deg);
+}
+
+/* Open Space Age Dome-Arch Portrait */
+.orbital-photo-dome {
+  position: relative;
+  z-index: 2;
+  width: 252px;
+  aspect-ratio: 4 / 5;
+  border-radius: 150px 150px 34px 34px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  box-shadow:
+    0 0 0 5px #ffffff,
+    0 0 0 6.5px var(--ink),
+    0 24px 48px -16px rgba(17, 19, 24, 0.22);
+  transition: transform 0.4s var(--ease);
+}
+
+.orbital-photo-dome img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.orbital-sculpture:hover .orbital-photo-dome {
+  transform: translateY(-4px);
+}
+
+/* Floating Vertical Bauhaus Triad Capsule (● ■ ▲) */
+.orbital-triad-float {
+  position: absolute;
+  top: 32px;
+  right: -16px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 8px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 12px 24px -8px rgba(17, 19, 24, 0.18);
+  animation: orbitalFloat 5.5s ease-in-out infinite;
+}
+
+/* Floating Space Age Role Pill at Bottom-Left */
+.orbital-exp-pill {
+  position: absolute;
+  bottom: 4px;
+  left: -18px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #ffffff;
+  border: 1.5px solid var(--ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 12px 26px -8px rgba(17, 19, 24, 0.28);
+  animation: orbitalFloat 6.2s ease-in-out 0.8s infinite;
+}
+
+.orbital-exp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+
+@keyframes orbitalFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Kinetic Bauhaus Marquee */
+.bauhaus-marquee-wrap {
+  border-top: 1.5px solid var(--line);
+  border-bottom: 1.5px solid var(--line);
+  background: #ffffff;
+  padding: 13px 0;
+  overflow: hidden;
+}
+
+.bauhaus-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+/* Summary Dossier Modal */
+.summary-dossier-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+}
+
+.summary-dossier-avatar {
+  width: 74px;
+  height: 90px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: var(--marigold);
+  flex-shrink: 0;
+}
+
+.summary-dossier-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.summary-dossier-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.summary-dossier-loc {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.summary-dossier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.summary-dossier-body {
+  font-size: 0.96rem;
+  line-height: 1.74;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.summary-dossier-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.summary-dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* ==========================================================================
+   3. SECTION HEADINGS & GENERAL LAYOUT
+   ========================================================================== */
+.section {
+  padding: clamp(56px, 7vw, 84px) 0 0;
+}
+
+.view-panel-section {
+  padding-top: 104px !important;
+  padding-bottom: 36px;
+}
+
+.section-head {
+  margin-bottom: 26px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.62;
+  margin-top: 8px;
+  max-width: 65ch;
+}
+
+.unified-sub-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--line-soft);
+}
+
+.unified-sub-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ==========================================================================
+   4. BAUHAUS × SPACE AGE BENTO PODS (Core & Ambassadors)
+   ========================================================================== */
+/* Neutralize legacy pseudo-elements from src/index.css */
+.trajetoria-dual-card::before,
+.trajetoria-dual-card::after,
+#card-experiencia::before,
+#card-academico::before {
+  display: none !important;
+  content: none !important;
+}
+
+.trajetoria-dual-card {
+  position: relative;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 24px !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  padding: 26px 28px !important;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease) !important;
+}
+
+.trajetoria-dual-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 18px 34px -16px rgba(17, 19, 24, 0.22) !important;
+}
+
+.trajetoria-dual-icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid var(--ink) !important;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.trajetoria-dual-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.28rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+
+.trajetoria-dual-open-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid var(--ink) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+}
+
+.trajetoria-dual-cta-pill {
+  border-radius: var(--radius-pill) !important;
+  border: 1.5px solid var(--ink) !important;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+  padding: 9px 18px !important;
+}
+
+.trajetoria-dual-card:hover .trajetoria-dual-cta-pill {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+}
+
+/* Pod 1: Experiência — Committed Bauhaus Klein Blue */
+#card-experiencia {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+}
+
+#card-experiencia .trajetoria-dual-title {
+  color: #ffffff !important;
+}
+
+#card-experiencia .trajetoria-dual-desc {
+  color: #e8eeff !important;
+}
+
+#card-experiencia .trajetoria-dual-icon {
+  background: #ffffff !important;
+  color: var(--klein) !important;
+}
+
+#card-experiencia .trajetoria-dual-open-icon {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: var(--ink) !important;
+}
+
+#card-experiencia .trajetoria-dual-cta-pill {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+}
+
+#card-experiencia:hover .trajetoria-dual-cta-pill {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+/* Pod 2: Histórico Acadêmico — Solar Marigold Cream + Vermilion Square Well */
+#card-academico {
+  background: var(--marigold-soft) !important;
+  color: var(--ink) !important;
+}
+
+#card-academico .trajetoria-dual-title {
+  color: var(--ink) !important;
+}
+
+#card-academico .trajetoria-dual-desc {
+  color: #2e2714 !important;
+}
+
+#card-academico .trajetoria-dual-icon {
+  background: var(--coral) !important;
+  color: #ffffff !important;
+}
+
+#card-academico .trajetoria-dual-cta-pill {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+}
+
+#card-academico:hover .trajetoria-dual-cta-pill {
+  background: var(--coral) !important;
+  color: #ffffff !important;
+}
+
+/* Pod 3: Hard Skills — Space Age Ink Control Deck + Marigold Well */
+#card-skills {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+}
+
+#card-skills .trajetoria-dual-title {
+  color: #ffffff !important;
+}
+
+#card-skills .trajetoria-dual-desc {
+  color: #dce0ea !important;
+}
+
+#card-skills .trajetoria-dual-icon {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+#card-skills .trajetoria-dual-open-icon {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+}
+
+#card-skills:hover .trajetoria-dual-open-icon {
+  background: var(--marigold) !important;
+  border-color: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+#card-skills .trajetoria-dual-cta-pill {
+  background: var(--marigold) !important;
+  border-color: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+#card-skills:hover .trajetoria-dual-cta-pill {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: var(--ink) !important;
+}
+
+/* Ambassador Bento Pods — Distinct Dopamine Minimalist Icon Wells */
+#card-ambassador-google .trajetoria-dual-icon {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+}
+
+#card-ambassador-google:hover .trajetoria-dual-cta-pill {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+}
+
+#card-ambassador-alura .trajetoria-dual-icon {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+#card-ambassador-alura:hover .trajetoria-dual-cta-pill {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+#card-ambassador-hostgator .trajetoria-dual-icon {
+  background: var(--mint) !important;
+  color: #ffffff !important;
+}
+
+#card-ambassador-hostgator:hover .trajetoria-dual-cta-pill {
+  background: var(--mint) !important;
+  color: #ffffff !important;
+}
+
+#card-ambassador-lari-devcode .trajetoria-dual-icon {
+  background: var(--coral) !important;
+  color: #ffffff !important;
+}
+
+#card-ambassador-lari-devcode:hover .trajetoria-dual-cta-pill {
+  background: var(--coral) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   5. SPACE AGE RECESSED TRACK SWITCHES, PILLS, TAGS & ROADMAP CONSOLE
+   ========================================================================== */
+.acad-tabs-pill-wrap,
+.roadmap-switch {
+  background: var(--bg-soft) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: inset 0 2px 4px rgba(17, 19, 24, 0.08) !important;
+  padding: 5px !important;
+  gap: 4px !important;
+}
+
+.acad-tab-btn,
+.roadmap-switch-item {
+  border-radius: var(--radius-pill) !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+  border: 1.5px solid transparent !important;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease) !important;
+}
+
+.acad-tab-btn:hover:not(.active),
+.roadmap-switch-item:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+.acad-tab-btn.active,
+.roadmap-switch-item.active {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+  border-color: var(--ink) !important;
+  box-shadow: 0 4px 10px -4px rgba(17, 19, 24, 0.28) !important;
+}
+
+.roadmap-card {
+  background: #ffffff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+  padding: 24px 26px !important;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease) !important;
+}
+
+.roadmap-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 16px 32px -16px rgba(17, 19, 24, 0.16) !important;
+}
+
+.roadmap-card.is-current {
+  background: var(--klein-soft) !important;
+  border-color: var(--line) !important;
+}
+
+.roadmap-card-header {
+  padding-bottom: 14px;
+  margin-bottom: 4px;
+  border-bottom: 1.5px solid var(--line-soft);
+}
+
+.roadmap-card-title {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+
+.roadmap-phase-badge {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  padding: 4px 11px !important;
+}
+
+.roadmap-status-chip {
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700 !important;
+  padding: 4px 12px !important;
+}
+
+.roadmap-status-chip.status-done {
+  background: var(--mint-soft) !important;
+  color: #05583b !important;
+  border: 1.5px solid rgba(0, 168, 107, 0.42) !important;
+}
+
+.roadmap-status-chip.status-current {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--ink) !important;
+}
+
+.roadmap-status-chip.status-current .hero-yudi-dot {
+  background: var(--marigold) !important;
+  box-shadow: none !important;
+}
+
+.roadmap-status-chip.status-upcoming {
+  background: var(--bg) !important;
+  color: var(--muted) !important;
+  border: 1.5px solid var(--line-soft) !important;
+}
+
+.roadmap-check-icon {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background: var(--marigold) !important;
+  border: 1.5px solid var(--ink) !important;
+  color: var(--ink) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  margin-top: 2px;
+}
+
+.roadmap-card.is-current .roadmap-check-icon {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+}
+
+.tag {
+  background: var(--bg) !important;
+  border: 1.5px solid rgba(17, 19, 24, 0.2) !important;
+  border-radius: var(--radius-pill) !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+}
+
+.chip {
+  background: var(--bg) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+.chip.mint {
+  background: var(--klein-soft) !important;
+  border-color: var(--klein) !important;
+  color: var(--klein) !important;
+}
+
+.chip.peach {
+  background: var(--coral-soft) !important;
+  border-color: var(--coral-ink) !important;
+  color: var(--coral-ink) !important;
+}
+
+/* ==========================================================================
+   6. ALL MODALS & POPUPS — SPACE AGE INSTRUMENT DECK (ZERO LEGACY BLEED)
+   ========================================================================== */
+.modal-backdrop {
+  background: rgba(17, 19, 24, 0.6) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  padding: 20px !important;
+}
+
+.modal {
+  width: min(700px, 100%) !important;
+  max-height: calc(100dvh - 40px) !important;
+  background: #ffffff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 30px 68px -18px rgba(17, 19, 24, 0.36) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  animation: modalPopIn 0.28s var(--ease) !important;
+}
+
+.modal.wide {
+  width: min(900px, calc(100vw - 32px)) !important;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  background: var(--bg);
+  border-bottom: 1.5px solid var(--line);
+  flex-shrink: 0;
+}
+
+.modal-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.modal-top-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-close {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid var(--line) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-shadow: inset 0 1px 0 #ffffff;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease) !important;
+}
+
+.modal-close:hover {
+  background: var(--coral) !important;
+  color: #ffffff !important;
+  transform: rotate(90deg);
+}
+
+.modal-scroll-area {
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+}
+
+.modal-cover {
+  max-height: 250px;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--line) !important;
+  background: var(--bg);
+}
+
+.modal-cover img {
+  width: 100%;
+  height: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-inner {
+  padding: 26px 30px 30px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+.modal-inner h2 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.028em !important;
+  color: var(--ink) !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+}
+
+.modal-inner h3 {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+
+.modal-trajetoria-head {
+  padding-right: 0 !important;
+}
+
+.modal-inner p {
+  color: var(--muted);
+  line-height: 1.68;
+  font-size: 0.94rem;
+}
+
+.modal-label {
+  font-family: var(--font-mono) !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--ink) !important;
+}
+
+.modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+}
+
+.modal-list li {
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.modal-list li::marker {
+  color: var(--coral);
+}
+
+.modal-inner .divider {
+  height: 1.5px;
+  background: var(--line-soft);
+  margin: 2px 0;
+}
+
+.modal-acad-card {
+  background: var(--bg) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+
+.icon-badge {
+  border: 1.5px solid var(--ink) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border-radius: 12px !important;
+}
+
+.cert-badges-wrapper {
+  background: #ffffff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 16px !important;
+  padding: 18px !important;
+}
+
+.career-timeline.in-modal .career-timeline-content {
+  background: var(--bg) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+
+.career-timeline.in-modal .career-timeline-item.current .career-timeline-content {
+  background: var(--klein-soft) !important;
+  border-color: var(--line) !important;
+}
+
+.timeline-badge-current {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700 !important;
+  padding: 3px 10px !important;
+  font-size: 0.74rem !important;
+}
+
+.career-timeline::before {
+  background: var(--ink) !important;
+  opacity: 0.24;
+}
+
+.career-timeline-dot {
+  border: 2px solid var(--ink) !important;
+  background: #ffffff !important;
+}
+
+.career-timeline-item.current .career-timeline-dot {
+  border: 2.5px solid var(--ink) !important;
+  background: var(--marigold) !important;
+  box-shadow: 0 0 0 4px var(--klein-soft) !important;
+}
+
+.skill-tabs {
+  border-bottom: 1.5px solid var(--line-soft) !important;
+  padding-bottom: 12px !important;
+}
+
+.skill-tab {
+  border: 1.5px solid var(--line) !important;
+  border-radius: var(--radius-pill) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+.skill-tab:hover:not(.active) {
+  background: var(--bg) !important;
+}
+
+.skill-tab.active {
+  background: var(--klein) !important;
+  border-color: var(--ink) !important;
+  color: #ffffff !important;
+}
+
+/* Community & Gallery Modal Viewers */
+.comm-modal-main-photo,
+.year-lightbox-frame,
+.instagram-embed-wrap {
+  border: 1.5px solid var(--line) !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: var(--bg) !important;
+}
+
+.comm-modal-thumb {
+  border: 1.5px solid var(--line-soft) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.comm-modal-thumb.active {
+  border: 2px solid var(--klein) !important;
+}
+
+.year-lightbox-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   7. PRODUTOS & SERVIÇOS (LOJINHA) + DRAWER + BARRA FLUTUANTE
+   ========================================================================== */
+.store-search-input {
+  border: 1.5px solid var(--line) !important;
+  border-radius: var(--radius-pill) !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 2px 4px rgba(17, 19, 24, 0.05) !important;
+}
+
+.store-search-input:focus {
+  border-color: var(--klein) !important;
+  box-shadow: 0 0 0 3px rgba(26, 75, 255, 0.14) !important;
+}
+
+.store-bag-btn {
+  border: 1.5px solid var(--line) !important;
+  border-radius: var(--radius-pill) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.store-bag-btn:hover {
+  background: var(--marigold) !important;
+}
+
+.store-bag-btn.has-items {
+  background: var(--klein) !important;
+  border-color: var(--ink) !important;
+  color: #ffffff !important;
+}
+
+.store-bag-btn.has-items .store-bag-count {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink);
+}
+
+.store-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--line) !important;
+  border-radius: var(--radius-pill) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+.store-filter-pill:hover:not(.active) {
+  background: var(--marigold-soft) !important;
+}
+
+.store-filter-pill.active {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+}
+
+.store-card {
+  border: 1.5px solid var(--line) !important;
+  border-radius: 24px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.store-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 18px 34px -16px rgba(17, 19, 24, 0.2) !important;
+}
+
+.store-card-media {
+  border-bottom: 1.5px solid var(--line) !important;
+}
+
+.store-cover-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 54px 18px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  text-align: left !important;
+  gap: 4px !important;
+  overflow: hidden;
+}
+
+.store-cover-fallback.fallback-klein {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+}
+
+.store-cover-fallback.fallback-sun {
+  background: var(--marigold-soft) !important;
+  color: var(--ink) !important;
+}
+
+.fallback-bauhaus-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fallback-klein .fb-orb {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--marigold);
+  border: 1.5px solid var(--ink);
+  right: -18px;
+  top: 26px;
+}
+
+.fallback-klein .fb-arch {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  right: 52px;
+  top: 52px;
+}
+
+.fallback-sun .fb-orb {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 1.5px solid var(--ink);
+  right: -18px;
+  top: 26px;
+}
+
+.fallback-sun .fb-arch {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--klein);
+  border: 1.5px solid var(--ink);
+  right: 54px;
+  top: 58px;
+}
+
+.store-fallback-cat {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.9;
+}
+
+.store-fallback-title {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start !important;
+  font-family: var(--font-display) !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  line-height: 1.18 !important;
+  max-width: 78%;
+}
+
+.fallback-sun .store-fallback-cat,
+.fallback-sun .store-fallback-title {
+  color: var(--ink) !important;
+}
+
+.store-quickview-hint {
+  top: auto !important;
+  left: auto !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  transform: translateY(6px) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 5px 12px !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 14px -4px rgba(17, 19, 24, 0.24) !important;
+}
+
+.store-card-media:hover .store-quickview-hint {
+  transform: translateY(0) !important;
+}
+
+.store-pill-badge {
+  border: 1.5px solid var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+.store-pill-badge.is-live {
+  background: var(--mint-soft) !important;
+  color: #05583b !important;
+}
+
+.store-pill-badge.is-accent {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+.store-media-badges {
+  z-index: 3 !important;
+}
+
+.store-fav-btn {
+  z-index: 3 !important;
+  border: 1.5px solid var(--ink) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+}
+
+.store-fav-btn.is-fav {
+  background: var(--coral) !important;
+  color: #ffffff !important;
+}
+
+.store-card-title {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.store-card-delivery,
+.store-modal-delivery,
+.store-bag-item-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.store-card-price-row {
+  padding-top: 10px;
+  border-top: 1.5px solid var(--line-soft);
+}
+
+.store-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-pill) !important;
+  background: var(--ink) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+.store-add-btn:hover {
+  background: var(--klein) !important;
+  border-color: var(--ink) !important;
+}
+
+.store-add-btn.in-cart {
+  background: var(--marigold) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+.store-floating-bar {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: 0 18px 38px -10px rgba(17, 19, 24, 0.36) !important;
+}
+
+.store-floating-info {
+  color: #ffffff !important;
+}
+
+.store-floating-bar .btn-yudi-primary {
+  background: var(--marigold) !important;
+  border-color: var(--marigold) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.store-drawer {
+  border-left: 1.5px solid var(--line) !important;
+  background: #ffffff !important;
+}
+
+.store-drawer-head {
+  background: var(--bg) !important;
+  border-bottom: 1.5px solid var(--line) !important;
+}
+
+.store-drawer-head h3 {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+}
+
+.store-drawer-foot {
+  background: var(--bg) !important;
+  border-top: 1.5px solid var(--line) !important;
+}
+
+.store-drawer-close,
+.store-bag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% !important;
+  border: 1.5px solid var(--line) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+}
+
+.store-drawer-close:hover,
+.store-bag-remove:hover {
+  background: var(--coral) !important;
+  color: #ffffff !important;
+}
+
+.store-bag-item {
+  background: var(--bg) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 16px !important;
+}
+
+.store-addons-box {
+  background: var(--bg) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 18px !important;
+}
+
+.store-addon-option.is-checked {
+  background: var(--klein-soft) !important;
+  border-color: var(--klein) !important;
+}
+
+.store-order-preview {
+  background: var(--bg) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 14px !important;
+  font-family: var(--font-mono) !important;
+}
+
+/* ==========================================================================
+   8. COMUNIDADES, EMBAIXADORIAS, MEDIA KIT, CUPONS & GALERIA DOS ANOS
+   ========================================================================== */
+.comm-card,
+.video-clean-card,
+.coupon-clean-card,
+.year-card {
+  background: #ffffff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
+}
+
+.comm-card-gallery {
+  border-bottom: 1.5px solid var(--line) !important;
+}
+
+.comm-card-title,
+.coupon-clean-title,
+.year-card-title,
+.video-title {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+
+.comm-card:hover,
+.video-clean-card:hover,
+.coupon-clean-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 18px 32px -16px rgba(17, 19, 24, 0.18) !important;
+}
+
+#card-comm-rfec .comm-card-cat {
+  background: var(--klein-soft) !important;
+  color: var(--klein) !important;
+  border: 1px solid rgba(26, 75, 255, 0.3);
+}
+
+#card-comm-porto-digital .comm-card-cat {
+  background: var(--coral-soft) !important;
+  color: var(--coral-ink) !important;
+  border: 1px solid rgba(255, 77, 42, 0.3);
+}
+
+#card-comm-campus-party .comm-card-cat {
+  background: var(--marigold-soft) !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(17, 19, 24, 0.25);
+}
+
+/* Media Kit Bauhaus 3-Cell Counter Bar */
+.mediakit-clean-stats {
+  background: #ffffff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+}
+
+.mediakit-stat-item strong {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em;
+  color: var(--ink) !important;
+}
+
+.mediakit-stat-sep {
+  background: var(--line) !important;
+  opacity: 0.2;
+}
+
+.mediakit-stat-link {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700 !important;
+}
+
+.mediakit-stat-link:hover {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+}
+
+.carousel-side-btn {
+  border: 1.5px solid var(--line) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  box-shadow: 0 8px 18px -6px rgba(17, 19, 24, 0.18) !important;
+}
+
+.carousel-side-btn:hover {
+  background: var(--marigold) !important;
+}
+
+.reels-carousel-container {
+  padding-top: 8px !important;
+  padding-bottom: 10px !important;
+  align-items: stretch !important;
+}
+
+.video-reel-brand-tag {
+  align-self: flex-start !important;
+  width: fit-content !important;
+  max-width: calc(100% - 16px);
+  display: inline-flex !important;
+  padding: 4px 12px !important;
+  border-radius: var(--radius-pill) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+}
+
+.video-reel-play-circle {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+}
+
+.filter-pill {
+  border: 1.5px solid var(--line) !important;
+  border-radius: var(--radius-pill) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+.filter-pill:hover:not(.active) {
+  background: var(--marigold-soft) !important;
+}
+
+.filter-pill.active {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+}
+
+/* Perforated Ticket Coupon Pods */
+.partner-mini-head {
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1.5px dashed rgba(17, 19, 24, 0.24);
+}
+
+.partner-name {
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink) !important;
+}
+
+.coupon {
+  border: 1.5px dashed var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--marigold-soft) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+}
+
+.coupon:hover {
+  background: var(--marigold) !important;
+  border-style: solid !important;
+  color: var(--ink) !important;
+}
+
+/* Galeria dos Anos — Bauhaus Chronological Archive */
+.year-card-header {
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--line-soft);
+}
+
+.year-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--klein) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--ink) !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+}
+
+.year-pill.year-pill-klein {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+}
+
+.year-pill.year-pill-klein .marquee-geo.geo-circle {
+  background: var(--marigold);
+}
+
+.year-pill.year-pill-sun {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+.year-pill.year-pill-coral {
+  background: var(--coral-soft) !important;
+  color: var(--ink) !important;
+}
+
+.year-photos-masonry {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+  gap: 16px !important;
+  column-count: unset !important;
+  margin-top: 8px;
+}
+
+.year-photo-loose {
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.year-photo-loose img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.year-photo-loose:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 16px 28px -12px rgba(17, 19, 24, 0.22) !important;
+}
+
+/* ==========================================================================
+   9. CONTATO — ARCHITECTURAL 2-CELL SPLIT & BAUHAUS FOOTER
+   ========================================================================== */
+.contact-simple-wrap {
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 28px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  gap: 0 !important;
+}
+
+.contact-simple-info {
+  padding: clamp(28px, 4vw, 46px);
+  background: var(--marigold-soft);
+  border-right: 1.5px solid var(--line);
+  height: 100%;
+}
+
+.contact-simple-title {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ink) !important;
+}
+
+.contact-simple-sub {
+  color: #2e2714 !important;
+}
+
+.contact-simple-wrap > div:last-child {
+  padding: clamp(28px, 4vw, 46px);
+  background: #ffffff;
+}
+
+.contact-line {
+  background: #ffffff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 16px !important;
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease) !important;
+}
+
+button.contact-line:hover {
+  background: var(--marigold) !important;
+  transform: translateY(-2px);
+}
+
+.contact-line .social,
+.contact-social-row .social {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease) !important;
+}
+
+.contact-line .social svg,
+.contact-social-row .social svg {
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0 !important;
+}
+
+.contact-social-row .social:hover {
+  background: var(--klein) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.field label {
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+
+.input,
+.contact-select {
+  border: 1.5px solid var(--line) !important;
+  border-radius: 14px !important;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-weight: 500;
+}
+
+.input::placeholder {
+  color: var(--faint) !important;
+}
+
+.input:focus,
+.contact-select:focus {
+  border-color: var(--klein) !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(26, 75, 255, 0.15) !important;
+}
+
+.btn,
+.btn-yudi-primary,
+.btn-yudi-secondary,
+.btn-primary,
+.btn-ghost {
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700 !important;
+}
+
+.btn-yudi-primary,
+.btn-primary {
+  background: var(--klein) !important;
+  border: 1.5px solid var(--ink) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.btn-yudi-primary:hover,
+.btn-primary:hover {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+}
+
+.btn-yudi-secondary,
+.btn-ghost {
+  background: #ffffff !important;
+  border: 1.5px solid var(--ink) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.btn-yudi-secondary:hover,
+.btn-ghost:hover:not(.is-disabled) {
+  background: var(--marigold) !important;
+  color: var(--ink) !important;
+}
+
+.footer {
+  border-top: 1.5px solid var(--line) !important;
+  margin-top: 44px;
+  padding: 24px 0 36px !important;
+}
+
+.footer-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   10. RESPONSIVE POLISH & MOBILE MODAL OVERRIDE PROTECTION
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero-orbital-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-orbital-copy {
+    align-items: center;
+    order: 2;
+  }
+
+  .hero-orbital-visual {
+    order: 1;
+  }
+
+  .hero-cta-row,
+  .hero-orbital-socials {
+    justify-content: center;
+  }
+
+  .contact-simple-info {
+    border-right: none;
+    border-bottom: 1.5px solid var(--line);
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-floating-capsule {
+    top: 12px;
+    gap: 5px;
+    padding: 5px 7px;
+  }
+
+  .nav-bauhaus-triad {
+    display: none;
+  }
+
+  .nav-capsule-logo {
+    width: 32px;
+    height: 32px;
+    font-size: 0.78rem;
+  }
+
+  .nav-capsule-link {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .hero-orbital-section {
+    padding-top: 90px;
+  }
+
+  .orbital-sculpture {
+    width: 248px;
+  }
+
+  .orbital-photo-dome {
+    width: 216px;
+  }
+
+  .orbital-exp-pill {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    animation: none;
+    white-space: nowrap;
+  }
+
+  .summary-dossier-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Protect mobile modals from legacy index.css !important rules */
+  .modal-backdrop {
+    padding: 12px 10px !important;
+  }
+
+  .modal,
+  .modal.wide {
+    border-radius: 22px !important;
+    max-height: calc(100dvh - 24px) !important;
+  }
+
+  .modal-top-bar {
+    padding: 11px 14px !important;
+  }
+
+  .modal-close {
+    position: static !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .modal-inner {
+    padding: 20px 18px 24px !important;
+  }
+
+  .modal-inner h2 {
+    padding-right: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   11. CHOREOGRAPHED BAUHAUS × SPACE AGE MOTION & INTERACTIVE PHYSICS
+   ========================================================================== */
+
+/* Top 3.5px Bauhaus Tri-Color Scroll Progress Bar */
+.bauhaus-scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 320;
+  background: linear-gradient(
+    90deg,
+    var(--klein) 0%,
+    var(--klein) 33%,
+    var(--coral) 33%,
+    var(--coral) 66%,
+    var(--marigold) 66%,
+    var(--marigold) 100%
+  );
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .bauhaus-scroll-bar {
+    transform: scaleX(0);
+    animation: bauhausScrollGrow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes bauhausScrollGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Dynamic Floating Capsule Navbar on Scroll + Pinned View Transition */
+.nav-floating-capsule {
+  view-transition-name: floating-nav;
+  transition:
+    top 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.nav-floating-capsule.is-scrolled {
+  top: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 18px 36px -10px rgba(17, 19, 24, 0.24);
+}
+
+.nav-bauhaus-triad span {
+  transition: transform 0.35s var(--ease);
+}
+
+.nav-floating-capsule:hover .nav-bauhaus-triad .triad-circle {
+  transform: translateY(-2px) scale(1.12);
+}
+
+.nav-floating-capsule:hover .nav-bauhaus-triad .triad-square {
+  transform: rotate(45deg) scale(1.06);
+}
+
+.nav-floating-capsule:hover .nav-bauhaus-triad .triad-triangle {
+  transform: translateY(-2px) rotate(12deg);
+}
+
+.nav-select-led {
+  animation: ledPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes ledPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 210, 63, 0);
+  }
+}
+
+/* Native View Transitions API — Cinematic Space Age Page Morph */
+::view-transition-old(root) {
+  animation: vtPageOut 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vtPageIn 0.36s var(--ease) both;
+}
+
+@keyframes vtPageOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(3px);
+  }
+}
+
+@keyframes vtPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* 3D Multi-Plane Interactive Space Age Orbital Sculpture */
+.orbital-sculpture {
+  --mx: 0;
+  --my: 0;
+  perspective: 960px;
+}
+
+.orbital-sun-disc {
+  transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -14px), 0);
+  will-change: transform;
+}
+
+.orbital-sculpture:hover .orbital-sun-disc {
+  transform: translate3d(calc(var(--mx, 0) * -18px - 4px), calc(var(--my, 0) * -16px - 4px), 0)
+    scale(1.05);
+}
+
+.orbital-coral-block {
+  transform: translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * 12px), 0)
+    rotate(calc(10deg + var(--mx, 0) * 10deg));
+  will-change: transform;
+}
+
+.orbital-sculpture:hover .orbital-coral-block {
+  transform: translate3d(calc(var(--mx, 0) * -14px + 4px), calc(var(--my, 0) * 14px + 4px), 0)
+    rotate(calc(18deg + var(--mx, 0) * 10deg));
+}
+
+.orbital-spark-badge {
+  position: absolute;
+  top: 52px;
+  left: -12px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 20px -6px rgba(17, 19, 24, 0.18);
+  transform: translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * -10px), 0);
+  transition: background-color 0.25s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-spark-badge {
+  background: var(--marigold);
+}
+
+.orbital-ring-svg {
+  transform: translate3d(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -7px), 0);
+}
+
+.orbital-sculpture:hover .orbital-ring-svg {
+  color: var(--klein);
+  transform: translate3d(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -7px), 0) rotate(2deg);
+}
+
+.orbital-track-dash {
+  animation: orbitalDashFlow 18s linear infinite;
+}
+
+@keyframes orbitalDashFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+
+.orbital-node-blue {
+  transform-origin: 52px 54px;
+  animation: satellitePulse 3.4s ease-in-out infinite;
+}
+
+.orbital-node-coral {
+  transform-origin: 279px 309px;
+  animation: satelliteSpin 9s linear infinite;
+}
+
+@keyframes satellitePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.24);
+  }
+}
+
+@keyframes satelliteSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbital-photo-dome {
+  transform: perspective(920px)
+    rotateX(calc(var(--my, 0) * -6.5deg))
+    rotateY(calc(var(--mx, 0) * 7.5deg))
+    translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 5px), 0);
+  transition: box-shadow 0.4s var(--ease);
+  will-change: transform;
+}
+
+.orbital-sculpture:hover .orbital-photo-dome {
+  transform: perspective(920px)
+    rotateX(calc(var(--my, 0) * -6.5deg))
+    rotateY(calc(var(--mx, 0) * 7.5deg))
+    translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 5px - 3px), 0);
+  box-shadow:
+    0 0 0 5px #ffffff,
+    0 0 0 6.5px var(--ink),
+    0 30px 56px -16px rgba(17, 19, 24, 0.28);
+}
+
+.orbital-photo-dome img {
+  transition: transform 0.55s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-photo-dome img {
+  transform: scale(1.035);
+}
+
+.orbital-dome-sheen {
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 34%,
+    transparent 64%
+  );
+  mix-blend-mode: soft-light;
+  transform: translate3d(calc(var(--mx, 0) * -22%), calc(var(--my, 0) * -18%), 0);
+}
+
+.orbital-triad-float {
+  animation: none;
+  transform: translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 12px), 0);
+  transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-triad-float .triad-square {
+  transform: rotate(45deg);
+}
+
+.orbital-triad-float span {
+  transition: transform 0.35s var(--ease);
+}
+
+.orbital-exp-pill {
+  animation: none;
+  transform: translate3d(calc(var(--mx, 0) * 13px), calc(var(--my, 0) * -9px), 0);
+}
+
+/* Interactive Kinetic Bauhaus Marquee Items */
+.bauhaus-marquee-item {
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  transition:
+    background-color 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    transform 0.22s var(--ease);
+}
+
+.bauhaus-marquee-item .marquee-geo {
+  transition: transform 0.35s var(--ease);
+}
+
+.bauhaus-marquee-item:hover {
+  background: var(--marigold);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.bauhaus-marquee-item:hover .marquee-geo {
+  transform: rotate(180deg) scale(1.18);
+}
+
+/* Tactile Light Sweep on Primary Space Age Capsules */
+.btn-studio-primary::before,
+.btn-yudi-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 76%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s var(--ease);
+  pointer-events: none;
+}
+
+.btn-yudi-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-studio-primary:hover::before,
+.btn-yudi-primary:hover::before {
+  transform: translateX(130%);
+}
+
+/* Kinetic Geometric Watermarks inside the 3 Signature Bento Pods */
+.trajetoria-dual-card {
+  overflow: hidden !important;
+}
+
+.bento-kinetic-geo {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 144px;
+  height: 144px;
+  pointer-events: none;
+  opacity: 0.22;
+  transition: transform 0.55s var(--ease), opacity 0.35s var(--ease);
+}
+
+.bento-kinetic-geo.geo-exp {
+  color: #ffffff;
+  opacity: 0.26;
+}
+
+.bento-kinetic-geo.geo-acad {
+  color: var(--coral);
+  opacity: 0.24;
+}
+
+.bento-kinetic-geo.geo-skills {
+  right: 120px;
+  bottom: -18px;
+  width: 168px;
+  height: 112px;
+  color: rgba(255, 255, 255, 0.45);
+  opacity: 0.2;
+}
+
+.trajetoria-dual-card:hover .bento-kinetic-geo.geo-exp {
+  transform: rotate(22deg) scale(1.1);
+  opacity: 0.42;
+}
+
+.trajetoria-dual-card:hover .bento-kinetic-geo.geo-acad {
+  transform: rotate(-14deg) scale(1.08);
+  opacity: 0.38;
+}
+
+.trajetoria-dual-card:hover .bento-kinetic-geo.geo-skills {
+  transform: translateX(10px) scale(1.08);
+  opacity: 0.34;
+}
+
+.trajetoria-dual-icon {
+  transition: transform 0.3s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease) !important;
+}
+
+.trajetoria-dual-card:hover .trajetoria-dual-icon {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.trajetoria-dual-open-icon {
+  transition: transform 0.28s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease) !important;
+}
+
+.trajetoria-dual-card:hover .trajetoria-dual-open-icon {
+  transform: translate(2px, -2px) scale(1.06) !important;
+}
+
+/* Velvety Blur-Morph for Tabs, Roadmap Tracks, and Filtered Lists */
+.panel-morph,
+.view-panel.fade-in {
+  animation: panelMorphIn 0.38s var(--ease) both;
+}
+
+@keyframes panelMorphIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.roadmap-grid.panel-morph .roadmap-card:nth-child(1) {
+  animation: panelMorphIn 0.36s var(--ease) 0.02s both;
+}
+
+.roadmap-grid.panel-morph .roadmap-card:nth-child(2) {
+  animation: panelMorphIn 0.38s var(--ease) 0.07s both;
+}
+
+.roadmap-grid.panel-morph .roadmap-card:nth-child(3) {
+  animation: panelMorphIn 0.4s var(--ease) 0.12s both;
+}
+
+/* Staggered Bauhaus Triad Pop-In Inside Instrument-Deck Modals */
+.modal-bauhaus-triad .triad-circle {
+  animation: triadPop 0.32s var(--ease) 0.06s both;
+}
+
+.modal-bauhaus-triad .triad-square {
+  animation: triadPop 0.32s var(--ease) 0.12s both;
+}
+
+.modal-bauhaus-triad .triad-triangle {
+  animation: triadPop 0.32s var(--ease) 0.18s both;
+}
+
+@keyframes triadPop {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Dopamine Tactile Action Confirmation Pop (Cart, Favorites, Copy Toast, Floating Bag) */
+.store-add-btn.in-cart,
+.store-fav-btn.is-fav,
+.store-bag-btn.has-items .store-bag-count,
+.copy-toast {
+  animation: dopaminePop 0.34s var(--ease);
+}
+
+.store-floating-bar {
+  animation: floatingBarArrive 0.36s var(--ease) both;
+}
+
+@keyframes dopaminePop {
+  0% {
+    transform: scale(0.88);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes floatingBarArrive {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@media (max-width: 680px) {
+  .bento-kinetic-geo.geo-skills {
+    right: -14px;
+  }
+
+  .orbital-exp-pill {
+    transform: translateX(-50%) !important;
+  }
+}
+
+/* ==========================================================================
+   12. YUDI GANEKO-INSPIRED INLINE BADGES, TYPEWRITER & TRACK METER
+   ========================================================================== */
+.hero-inline-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  font-weight: 800;
+  font-size: 0.9em;
+  line-height: 1.35;
+  vertical-align: baseline;
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.hero-inline-badge:hover {
+  transform: translateY(-1px);
+}
+
+.hero-inline-badge.badge-klein {
+  background: var(--klein-soft);
+  color: var(--klein);
+  border-color: var(--klein);
+}
+
+.hero-inline-badge.badge-coral {
+  background: var(--coral-soft);
+  color: var(--coral-ink);
+  border-color: var(--coral-ink);
+}
+
+/* Typewriter Blinking Cursor inside Space Age Role Pill */
+.orbital-exp-pill {
+  min-width: 196px;
+}
+
+.orbital-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  background: var(--marigold);
+  border-radius: 1px;
+  margin-left: 1px;
+  animation: cursorBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Bento Company / Institution Mini-Strip */
+.bento-company-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.bento-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+}
+
+.bento-mini-pill.pill-light {
+  background: #ffffff;
+  border: 1px solid rgba(17, 19, 24, 0.22);
+  color: var(--ink);
+}
+
+/* Space Age Track Progress Meter */
+.roadmap-switch-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.roadmap-track-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+}
+
+.meter-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.meter-bar {
+  width: 68px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  border: 1px solid var(--ink);
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--mint);
+  transition: width 0.45s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-track-dash,
+  .orbital-node-blue,
+  .orbital-node-coral,
+  .nav-select-led,
+  .bauhaus-marquee-track,
+  .panel-morph,
+  .view-panel.fade-in,
+  .roadmap-grid.panel-morph .roadmap-card,
+  .modal-bauhaus-triad span,
+  .store-add-btn.in-cart,
+  .store-fav-btn.is-fav,
+  .store-floating-bar,
+  .orbital-cursor,
+  .modal {
+    animation: none !important;
+  }
+
+  .orbital-cursor {
+    opacity: 0;
+  }
+
+  .orbital-photo-dome,
+  .orbital-sun-disc,
+  .orbital-coral-block,
+  .orbital-spark-badge,
+  .orbital-ring-svg,
+  .orbital-triad-float,
+  .orbital-exp-pill {
+    transform: none !important;
+  }
+}

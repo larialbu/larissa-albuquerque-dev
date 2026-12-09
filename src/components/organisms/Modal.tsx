@@ -32,13 +32,23 @@ export function Modal({ open, onClose, children, wide, label }: ModalProps) {
         aria-label={label}
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="modal-close" onClick={onClose} aria-label="Fechar" id="modal-close-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-        {children}
+        <div className="modal-top-bar">
+          <div className="modal-top-left">
+            <span className="modal-bauhaus-triad" aria-hidden="true">
+              <span className="triad-circle" />
+              <span className="triad-square" />
+              <span className="triad-triangle" />
+            </span>
+            <span className="modal-top-title mono">{label || 'Detalhes'}</span>
+          </div>
+          <button className="modal-close" onClick={onClose} aria-label="Fechar" id="modal-close-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div className="modal-scroll-area">{children}</div>
       </div>
     </div>,
     document.body

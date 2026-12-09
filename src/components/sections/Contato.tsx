@@ -199,7 +199,14 @@ export function Contato({ t, u }: ContatoProps) {
         </div>
 
         <footer className="footer">
-          <span>© {new Date().getFullYear()} Larissa Albuquerque. {t.footer_rights}</span>
+          <span className="footer-brand-wrap">
+            <span className="bauhaus-triad-inline" aria-hidden="true">
+              <span className="triad-circle" />
+              <span className="triad-square" />
+              <span className="triad-triangle" />
+            </span>
+            © {new Date().getFullYear()} Larissa Albuquerque. {t.footer_rights}
+          </span>
           <span className="mono">Recife · PE</span>
         </footer>
       </div>

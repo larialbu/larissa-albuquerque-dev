@@ -1,67 +1,78 @@
 /* ==========================================================================
-   Design Tokens - Contemporary Minimalist Studio (Editorial Portfolio)
-   Inspired by editorial studio portfolios (Folioblox / Image 1 & 2 reference)
-   - Zero AI gradients, zero glowing blob filters, zero neon matrix grids
-   - Pure typographic craft, high-contrast ink, warm ivory & muted olive accents
-   - Clean architectural cards, refined pill badges, organic human-crafted UI
+   Design Tokens - Porcelain Bauhaus Capsule
+   Minimalist · Subtle Dopamine Decor · Subtle Space Age · Subtle Bauhaus
+   - Luminous warm porcelain ground, crisp Bauhaus graphite-navy ink
+   - Intentional Dopamine/Bauhaus primary triad (Cobalt, Coral, Solar Yellow)
+   - Sculpted Space Age capsule curves & subtle porcelain sheen
    ========================================================================== */
 :root {
-    /* Exact Yudi Ganeko Design System Tokens */
-    --palladian: #f9f7f4;
-    --blue-fantastic: #2c3b4d;
-    --oatmeal: #c9c1b1;
-    --truffle-trouble: #a35139;
-    --burning-flame: #ffb162;
+    /* Core Porcelain & Ink */
+    --palladian: #faf8f4;
+    --blue-fantastic: #141923;
+    --oatmeal: #d6cfc2;
+    --truffle-trouble: #d93b26;
+    --burning-flame: #f7b924;
 
-    /* Warm oatmeal paper canvas & crisp white surfaces */
-    --bg: #f9f7f4;
-    --bg-soft: #f4f0e8;
+    /* Dopamine + Bauhaus Primary Triad */
+    --dopamine-cobalt: #2455ff;
+    --dopamine-cobalt-soft: rgba(36, 85, 255, 0.09);
+    --dopamine-coral: #f04e37;
+    --dopamine-coral-ink: #d93b26;
+    --dopamine-coral-soft: rgba(240, 78, 55, 0.1);
+    --dopamine-sun: #f7b924;
+    --dopamine-sun-ink: #a16207;
+    --dopamine-sun-soft: rgba(247, 185, 36, 0.18);
+
+    /* Warm porcelain canvas & pure sculpted white surfaces */
+    --bg: #faf8f4;
+    --bg-soft: #f2efe8;
     --surface: #ffffff;
     --surface-hover: #ffffff;
-    --surface-muted: #f0ede6;
-    --border: rgba(201, 193, 177, 0.6);
-    --border-subtle: rgba(201, 193, 177, 0.35);
-    --border-strong: #c9c1b1;
+    --surface-muted: #f0ece3;
+    --border: #e4dfd4;
+    --border-subtle: rgba(20, 25, 35, 0.07);
+    --border-strong: #cfc8b9;
 
-    /* High contrast ink (soft navy slate & deep ink) */
-    --text: #2c3b4d;
-    --text-pure: #1b2632;
-    --muted: rgba(44, 59, 77, 0.72);
-    --faint: #8a8276;
+    /* High contrast Bauhaus ink */
+    --text: #141923;
+    --text-pure: #0e121a;
+    --muted: #525a69;
+    --faint: #78808f;
 
-    /* Clean studio accents */
-    --primary: #2c3b4d;
-    --primary-hover: #1b2632;
+    /* Primary & Accent controls */
+    --primary: #141923;
+    --primary-hover: #2455ff;
     --primary-contrast: #ffffff;
 
-    --accent-olive: #a35139;
-    --accent-olive-soft: rgba(163, 81, 57, 0.08);
-    --accent-olive-border: rgba(163, 81, 57, 0.22);
+    --accent-olive: #d93b26;
+    --accent-olive-soft: rgba(240, 78, 55, 0.09);
+    --accent-olive-border: rgba(240, 78, 55, 0.24);
 
-    /* Subtle online indicator */
+    /* Online / Completed status */
     --status-online: #15803d;
-    --status-online-bg: #f0fdf4;
+    --status-online-bg: #eefbf3;
     --status-online-border: #bbf7d0;
 
-    /* Spacing & Radii (rounded-2xl) */
-    --radius-xs: 6px;
-    --radius-sm: 10px;
+    /* Space Age capsule & Bauhaus architectural radii */
+    --radius-xs: 8px;
+    --radius-sm: 12px;
     --radius: 16px;
-    --radius-lg: 18px;
+    --radius-lg: 20px;
     --radius-pill: 9999px;
 
-    /* Ultra-clean shadows & ring border */
-    --shadow-sm: 0 1px 2px rgba(44, 59, 77, 0.04);
-    --shadow-card: 0 4px 12px -2px rgba(44, 59, 77, 0.05);
-    --shadow-hover: 0 16px 24px -6px rgba(44, 59, 77, 0.09), 0 6px 10px -4px rgba(44, 59, 77, 0.04);
+    /* Tactile porcelain depth (soft offset, never zero-offset halo) */
+    --shadow-sm: 0 2px 6px rgba(20, 25, 35, 0.04);
+    --shadow-card: 0 6px 20px -6px rgba(20, 25, 35, 0.06);
+    --shadow-hover: 0 18px 34px -10px rgba(20, 25, 35, 0.12), 0 4px 10px -4px rgba(20, 25, 35, 0.04);
+    --porcelain-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.92);
 
-    /* Typography */
-    --font-display: 'Geist', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
-    --font-body: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+    /* Typography: Bricolage Grotesque (Bauhaus/Dopamine display) + Manrope (minimalist UI) */
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --container: 1040px;
+    --container: 1020px;
 }
 
 *,
@@ -78,6 +89,8 @@ html {
     background: var(--bg);
     overflow-x: hidden;
     max-width: 100vw;
+    scrollbar-color: #d1c9ba transparent;
+    scrollbar-width: thin;
 }
 
 body {
@@ -86,6 +99,7 @@ body {
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.65;
+    caret-color: var(--dopamine-cobalt);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -96,14 +110,34 @@ body.modal-open {
     overflow: hidden;
 }
 
+/* Themed browser surfaces */
 ::selection {
-    background: #EBEAE2;
-    color: var(--text);
+    background: #fef08a;
+    color: var(--text-pure);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d4cdc0;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dopamine-cobalt);
 }
 
 a {
     color: inherit;
     text-decoration: none;
+    text-underline-offset: 4px;
 }
 
 button {
@@ -125,22 +159,23 @@ h3,
 h4 {
     font-family: var(--font-display);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.035em;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
     color: var(--text);
+    text-wrap: balance;
 }
 
 p {
     color: var(--muted);
 }
 
-/* Bold highlight inside paragraphs (clean, editorial emphasis without neon) */
+/* Bold highlight inside paragraphs */
 .highlight {
     color: var(--text);
     font-weight: 600;
 }
 
-/* NO GRADIENT TEXT - Pure solid ink as requested */
+/* Pure solid ink (no gradient text) */
 .grad-text {
     background: none !important;
     -webkit-background-clip: unset !important;
@@ -152,10 +187,11 @@ p {
 .mono {
     font-family: var(--font-mono);
     font-size: .78rem;
-    letter-spacing: .04em;
+    letter-spacing: .03em;
+    font-variant-numeric: tabular-nums;
 }
 
-/* Eliminate AI backgrounds (aurora, grid dots, noise) */
+/* Keep canvas clean and crisp */
 .aurora,
 .grid-lines,
 .grain {
@@ -449,7 +485,13 @@ p {
     font-weight: 800;
     font-size: .84rem;
     flex-shrink: 0;
-    box-shadow: none;
+    box-shadow: var(--porcelain-sheen);
+    transition: background-color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.nav-logo:hover {
+    background: var(--dopamine-cobalt);
+    transform: scale(1.05);
 }
 
 .nav-links {
@@ -5364,6 +5406,780 @@ textarea.input {
     }
 }
 
+/* ==========================================================================
+   ATELIER ORBITAL — Full Redesign
+   Minimalist · Dopamine Decor · Subtle Space Age · Subtle Bauhaus
+   ========================================================================== */
+.nav {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(20, 25, 35, 0.1);
+    box-shadow: 0 10px 30px -8px rgba(20, 25, 35, 0.1), var(--porcelain-sheen);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.nav:hover {
+    box-shadow: 0 14px 36px -8px rgba(20, 25, 35, 0.14), var(--porcelain-sheen);
+}
+
+/* View transition choreography */
+.view-panel.fade-in {
+    animation: viewEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes viewEnter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered Hero Entrance */
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-stagger-1 { animation: heroRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+.hero-stagger-2 { animation: heroRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.11s both; }
+.hero-stagger-3 { animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+.hero-stagger-4 { animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+.hero-stagger-5 { animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+
+/* Hero Editorial Asymmetric Composition */
+.hero-orbital-section {
+    padding-top: clamp(114px, 12vw, 144px);
+    padding-bottom: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-orbital-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 68px);
+    padding-bottom: clamp(48px, 6vw, 76px);
+}
+
+.hero-orbital-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.hero-status-capsule {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1px solid rgba(20, 25, 35, 0.12);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-pure);
+    box-shadow: 0 3px 10px -2px rgba(20, 25, 35, 0.06), var(--porcelain-sheen);
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.hero-status-capsule:hover {
+    transform: translateY(-2px);
+    border-color: var(--dopamine-cobalt);
+    box-shadow: 0 10px 22px -6px rgba(36, 85, 255, 0.18);
+}
+
+.hero-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    animation: pulseStatus 2.6s ease-in-out infinite;
+}
+
+@keyframes pulseStatus {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22); }
+    50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.06); }
+}
+
+.hero-orbital-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 6.2vw, 4.75rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.038em;
+    color: var(--text-pure);
+    margin: 0;
+}
+
+.hero-title-dot {
+    color: var(--dopamine-coral);
+    display: inline-block;
+    transition: transform 0.3s var(--ease);
+}
+
+.hero-orbital-title:hover .hero-title-dot {
+    transform: scale(1.22) translateY(-2px);
+}
+
+.hero-orbital-lead {
+    font-size: clamp(1rem, 1.35vw, 1.12rem);
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 52ch;
+    margin: 0;
+}
+
+.hero-orbital-lead strong {
+    color: var(--text-pure);
+    font-weight: 700;
+}
+
+.hero-ink-cobalt {
+    color: var(--dopamine-cobalt) !important;
+}
+
+.hero-ink-coral {
+    color: var(--dopamine-coral-ink) !important;
+}
+
+.hero-orbital-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.btn-orbital-primary {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 26px;
+    border-radius: var(--radius-pill);
+    background: var(--text-pure);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
+    border: 1px solid var(--text-pure);
+    box-shadow: 0 10px 24px -8px rgba(20, 25, 35, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+/* Tactile Space Age light sweep across button on hover */
+.btn-orbital-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+    transform: translateX(-120%);
+    transition: transform 0.65s var(--ease);
+}
+
+.btn-orbital-primary:hover::before {
+    transform: translateX(120%);
+}
+
+.btn-orbital-primary:hover {
+    background: var(--dopamine-cobalt);
+    border-color: var(--dopamine-cobalt);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -8px rgba(36, 85, 255, 0.42);
+}
+
+.btn-orbital-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-orbital-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    color: var(--text-pure);
+    font-size: 0.92rem;
+    font-weight: 700;
+    border: 1px solid rgba(20, 25, 35, 0.14);
+    box-shadow: var(--shadow-sm), var(--porcelain-sheen);
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.btn-orbital-secondary svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-orbital-secondary:hover {
+    border-color: var(--text-pure);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px rgba(20, 25, 35, 0.12);
+}
+
+.btn-orbital-secondary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.hero-orbital-socials {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.orbital-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-pure);
+    transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.orbital-social-pill svg {
+    width: 14px;
+    height: 14px;
+}
+
+.orbital-social-pill:hover {
+    background: #ffffff;
+    border-color: var(--dopamine-cobalt);
+    color: var(--dopamine-cobalt);
+    transform: translateY(-2px);
+}
+
+/* Right Column: Space Age Dome-Arch Sculpture + Bauhaus Sun Disc */
+.hero-orbital-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orbital-sculpture {
+    position: relative;
+    width: 288px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Bauhaus Solar Yellow Geometric Disc behind portrait */
+.orbital-sun-disc {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--dopamine-sun);
+    top: -12px;
+    left: -18px;
+    z-index: 0;
+    transition: transform 0.5s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-sun-disc {
+    transform: translate(-4px, -4px) scale(1.04);
+}
+
+/* Space Age dashed orbital ring */
+.orbital-ring-svg {
+    position: absolute;
+    inset: -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 12px);
+    color: rgba(20, 25, 35, 0.22);
+    z-index: 1;
+    pointer-events: none;
+    transition: color 0.35s var(--ease), transform 0.5s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-ring-svg {
+    color: var(--dopamine-cobalt);
+    transform: rotate(1.5deg);
+}
+
+.orbital-photo-dome {
+    position: relative;
+    z-index: 2;
+    width: 256px;
+    aspect-ratio: 4 / 5;
+    border-radius: 150px 150px 32px 32px;
+    overflow: hidden;
+    background: var(--bg-soft);
+    border: 3px solid #ffffff;
+    box-shadow: 0 22px 44px -14px rgba(20, 25, 35, 0.2);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-photo-dome {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 52px -14px rgba(20, 25, 35, 0.26);
+}
+
+.orbital-triad-float {
+    position: absolute;
+    top: 26px;
+    right: -12px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 7px;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1px solid rgba(20, 25, 35, 0.1);
+    box-shadow: 0 10px 24px -6px rgba(20, 25, 35, 0.14), var(--porcelain-sheen);
+    animation: orbitalFloat 5.5s ease-in-out infinite;
+}
+
+.orbital-exp-pill {
+    position: absolute;
+    bottom: 6px;
+    left: -14px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--text-pure);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 12px 26px -6px rgba(20, 25, 35, 0.28);
+    animation: orbitalFloat 6.2s ease-in-out 0.8s infinite;
+}
+
+.orbital-exp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dopamine-sun);
+}
+
+@keyframes orbitalFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Bauhaus Triad Shapes */
+.bauhaus-triad-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.bh-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.bh-square {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.bh-cobalt { background: var(--dopamine-cobalt); }
+.bh-coral { background: var(--dopamine-coral); }
+.bh-sun { background: var(--dopamine-sun); }
+
+/* Kinetic Bauhaus Stack Marquee */
+.bauhaus-marquee-wrap {
+    width: 100%;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+    padding: 13px 0;
+}
+
+.bauhaus-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: max-content;
+    animation: bauhausMarquee 32s linear infinite;
+}
+
+.bauhaus-marquee-wrap:hover .bauhaus-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes bauhausMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.bauhaus-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-pure);
+    white-space: nowrap;
+}
+
+.marquee-geo {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+}
+
+.marquee-geo.geo-cobalt {
+    background: var(--dopamine-cobalt);
+    border-radius: 50%;
+}
+
+.marquee-geo.geo-coral {
+    background: var(--dopamine-coral);
+    border-radius: 2px;
+}
+
+.marquee-geo.geo-sun {
+    background: var(--dopamine-sun);
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   Color-Blocked Bauhaus Bento — Experiência, Formação & Hard Skills
+   ========================================================================== */
+.trajetoria-dual-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 28px 30px;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+/* Subtle glossy porcelain light sweep on bento cards */
+.trajetoria-dual-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+    transform: translateX(-125%);
+    transition: transform 0.75s var(--ease);
+    pointer-events: none;
+}
+
+.trajetoria-dual-card:hover::after {
+    transform: translateX(125%);
+}
+
+/* CARD 1: Experiência Profissional — Committed Bauhaus Cobalt Blue */
+#card-experiencia {
+    background: var(--dopamine-cobalt);
+    border: 1px solid var(--dopamine-cobalt);
+    color: #ffffff;
+    box-shadow: 0 16px 34px -12px rgba(36, 85, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+#card-experiencia::before {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    right: -46px;
+    bottom: -64px;
+    pointer-events: none;
+    transition: transform 0.4s var(--ease);
+}
+
+#card-experiencia:hover::before {
+    transform: scale(1.1);
+}
+
+#card-experiencia:hover {
+    transform: translateY(-5px);
+    border-color: #1a44db;
+    box-shadow: 0 24px 42px -12px rgba(36, 85, 255, 0.48);
+}
+
+#card-experiencia .trajetoria-dual-icon {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+#card-experiencia .trajetoria-dual-title {
+    color: #ffffff;
+}
+
+#card-experiencia .trajetoria-dual-desc {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+#card-experiencia .trajetoria-dual-open-icon {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+#card-experiencia:hover .trajetoria-dual-open-icon {
+    background: #ffffff;
+    color: var(--dopamine-cobalt);
+}
+
+#card-experiencia .trajetoria-dual-cta-pill {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--dopamine-cobalt);
+    font-weight: 700;
+}
+
+#card-experiencia:hover .trajetoria-dual-cta-pill {
+    background: #fef08a;
+    border-color: #fef08a;
+    color: var(--text-pure);
+}
+
+/* CARD 2: Histórico Acadêmico — Dopamine Solar Butter + Coral Geometric Accent */
+#card-academico {
+    background: #fef3c7;
+    border: 1px solid #f5d67b;
+    color: var(--text-pure);
+    box-shadow: 0 12px 28px -12px rgba(247, 185, 36, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+#card-academico::before {
+    content: '';
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 28px;
+    background: rgba(240, 78, 55, 0.1);
+    right: -34px;
+    bottom: -44px;
+    transform: rotate(12deg);
+    pointer-events: none;
+    transition: transform 0.4s var(--ease);
+}
+
+#card-academico:hover::before {
+    transform: rotate(22deg) scale(1.06);
+}
+
+#card-academico:hover {
+    transform: translateY(-5px);
+    border-color: var(--dopamine-coral);
+    box-shadow: 0 22px 38px -12px rgba(240, 78, 55, 0.2);
+}
+
+#card-academico .trajetoria-dual-icon {
+    background: var(--dopamine-coral);
+    color: #ffffff;
+}
+
+#card-academico .trajetoria-dual-title {
+    color: var(--text-pure);
+}
+
+#card-academico .trajetoria-dual-desc {
+    color: #463c28;
+}
+
+#card-academico .trajetoria-dual-open-icon {
+    background: rgba(20, 25, 35, 0.08);
+    color: var(--text-pure);
+}
+
+#card-academico:hover .trajetoria-dual-open-icon {
+    background: var(--dopamine-coral);
+    color: #ffffff;
+}
+
+#card-academico .trajetoria-dual-cta-pill {
+    background: var(--text-pure);
+    border-color: var(--text-pure);
+    color: #ffffff;
+}
+
+#card-academico:hover .trajetoria-dual-cta-pill {
+    background: var(--dopamine-coral);
+    border-color: var(--dopamine-coral);
+    color: #ffffff;
+}
+
+/* CARD 3: Hard Skills — Deep Bauhaus Ink Space Age Capsule */
+#card-skills {
+    background: var(--text-pure);
+    border: 1px solid var(--text-pure);
+    color: #ffffff;
+    box-shadow: 0 16px 34px -12px rgba(20, 25, 35, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+#card-skills:hover {
+    transform: translateY(-4px);
+    border-color: var(--dopamine-cobalt);
+    box-shadow: 0 22px 40px -12px rgba(20, 25, 35, 0.44);
+}
+
+#card-skills .trajetoria-dual-icon {
+    background: var(--dopamine-sun);
+    color: var(--text-pure);
+}
+
+#card-skills .trajetoria-dual-title {
+    color: #ffffff;
+}
+
+#card-skills .trajetoria-dual-desc {
+    color: rgba(255, 255, 255, 0.74);
+}
+
+#card-skills .trajetoria-dual-open-icon {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+#card-skills:hover .trajetoria-dual-open-icon {
+    background: var(--dopamine-sun);
+    color: var(--text-pure);
+}
+
+#card-skills .trajetoria-dual-cta-pill {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--text-pure);
+    font-weight: 700;
+}
+
+#card-skills:hover .trajetoria-dual-cta-pill {
+    background: var(--dopamine-sun);
+    border-color: var(--dopamine-sun);
+    color: var(--text-pure);
+}
+
+/* Roadmap & Controls Polish */
+.acad-tabs-pill-wrap,
+.roadmap-switch {
+    box-shadow: var(--shadow-sm), var(--porcelain-sheen);
+}
+
+.acad-tab-btn.active,
+.roadmap-switch-item.active {
+    background: var(--text-pure);
+    box-shadow: 0 4px 12px -2px rgba(20, 25, 35, 0.22);
+}
+
+.roadmap-card {
+    border-radius: 22px;
+    box-shadow: var(--shadow-sm), var(--porcelain-sheen);
+}
+
+.roadmap-card.is-current {
+    border-color: var(--dopamine-cobalt);
+    box-shadow: 0 12px 28px -10px rgba(36, 85, 255, 0.16);
+}
+
+.roadmap-status-chip.status-current {
+    background: var(--dopamine-cobalt-soft);
+    color: var(--dopamine-cobalt);
+}
+
+.roadmap-status-chip.status-current .hero-yudi-dot {
+    background: var(--dopamine-cobalt);
+    box-shadow: 0 0 0 2px rgba(36, 85, 255, 0.22);
+}
+
+.btn-yudi-primary {
+    background: var(--text-pure);
+    border-color: var(--text-pure);
+    box-shadow: 0 6px 16px -4px rgba(20, 25, 35, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-yudi-primary:hover {
+    background: var(--dopamine-cobalt);
+    border-color: var(--dopamine-cobalt);
+    box-shadow: 0 10px 24px -6px rgba(36, 85, 255, 0.35);
+}
+
+.btn-yudi-secondary {
+    box-shadow: var(--shadow-sm), var(--porcelain-sheen);
+}
+
+.btn-yudi-secondary:hover {
+    border-color: var(--text-pure);
+    color: var(--text-pure);
+}
+
+.footer-brand-wrap {
+    display: inline-flex;
+    align-items: center;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--dopamine-cobalt);
+    outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+    .hero-orbital-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .hero-orbital-copy {
+        align-items: center;
+    }
+
+    .hero-orbital-actions,
+    .hero-orbital-socials {
+        justify-content: center;
+    }
+
+    .orbital-sculpture {
+        width: 248px;
+    }
+
+    .orbital-photo-dome {
+        width: 218px;
+    }
+
+    .orbital-sun-disc {
+        width: 120px;
+        height: 120px;
+        left: -10px;
+    }
+}
+
 @media (max-width: 680px) {
     .mediakit-clean-stats {
         flex-direction: column;
@@ -5379,7 +6195,34 @@ textarea.input {
     .coupons-clean-grid {
         grid-template-columns: 1fr;
     }
+
+    .trajetoria-dual-card {
+        padding: 22px 20px;
+    }
+
+    .orbital-exp-pill {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -8px;
+        animation: none;
+    }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-stagger-1,
+    .hero-stagger-2,
+    .hero-stagger-3,
+    .hero-stagger-4,
+    .hero-stagger-5,
+    .view-panel.fade-in,
+    .hero-status-dot,
+    .orbital-triad-float,
+    .orbital-exp-pill,
+    .bauhaus-marquee-track {
+        animation: none !important;
+    }
+}
+
 
 
 

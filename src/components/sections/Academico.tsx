@@ -97,12 +97,25 @@ export function Academico({ t, lang }: AcademicoProps) {
             : "Master's in Computer Science at CIn/UFPE, undergraduate degree at UNICAP, research projects, and certificates."}
         </p>
 
+        <div className="bento-company-strip" aria-hidden="true">
+          <span className="bento-mini-pill pill-light">CIn/UFPE</span>
+          <span className="bento-mini-pill pill-light">UNICAP</span>
+          <span className="bento-mini-pill pill-light">Google AI</span>
+          <span className="bento-mini-pill pill-light">8 Badges</span>
+        </div>
+
         <div className="trajetoria-dual-footer">
           <span className="trajetoria-dual-cta-pill">
             <span>{isPt ? 'Ver formação & certificados' : 'View education & certificates'}</span>
             <span className="arrow-shift" aria-hidden="true">{Icon.arrow}</span>
           </span>
         </div>
+
+        <svg className="bento-kinetic-geo geo-acad" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <rect x="44" y="44" width="76" height="76" rx="14" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="64" y="64" width="56" height="56" rx="10" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
+          <circle cx="48" cy="48" r="6" fill="#FF4D2A" stroke="#111318" strokeWidth="1.5" />
+        </svg>
       </button>
 
       <Modal open={isOpen} onClose={() => setIsOpen(false)} wide label={t.acad_h1}>

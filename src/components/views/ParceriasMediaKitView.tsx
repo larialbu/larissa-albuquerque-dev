@@ -137,7 +137,7 @@ export function ParceriasMediaKitView({ t, u, lang }: ParceriasMediaKitViewProps
       ],
       links: [
         { label: 'Instagram @lari.devcode', href: 'https://www.instagram.com/lari.devcode' },
-        { label: 'GitHub', href: 'https://github.com/larissa-albuquerque' },
+        { label: 'GitHub @larialbu', href: 'https://github.com/larialbu' },
       ],
     },
   ];
