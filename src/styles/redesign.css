@@ -748,6 +748,10 @@ body {
   padding: clamp(56px, 7vw, 84px) 0 0;
 }
 
+.section.section-skills-tight {
+  padding-top: 20px !important;
+}
+
 .view-panel-section {
   padding-top: 104px !important;
   padding-bottom: 36px;
@@ -924,18 +928,18 @@ body {
   color: #ffffff !important;
 }
 
-/* Pod 3: Hard Skills — Space Age Ink Control Deck + Marigold Well */
+/* Pod 3: Hard Skills — Space Age Porcelain White Deck + Marigold Well */
 #card-skills {
-  background: var(--ink) !important;
-  color: #ffffff !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 #card-skills .trajetoria-dual-title {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 #card-skills .trajetoria-dual-desc {
-  color: #dce0ea !important;
+  color: var(--muted) !important;
 }
 
 #card-skills .trajetoria-dual-icon {
@@ -944,27 +948,27 @@ body {
 }
 
 #card-skills .trajetoria-dual-open-icon {
-  background: rgba(255, 255, 255, 0.14) !important;
-  border-color: rgba(255, 255, 255, 0.32) !important;
-  color: #ffffff !important;
+  background: var(--bg) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
 }
 
 #card-skills:hover .trajetoria-dual-open-icon {
-  background: var(--marigold) !important;
-  border-color: var(--marigold) !important;
-  color: var(--ink) !important;
+  background: var(--klein) !important;
+  border-color: var(--ink) !important;
+  color: #ffffff !important;
 }
 
 #card-skills .trajetoria-dual-cta-pill {
   background: var(--marigold) !important;
-  border-color: var(--marigold) !important;
+  border-color: var(--ink) !important;
   color: var(--ink) !important;
 }
 
 #card-skills:hover .trajetoria-dual-cta-pill {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
-  color: var(--ink) !important;
+  background: var(--klein) !important;
+  border-color: var(--ink) !important;
+  color: #ffffff !important;
 }
 
 /* Ambassador Bento Pods — Distinct Dopamine Minimalist Icon Wells */
@@ -2683,8 +2687,8 @@ button.contact-line:hover {
   bottom: -18px;
   width: 168px;
   height: 112px;
-  color: rgba(255, 255, 255, 0.45);
-  opacity: 0.2;
+  color: var(--klein);
+  opacity: 0.16;
 }
 
 .trajetoria-dual-card:hover .bento-kinetic-geo.geo-exp {
@@ -2809,6 +2813,10 @@ button.contact-line:hover {
 }
 
 @media (max-width: 680px) {
+  .section.section-skills-tight {
+    padding-top: 14px !important;
+  }
+
   .bento-kinetic-geo.geo-skills {
     right: -14px;
   }
