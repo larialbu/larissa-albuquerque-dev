@@ -164,7 +164,7 @@ export function Sobre({ t, u }: SobreProps) {
               <span className="hero-status-dot" aria-hidden="true" />
               <span className="hero-index mono">RECIFE · BR</span>
               <span className="hero-meta-sep" aria-hidden="true" />
-              <span className="hero-index mono">DEV HÁ {devYears}+ ANOS</span>
+              <span className="hero-index mono">DEV {devYears} ANOS</span>
             </div>
 
             <h1 className="hero-display-title hero-stagger-2">
@@ -342,7 +342,7 @@ export function Sobre({ t, u }: SobreProps) {
               <img src={profileImg} alt="Larissa Albuquerque" />
             </div>
             <div className="summary-dossier-meta">
-              <span className="mono summary-dossier-loc">RECIFE · BR · DEV HÁ {devYears}+ ANOS</span>
+              <span className="mono summary-dossier-loc">RECIFE · BR · DEV {devYears} ANOS</span>
               <h2>Larissa Albuquerque</h2>
               <div className="summary-dossier-pills">
                 <span className="chip mint">Dev Sênior @ BBTS</span>

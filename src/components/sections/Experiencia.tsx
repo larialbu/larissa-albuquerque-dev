@@ -110,8 +110,8 @@ export function Experiencia({ t, lang = 'pt' }: ExperienciaProps) {
 
         <p className="trajetoria-dual-desc">
           {isPt
-            ? `${devYears}+ anos atuando em Engenharia Full Stack, IA Generativa e liderança técnica em grandes empresas.`
-            : `${devYears}+ years in Full Stack Engineering, Generative AI, and technical leadership across 7 companies.`}
+            ? `${devYears} anos atuando em Engenharia Full Stack, IA Generativa e liderança técnica em grandes empresas.`
+            : `${devYears} years in Full Stack Engineering, Generative AI, and technical leadership across 7 companies.`}
         </p>
 
         <div className="bento-company-strip" aria-hidden="true">
