@@ -209,28 +209,26 @@ const ROADMAP_DATA: Record<'ia' | 'eng' | 'pesquisa', RoadmapPhase[]> = {
       status: 'done',
       statusLabel: { pt: '✓ Concluído', en: '✓ Completed' },
       title: {
-        pt: 'Mapeamento Sistemático da Literatura em IA e Software',
-        en: 'Systematic Literature Mapping in AI & Software',
+        pt: 'Revisão da Literatura: OPs, Colaboração & Engajamento',
+        en: 'Literature Review: Project Observatories, Collaboration & Engagement',
       },
       desc: {
-        pt: 'Revisão sistemática de artigos internacionais sobre como a IA Generativa e os assistentes de código impactam a velocidade, qualidade, arquitetura e manutenibilidade em projetos de software reais.',
-        en: 'Systematic literature review analyzing how Generative AI and coding assistants impact delivery speed, architectural quality, and maintainability across real-world software engineering projects.',
+        pt: 'Estudo sobre Observatórios de Projetos (Modelo MPO), mecanismos de colaboração e interatividade para transformar painéis estáticos em ambientes participativos.',
+        en: 'Study on Project Observatories (MPO Model), collaboration mechanisms, and interactivity to turn static dashboards into participatory environments.',
       },
       bullets: {
         pt: [
-          'Levantamento de frameworks acadêmicos de maturidade de código',
-          'Análise de métricas de engenharia de software tradicionais vs IA',
-          'Identificação de lacunas na literatura científica global',
-          'Apresentações e seminários técnicos no CIn/UFPE',
+          'Mapeamento de Observatórios de Projetos e Modelo MPO',
+          'Levantamento de mecanismos de colaboração e engajamento',
+          'Definição da pergunta de pesquisa e protocolo metodológico (DSR)',
         ],
         en: [
-          'Mapping academic software maturity frameworks',
-          'Evaluating traditional software engineering metrics vs AI assistance',
-          'Identifying research gaps in international literature',
-          'Technical presentations and research seminars at CIn/UFPE',
+          'Mapping Project Observatories and the MPO Model',
+          'Cataloging collaboration and engagement mechanisms',
+          'Research question and Design Science Research (DSR) protocol',
         ],
       },
-      stack: ['Software Engineering', 'Research Methodology', 'Empirical Studies'],
+      stack: ['Observatórios de Projetos', 'Modelo MPO', 'Colaboração', 'Engajamento'],
     },
     {
       id: 'pesq-2',
@@ -238,28 +236,26 @@ const ROADMAP_DATA: Record<'ia' | 'eng' | 'pesquisa', RoadmapPhase[]> = {
       status: 'current',
       statusLabel: { pt: '● Em andamento · 2024.2 a 2026.2', en: '● In progress · 2024.2 to 2026.2' },
       title: {
-        pt: 'Dissertação de Mestrado no Centro de Informática (CIn/UFPE)',
-        en: "Master's Thesis at Informatics Center (CIn/UFPE)",
+        pt: 'Dissertação de Mestrado no CIn/UFPE',
+        en: "Master's Thesis at CIn/UFPE",
       },
       desc: {
-        pt: 'Pesquisa orientada pelo Prof. Dr. Hermano Perrelli de Moura com foco na avaliação da maturidade de projetos de software com apoio de Inteligência Artificial, gerando modelos preditivos e empíricos.',
-        en: 'Research advised by Prof. Dr. Hermano Perrelli de Moura focused on evaluating software project maturity supported by Artificial Intelligence, generating empirical and predictive evaluation models.',
+        pt: 'Pesquisa orientada pelo Prof. Dr. Hermano Perrelli de Moura sobre promoção de engajamento em Observatórios de Projetos por meio de mecanismos de colaboração, com catálogo e prova de conceito.',
+        en: 'Research advised by Prof. Dr. Hermano Perrelli de Moura on fostering engagement in Project Observatories through collaboration mechanisms, including a catalog and proof-of-concept prototype.',
       },
       bullets: {
         pt: [
           'Orientador: Prof. Dr. Hermano Perrelli de Moura',
-          'Área: Engenharia de Software e Linguagens de Programação',
-          'Experimentação empírica com repositórios e times de engenharia',
-          'Preparação da Dissertação final e artigos científicos para conferências',
+          'Catálogo de mecanismos de colaboração + Prova de conceito',
+          'Avaliação de engajamento e redação da dissertação',
         ],
         en: [
           'Advisor: Prof. Dr. Hermano Perrelli de Moura',
-          'Field: Software Engineering and Programming Languages',
-          'Empirical experimentation across repositories and dev teams',
-          'Preparation of Master Thesis defense and international papers',
+          'Collaboration mechanisms catalog + Proof of concept',
+          'Engagement evaluation and thesis writing',
         ],
       },
-      stack: ['CIn/UFPE', 'Mestrado', 'Hermano Perrelli', 'Empirical AI'],
+      stack: ['CIn/UFPE', 'Mestrado', 'DSR', 'Hermano Perrelli'],
     },
   ],
 };
@@ -293,6 +289,7 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
         'Agentes de IA',
         'Multi-Agent Systems',
         'Skills',
+        'Socratic Code Mentor (lari-skills)',
         'MCP',
         'Function Calling',
         'RAG',
@@ -443,12 +440,6 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
               {Icon.external}
             </span>
           </div>
-
-          <svg className="bento-kinetic-geo geo-skills" viewBox="0 0 180 120" fill="none" aria-hidden="true">
-            <circle cx="130" cy="60" r="48" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
-            <circle cx="130" cy="60" r="24" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="82" cy="60" r="5.5" fill="#FFD23F" />
-          </svg>
         </button>
       )}
 
@@ -507,7 +498,7 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
                       width: `${Math.round(
                         (currentRoadmapPhases.filter((p) => p.status === 'done').length /
                           currentRoadmapPhases.length) *
-                          100
+                        100
                       )}%`,
                     }}
                   />
@@ -614,6 +605,42 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
                 </span>
               ))}
             </div>
+
+            {current.id === 'ia' && (
+              <div
+                style={{
+                  marginTop: 14,
+                  paddingTop: 14,
+                  borderTop: '1px solid var(--line-soft)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div>
+                  <span className="mono" style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--klein)' }}>
+                    AGENT SKILL · LARI-SKILLS
+                  </span>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--muted)', margin: '2px 0 0' }}>
+                    {isPt
+                      ? 'socratic-code-mentor — mentoria socrática de code review para devs sem entregar a solução pronta.'
+                      : 'socratic-code-mentor — Socratic code review mentoring for developers without handing over the final solution.'}
+                  </p>
+                </div>
+                <a
+                  href="https://github.com/larialbu/lari-skills/blob/main/skills/beta/socratic-code-mentor/SKILL.md"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-yudi-secondary"
+                  style={{ padding: '7px 14px', fontSize: '0.82rem', flexShrink: 0 }}
+                  id="link-socratic-code-mentor"
+                >
+                  {Icon.github} socratic-code-mentor {Icon.external}
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </Modal>

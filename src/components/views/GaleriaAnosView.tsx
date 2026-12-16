@@ -60,6 +60,14 @@ const YEAR_GALLERY: YearEntry[] = [
           en: 'One-on-one mentoring at Tech Woman · Porto Digital',
         },
       },
+      {
+        src: '/ambassadors/google-gemini-ativacao.jpg',
+        alt: 'Larissa em ativação presencial do Google Gemini',
+        caption: {
+          pt: 'Ativação presencial Google Gemini · Google Student Ambassador',
+          en: 'In-person Google Gemini activation · Google Student Ambassador',
+        },
+      },
     ],
   },
   {

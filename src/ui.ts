@@ -2,8 +2,8 @@
 // Os textos de conteúdo continuam em translations.ts.
 export const ui = {
   pt: {
-    nav_about: 'Sobre mim',
-    nav_about_me: 'Sobre mim',
+    nav_about: 'Início',
+    nav_about_me: 'Início',
     nav_trajectory: 'Trajetória',
     nav_experience: 'Experiência',
     nav_education: 'Formação',
@@ -64,7 +64,8 @@ export const ui = {
     tab_ambassador_desc: 'Google, Alura, HostGator e @lari.devcode',
     tab_mediakit: 'Embaixadorias & Media Kit',
     tab_mediakit_desc: 'Google, Alura, HostGator, Publis & Cupons',
-    tab_gallery: 'Galeria dos Anos',
+    tab_hub: 'Minha bagagem',
+    tab_gallery: 'Galeria',
     tab_gallery_desc: 'Minha jornada na tech desde 2021',
     tab_projects: 'Skills, Roadmap & Projetos',
     tab_projects_desc: 'Stack, estudos, projetos pessoais e open source',
@@ -72,8 +73,8 @@ export const ui = {
     mediakit_cta_sub: 'Solicite a apresentação comercial e valores via WhatsApp.',
   },
   en: {
-    nav_about: 'About me',
-    nav_about_me: 'About me',
+    nav_about: 'Home',
+    nav_about_me: 'Home',
     nav_trajectory: 'Trajectory',
     nav_experience: 'Experience',
     nav_education: 'Education',
@@ -134,7 +135,8 @@ export const ui = {
     tab_ambassador_desc: 'Google, Alura, HostGator & @lari.devcode',
     tab_mediakit: 'Ambassadors & Media Kit',
     tab_mediakit_desc: 'Google, Alura, HostGator, Sponsorships & Coupons',
-    tab_gallery: 'Yearly Gallery',
+    tab_hub: 'My journey & work',
+    tab_gallery: 'Gallery',
     tab_gallery_desc: 'My journey in tech since 2021',
     tab_projects: 'Skills, Roadmap & Projects',
     tab_projects_desc: 'Stack, study roadmap, personal & open source',

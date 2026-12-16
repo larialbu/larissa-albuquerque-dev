@@ -4,11 +4,15 @@ import type { UI, Lang } from '../../ui';
 import { contentVideos, type ContentVideo } from '../../data/mediaKit';
 import { Icon } from '../atoms/Icons';
 import { Modal } from '../organisms/Modal';
+import { CuponsSection } from '../sections/CuponsSection';
 
 interface ParceriasMediaKitViewProps {
   t: TranslationSet;
   u: UI;
   lang: Lang;
+  embedded?: boolean;
+  forcedTab?: 'all' | 'embaixadorias' | 'mediakit' | 'cupons';
+  hideCoupons?: boolean;
 }
 
 interface AmbassadorDetail {
@@ -23,13 +27,22 @@ interface AmbassadorDetail {
   impactTitle: string;
   impacts: string[];
   coupon?: string;
+  image?: { src: string; alt: string; caption?: string };
   links?: { label: string; href: string }[];
 }
 
 type ActiveSectionTab = 'all' | 'embaixadorias' | 'mediakit' | 'cupons';
 
-export function ParceriasMediaKitView({ t, u, lang }: ParceriasMediaKitViewProps) {
-  const [activeTab, setActiveTab] = useState<ActiveSectionTab>('all');
+export function ParceriasMediaKitView({
+  t,
+  u,
+  lang,
+  embedded = false,
+  forcedTab,
+  hideCoupons = false,
+}: ParceriasMediaKitViewProps) {
+  const [internalTab, setInternalTab] = useState<ActiveSectionTab>('all');
+  const activeTab = forcedTab ?? internalTab;
   const [selectedBrand, setSelectedBrand] = useState<string>('all');
   const [activeVideoModal, setActiveVideoModal] = useState<ContentVideo | null>(null);
   const [selectedAmbassador, setSelectedAmbassador] = useState<AmbassadorDetail | null>(null);
@@ -66,6 +79,15 @@ export function ParceriasMediaKitView({ t, u, lang }: ParceriasMediaKitViewProps
           ? 'Capacitação prática em Gemini, Inteligência Artificial e ecossistema de APIs para estudantes.'
           : 'Hands-on training in Gemini, Artificial Intelligence, and developer APIs for students.',
       ],
+      image: {
+        src: '/ambassadors/google-gemini-ativacao.jpg',
+        alt: isPt
+          ? 'Larissa em ação presencial do Google Gemini como Google Student Ambassador'
+          : 'Larissa at an in-person Google Gemini activation as Google Student Ambassador',
+        caption: isPt
+          ? 'Ativação presencial Google Gemini · Google Student Ambassador'
+          : 'In-person Google Gemini activation · Google Student Ambassador',
+      },
       links: [{ label: 'Centro de Informática UFPE', href: 'https://www.cin.ufpe.br' }],
     },
     {
@@ -135,57 +157,19 @@ export function ParceriasMediaKitView({ t, u, lang }: ParceriasMediaKitViewProps
         isPt ? 'Repositórios públicos no GitHub com boas práticas, TypeScript e integração com IA' : 'Public GitHub repositories with clean code, TypeScript, and AI integrations',
         isPt ? 'Comunidade engajada com mais de 500k de alcance impulsionando mulheres e novos talentos na tecnologia' : 'Engaged community with 500k+ reach empowering women and new tech talent',
       ],
+      image: {
+        src: '/ambassadors/lari-devcode.jpg',
+        alt: isPt
+          ? 'Larissa Albuquerque — Criadora de conteúdo no @lari.devcode'
+          : 'Larissa Albuquerque — Tech content creator at @lari.devcode',
+        caption: isPt
+          ? 'Ecossistema @lari.devcode · Conteúdo sobre Engenharia de Software & IA'
+          : '@lari.devcode Ecosystem · Software Engineering & AI content',
+      },
       links: [
         { label: 'Instagram @lari.devcode', href: 'https://www.instagram.com/lari.devcode' },
         { label: 'GitHub @larialbu', href: 'https://github.com/larialbu' },
       ],
-    },
-  ];
-
-  const coupons = [
-    {
-      id: 'hostgator',
-      name: 'HostGator',
-      title: t.proj_partners_hostgator_title,
-      desc: t.proj_partners_hostgator_desc,
-      coupon: 'LARIDEV',
-      btn: t.proj_partners_hostgator_btn,
-      link: 'https://www.hostgator.com.br/allpass',
-    },
-    {
-      id: 'alura',
-      name: 'Alura',
-      title: isPt ? 'Assinatura Alura com Desconto' : 'Alura Subscription Discount',
-      desc: isPt ? 'Desconto exclusivo para a maior plataforma tech do Brasil.' : 'Exclusive discount for the top tech platform in Brazil.',
-      coupon: 'star_lari',
-      btn: t.proj_partners_alura_btn,
-      link: 'https://www.alura.com.br/indique-e-ganhe/larissaamca',
-    },
-    {
-      id: 'useti',
-      name: 'Use_T.I',
-      title: t.proj_partners_usetii_title,
-      desc: t.proj_partners_usetii_desc,
-      coupon: 'laridev',
-      btn: t.proj_partners_usetii_btn,
-      link: 'https://www.useti.shop/useti',
-    },
-    {
-      id: 'cdc',
-      name: 'Casa do Código',
-      title: t.proj_partners_cdc_title,
-      desc: t.proj_partners_cdc_desc,
-      coupon: 'AF-b5d2572e',
-      btn: t.proj_partners_cdc_btn,
-      link: 'https://www.casadocodigo.com.br/?cupom=AF-b5d2572e',
-    },
-    {
-      id: 'fiap',
-      name: 'FIAP',
-      title: t.proj_partners_fiap_title,
-      desc: t.proj_partners_fiap_desc,
-      btn: t.proj_partners_fiap_btn,
-      link: 'https://www.instagram.com/lari.devcode',
     },
   ];
 
@@ -206,64 +190,70 @@ export function ParceriasMediaKitView({ t, u, lang }: ParceriasMediaKitViewProps
   };
 
   return (
-    <div id="view-panel-mediakit" className="view-panel fade-in">
-      <section className="section view-panel-section">
+    <div id="view-panel-mediakit" className={embedded ? 'fade-in' : 'view-panel fade-in'}>
+      <section
+        className={embedded ? 'section' : 'section view-panel-section'}
+        style={embedded ? { paddingTop: 0 } : undefined}
+      >
         <div className="container">
-          {/* Header limpo e objetivo */}
-          <div className="section-head reveal in" style={{ marginBottom: 20 }}>
-            <div>
-              <h2 className="section-title">
-                {isPt ? 'Embaixadorias & Media Kit' : 'Ambassadorships & Media Kit'}
-              </h2>
-              <p className="section-sub" style={{ maxWidth: 560 }}>
-                {isPt
-                  ? 'Google, Alura, HostGator, publis no @lari.devcode e cupons exclusivos.'
-                  : 'Google, Alura, HostGator, campaigns on @lari.devcode, and exclusive coupons.'}
-              </p>
-            </div>
-          </div>
+          {/* Header e Abas apenas no modo standalone (evita abas duplicadas dentro de Minha bagagem) */}
+          {!embedded && (
+            <>
+              <div className="section-head reveal in" style={{ marginBottom: 20 }}>
+                <div>
+                  <h2 className="section-title">
+                    {isPt ? 'Embaixadorias & Media Kit' : 'Ambassadorships & Media Kit'}
+                  </h2>
+                  <p className="section-sub" style={{ maxWidth: 560 }}>
+                    {isPt
+                      ? 'Google, Alura, HostGator, publis no @lari.devcode e cupons exclusivos.'
+                      : 'Google, Alura, HostGator, campaigns on @lari.devcode, and exclusive coupons.'}
+                  </p>
+                </div>
+              </div>
 
-          {/* Abas: Todos (corrido) + Embaixadorias · Media Kit & Publis · Cupons */}
-          <div className="acad-tabs-container reveal in" style={{ marginBottom: 32 }}>
-            <div className="acad-tabs-pill-wrap" role="tablist" aria-label="Todos, Embaixadorias, Media Kit ou Cupons">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'all'}
-                className={`acad-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
-                onClick={() => setActiveTab('all')}
-              >
-                {isPt ? 'Todos' : 'All'}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'embaixadorias'}
-                className={`acad-tab-btn ${activeTab === 'embaixadorias' ? 'active' : ''}`}
-                onClick={() => setActiveTab('embaixadorias')}
-              >
-                {isPt ? 'Embaixadorias' : 'Ambassadors'}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'mediakit'}
-                className={`acad-tab-btn ${activeTab === 'mediakit' ? 'active' : ''}`}
-                onClick={() => setActiveTab('mediakit')}
-              >
-                {isPt ? 'Media Kit & Publis' : 'Media Kit & Reels'}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'cupons'}
-                className={`acad-tab-btn ${activeTab === 'cupons' ? 'active' : ''}`}
-                onClick={() => setActiveTab('cupons')}
-              >
-                {isPt ? 'Cupons (5)' : 'Coupons (5)'}
-              </button>
-            </div>
-          </div>
+              <div className="acad-tabs-container reveal in" style={{ marginBottom: 32 }}>
+                <div className="acad-tabs-pill-wrap" role="tablist" aria-label="Todos, Embaixadorias, Media Kit ou Cupons">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'all'}
+                    className={`acad-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
+                    onClick={() => setInternalTab('all')}
+                  >
+                    {isPt ? 'Todos' : 'All'}
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'embaixadorias'}
+                    className={`acad-tab-btn ${activeTab === 'embaixadorias' ? 'active' : ''}`}
+                    onClick={() => setInternalTab('embaixadorias')}
+                  >
+                    {isPt ? 'Embaixadorias' : 'Ambassadors'}
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'mediakit'}
+                    className={`acad-tab-btn ${activeTab === 'mediakit' ? 'active' : ''}`}
+                    onClick={() => setInternalTab('mediakit')}
+                  >
+                    {isPt ? 'Media Kit & Publis' : 'Media Kit & Reels'}
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'cupons'}
+                    className={`acad-tab-btn ${activeTab === 'cupons' ? 'active' : ''}`}
+                    onClick={() => setInternalTab('cupons')}
+                  >
+                    {isPt ? 'Cupons (5)' : 'Coupons (5)'}
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
 
           {/* 1: EMBAIXADORIAS */}
           {(activeTab === 'all' || activeTab === 'embaixadorias') && (
@@ -297,6 +287,12 @@ export function ParceriasMediaKitView({ t, u, lang }: ParceriasMediaKitViewProps
                         {Icon.external}
                       </span>
                     </div>
+
+                    {item.image && (
+                      <div className="amb-card-photo">
+                        <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+                      </div>
+                    )}
 
                     <p className="trajetoria-dual-desc">{item.short}</p>
 
@@ -419,48 +415,15 @@ export function ParceriasMediaKitView({ t, u, lang }: ParceriasMediaKitViewProps
             </div>
           )}
 
-          {/* 3: CUPONS (direto no fundo limpo, sem caixa duplicada) */}
-          {(activeTab === 'all' || activeTab === 'cupons') && (
+          {/* 3: CUPONS (oculto quando hideCoupons=true, ex: dentro de Minha bagagem) */}
+          {!hideCoupons && (activeTab === 'all' || activeTab === 'cupons') && (
             <div className="fade-in" key="tab-cupons">
               {activeTab === 'all' && (
                 <div className="unified-sub-head">
                   <h3>{isPt ? 'Cupons Exclusivos' : 'Exclusive Coupons'}</h3>
                 </div>
               )}
-              <div className="coupons-clean-grid">
-                {coupons.map((p) => (
-                  <article key={p.id} className="coupon-clean-card reveal in">
-                    <div className="partner-mini-head">
-                      <span className="partner-name">{p.name}</span>
-                      {p.coupon && (
-                        <button
-                          type="button"
-                          className="coupon"
-                          onClick={() => copyCoupon(p.coupon!)}
-                          id={`coupon-${p.id}`}
-                          title={u.copy}
-                        >
-                          {copiedCoupon === p.coupon ? u.copied : p.coupon} {Icon.copy}
-                        </button>
-                      )}
-                    </div>
-                    <h3 className="coupon-clean-title">{p.title}</h3>
-                    <p className="coupon-clean-desc">{p.desc}</p>
-                    <div style={{ marginTop: 'auto', paddingTop: 6 }}>
-                      <a
-                        className="btn btn-yudi-secondary"
-                        style={{ padding: '8px 16px', fontSize: '0.84rem' }}
-                        href={p.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        id={`partner-${p.id}`}
-                      >
-                        {p.btn} {Icon.arrow}
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <CuponsSection t={t} u={u} lang={lang} />
             </div>
           )}
         </div>
@@ -483,6 +446,17 @@ export function ParceriasMediaKitView({ t, u, lang }: ParceriasMediaKitViewProps
             </div>
 
             <div className="divider" />
+
+            {selectedAmbassador.image && (
+              <div className="comm-modal-gallery">
+                <div className="comm-modal-main-photo">
+                  <img src={selectedAmbassador.image.src} alt={selectedAmbassador.image.alt} />
+                </div>
+                {selectedAmbassador.image.caption && (
+                  <p className="comm-modal-caption">{selectedAmbassador.image.caption}</p>
+                )}
+              </div>
+            )}
 
             <p style={{ lineHeight: 1.65, color: 'var(--muted)', margin: 0 }}>{selectedAmbassador.desc}</p>
 

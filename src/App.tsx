@@ -4,29 +4,38 @@ import { ui, type Lang } from './ui';
 import { Nav } from './components/organisms/Nav';
 import type { PortfolioTab } from './components/molecules/ViewSelector';
 import { CoreProfissionalView } from './components/views/CoreProfissionalView';
+import { AtuacaoUnificadaView } from './components/views/AtuacaoUnificadaView';
 import { ComunidadesLiderancaView } from './components/views/ComunidadesLiderancaView';
 import { ParceriasMediaKitView } from './components/views/ParceriasMediaKitView';
-import { GaleriaAnosView } from './components/views/GaleriaAnosView';
 import { SkillsRoadmapProjetosView } from './components/views/SkillsRoadmapProjetosView';
 import { Produtos } from './components/sections/Produtos';
 import { Contato } from './components/sections/Contato';
+import profileImg from './assets/larissa.jpeg';
 
 import './index.css';
 import './styles/redesign.css';
 
 function getInitialTab(): PortfolioTab {
   const hash = window.location.hash.replace('#', '').toLowerCase();
-  if (hash === 'produtos' || hash === 'servicos' || hash === 'saas') {
-    return 'produtos';
+  if (
+    hash === 'hub' ||
+    hash === 'produtos' ||
+    hash === 'servicos' ||
+    hash === 'saas' ||
+    hash === 'comunidades' ||
+    hash === 'lideranca' ||
+    hash === 'participacao' ||
+    hash === 'embaixadorias' ||
+    hash === 'opensource' ||
+    hash === 'open-source' ||
+    hash === 'mediakit' ||
+    hash === 'publi' ||
+    hash === 'parcerias'
+  ) {
+    return 'hub';
   }
-  if (hash === 'comunidades' || hash === 'lideranca' || hash === 'participacao') {
-    return 'comunidades';
-  }
-  if (hash === 'embaixadorias' || hash === 'opensource' || hash === 'open-source' || hash === 'mediakit' || hash === 'publi' || hash === 'parcerias') {
-    return 'mediakit';
-  }
-  if (hash === 'galeria' || hash === 'anos' || hash === 'gallery') {
-    return 'galeria';
+  if (hash === 'projetos' || hash === 'skills' || hash === 'roadmap') {
+    return 'projetos';
   }
   return 'core';
 }
@@ -151,13 +160,36 @@ function App() {
         onContactClick={handleContactClick}
       />
 
+      {/* Link global no topo direito em todas as telas: Skills & Cupons */}
+      <div className="hero-resources-wrap">
+        <button
+          type="button"
+          className={`hero-resources-pill ${activeTab === 'projetos' ? 'is-active' : ''}`}
+          id="btn-resources-skills"
+          onClick={() => handleTabChange('projetos')}
+        >
+          <img src={profileImg} alt="" className="hero-resources-avatar" aria-hidden="true" />
+          <span className="hero-resources-text mono">
+            {lang === 'pt' ? 'Todos os meus recursos:' : 'All my resources:'}
+          </span>
+          <span className="hero-resources-link mono">
+            {lang === 'pt' ? 'Skills & Cupons →' : 'Skills & Coupons →'}
+          </span>
+        </button>
+      </div>
+
       <main>
-        {/* Visão 1: Core Profissional (Default) */}
+        {/* Visão 1: Core Profissional / Início (Default) */}
         {activeTab === 'core' && (
           <CoreProfissionalView t={t} u={u} lang={lang} />
         )}
 
-        {/* Visão 2: Produtos & Serviços (SaaS sob demanda) */}
+        {/* Visão 2: Sessão Unificada (Produtos, Comunidades & Embaixadorias/Media Kit) */}
+        {activeTab === 'hub' && (
+          <AtuacaoUnificadaView t={t} u={u} lang={lang} />
+        )}
+
+        {/* Visão 2b: Produtos & Serviços (SaaS sob demanda) */}
         {activeTab === 'produtos' && (
           <div id="view-panel-produtos" className="view-panel fade-in">
             <Produtos u={u} lang={lang} />
@@ -172,11 +204,6 @@ function App() {
         {/* Visão 4: Embaixadorias, Parcerias & Media Kit (Unificada) */}
         {activeTab === 'mediakit' && (
           <ParceriasMediaKitView t={t} u={u} lang={lang} />
-        )}
-
-        {/* Visão 5: Galeria dos Anos (2021 — 2026) */}
-        {activeTab === 'galeria' && (
-          <GaleriaAnosView lang={lang} />
         )}
 
         {/* Visão 6: Skills, Roadmaps, Projetos Pessoais & Open Source */}

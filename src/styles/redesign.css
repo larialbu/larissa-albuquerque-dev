@@ -167,8 +167,8 @@ body {
 .nav-floating-capsule {
   position: fixed;
   top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 20px;
+  left: auto;
   z-index: 200;
   display: inline-flex;
   align-items: center;
@@ -184,6 +184,16 @@ body {
     inset 0 -2px 0 rgba(17, 19, 24, 0.06),
     0 14px 30px -12px rgba(17, 19, 24, 0.2);
   max-width: calc(100vw - 20px);
+  view-transition-name: floating-nav;
+  transition: top 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+.nav-floating-capsule.is-scrolled {
+  top: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 18px 36px -10px rgba(17, 19, 24, 0.24);
 }
 
 .nav-capsule-logo {
@@ -212,19 +222,41 @@ body {
   padding: 0 4px 0 2px;
 }
 
-.nav-select-wrapper.is-active .nav-select-display {
+.nav-bauhaus-triad span {
+  transition: transform 0.35s var(--ease);
+}
+
+.nav-floating-capsule:hover .nav-bauhaus-triad .triad-circle {
+  transform: translateY(-2px) scale(1.12);
+}
+
+.nav-floating-capsule:hover .nav-bauhaus-triad .triad-square {
+  transform: rotate(45deg) scale(1.06);
+}
+
+.nav-floating-capsule:hover .nav-bauhaus-triad .triad-triangle {
+  transform: translateY(-2px) rotate(12deg);
+}
+
+.nav-select-wrapper .nav-select-display {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--ink);
-  color: #ffffff;
-  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius-pill);
   padding: 7px 14px;
   font-size: 0.84rem;
   font-weight: 700;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.nav-select-wrapper.is-active .nav-select-display {
+  background: var(--ink);
+  color: #ffffff;
+  border: 1.5px solid var(--ink);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
 .nav-select-led {
@@ -233,6 +265,17 @@ body {
   border-radius: 50%;
   background: var(--marigold);
   flex-shrink: 0;
+  animation: ledPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes ledPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 210, 63, 0);
+  }
 }
 
 .nav-select-wrapper:hover .nav-select-display {
@@ -241,20 +284,54 @@ body {
   color: #ffffff;
 }
 
+.nav-capsule-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-capsule-links::-webkit-scrollbar {
+  display: none;
+}
+
 .nav-capsule-link {
   padding: 7px 14px;
   border-radius: var(--radius-pill);
   border: 1.5px solid transparent;
+  background: transparent;
+  font-family: inherit;
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .nav-capsule-link:hover {
   border-color: var(--ink);
   background: var(--bg);
+}
+
+.nav-capsule-link.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.nav-capsule-link.is-active:hover {
+  background: var(--klein);
+  border-color: var(--ink);
+}
+
+.nav-capsule-link.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .nav-capsule-lang {
@@ -280,10 +357,79 @@ body {
    2. HERO — OPEN UNBOXED EDITORIAL × SPACE AGE DOME & BAUHAUS ORBITALS
    ========================================================================== */
 .hero-orbital-section {
-  padding-top: clamp(108px, 11.5vw, 138px);
+  padding-top: clamp(108px, 10.5vw, 132px);
   padding-bottom: 0;
   position: relative;
   overflow: hidden;
+}
+
+/* External Yudi-inspired Resources Line on Top-Right (below the right-side navbar) */
+.hero-resources-wrap {
+  position: absolute;
+  top: 88px;
+  right: 24px;
+  z-index: 150;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-resources-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 4px 2px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.hero-resources-pill:hover .hero-resources-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: translateX(2px);
+}
+
+.hero-resources-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.hero-resources-text {
+  font-size: 0.91rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hero-resources-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.91rem;
+  font-weight: 700;
+  color: var(--klein);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.hero-resources-link.is-coral {
+  color: var(--coral-ink);
+}
+
+.hero-resources-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: translateX(2px);
+}
+
+.hero-resources-sep {
+  color: var(--faint);
+  font-weight: 700;
 }
 
 .hero-orbital-grid {
@@ -370,12 +516,33 @@ body {
   font-weight: 700;
 }
 
-.ink-klein {
-  color: var(--klein) !important;
+.hero-inline-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  font-weight: 800;
+  font-size: 0.9em;
+  line-height: 1.35;
+  vertical-align: baseline;
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
-.ink-coral {
-  color: var(--coral-ink) !important;
+.hero-inline-badge:hover {
+  transform: translateY(-1px);
+}
+
+.hero-inline-badge.badge-klein {
+  background: var(--klein-soft);
+  color: var(--klein);
+  border-color: var(--klein);
+}
+
+.hero-inline-badge.badge-coral {
+  background: var(--coral-soft);
+  color: var(--coral-ink);
+  border-color: var(--coral-ink);
 }
 
 .hero-cta-row {
@@ -403,9 +570,11 @@ body {
   transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
 }
 
-.btn-studio-primary svg {
+.btn-studio-primary svg,
+.btn-studio-outline svg {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
 }
 
 .btn-studio-primary .arrow-shift {
@@ -441,17 +610,11 @@ body {
   transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
 }
 
-.btn-studio-outline svg {
-  width: 16px;
-  height: 16px;
-}
-
 .btn-studio-outline:hover {
   background: var(--marigold);
   transform: translateY(-2px);
 }
 
-/* Open Floating Social Pills */
 .hero-orbital-socials {
   display: flex;
   align-items: center;
@@ -499,7 +662,7 @@ body {
   color: var(--ink);
 }
 
-/* Right Column: Open Floating Space Age Dome + Bauhaus Geometric Elements Around It */
+/* Right Column: Open Space Age Dome + 3D Multi-Plane Parallax */
 .hero-orbital-visual {
   display: flex;
   justify-content: center;
@@ -507,6 +670,9 @@ body {
 }
 
 .orbital-sculpture {
+  --mx: 0;
+  --my: 0;
+  perspective: 960px;
   position: relative;
   width: 292px;
   padding: 16px;
@@ -515,7 +681,6 @@ body {
   justify-content: center;
 }
 
-/* Bauhaus Marigold Sun Disc behind top-left of portrait */
 .orbital-sun-disc {
   position: absolute;
   width: 142px;
@@ -526,10 +691,16 @@ body {
   top: -10px;
   left: -18px;
   z-index: 0;
+  transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -14px), 0);
   transition: transform 0.45s var(--ease);
+  will-change: transform;
 }
 
-/* Bauhaus Vermilion Rounded Square behind bottom-right of portrait */
+.orbital-sculpture:hover .orbital-sun-disc {
+  transform: translate3d(calc(var(--mx, 0) * -18px - 4px), calc(var(--my, 0) * -16px - 4px), 0)
+    scale(1.05);
+}
+
 .orbital-coral-block {
   position: absolute;
   width: 72px;
@@ -540,19 +711,38 @@ body {
   bottom: 10px;
   right: -10px;
   z-index: 0;
-  transform: rotate(10deg);
+  transform: translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * 12px), 0)
+    rotate(calc(10deg + var(--mx, 0) * 10deg));
   transition: transform 0.45s var(--ease);
-}
-
-.orbital-sculpture:hover .orbital-sun-disc {
-  transform: translate(-5px, -5px) scale(1.04);
+  will-change: transform;
 }
 
 .orbital-sculpture:hover .orbital-coral-block {
-  transform: translate(4px, 4px) rotate(18deg);
+  transform: translate3d(calc(var(--mx, 0) * -14px + 4px), calc(var(--my, 0) * 14px + 4px), 0)
+    rotate(calc(18deg + var(--mx, 0) * 10deg));
 }
 
-/* Space Age Dashed Orbital Ring + Satellites */
+.orbital-spark-badge {
+  position: absolute;
+  top: 52px;
+  left: -12px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 20px -6px rgba(17, 19, 24, 0.18);
+  transform: translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * -10px), 0);
+  transition: background-color 0.25s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-spark-badge {
+  background: var(--marigold);
+}
+
 .orbital-ring-svg {
   position: absolute;
   inset: -6px;
@@ -561,15 +751,57 @@ body {
   color: rgba(17, 19, 24, 0.28);
   z-index: 1;
   pointer-events: none;
+  transform: translate3d(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -7px), 0);
   transition: color 0.35s var(--ease), transform 0.45s var(--ease);
 }
 
 .orbital-sculpture:hover .orbital-ring-svg {
   color: var(--klein);
-  transform: rotate(1.8deg);
+  transform: translate3d(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -7px), 0) rotate(2deg);
 }
 
-/* Open Space Age Dome-Arch Portrait */
+.orbital-track-dash {
+  animation: orbitalDashFlow 18s linear infinite;
+}
+
+@keyframes orbitalDashFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+
+.orbital-node-blue {
+  transform-origin: 52px 54px;
+  animation: satellitePulse 3.4s ease-in-out infinite;
+}
+
+.orbital-node-coral {
+  transform-origin: 279px 309px;
+  animation: satelliteSpin 9s linear infinite;
+}
+
+@keyframes satellitePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.24);
+  }
+}
+
+@keyframes satelliteSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .orbital-photo-dome {
   position: relative;
   z-index: 2;
@@ -583,7 +815,12 @@ body {
     0 0 0 5px #ffffff,
     0 0 0 6.5px var(--ink),
     0 24px 48px -16px rgba(17, 19, 24, 0.22);
-  transition: transform 0.4s var(--ease);
+  transform: perspective(920px)
+    rotateX(calc(var(--my, 0) * -6.5deg))
+    rotateY(calc(var(--mx, 0) * 7.5deg))
+    translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 5px), 0);
+  transition: box-shadow 0.4s var(--ease);
+  will-change: transform;
 }
 
 .orbital-photo-dome img {
@@ -591,13 +828,38 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.55s var(--ease);
 }
 
 .orbital-sculpture:hover .orbital-photo-dome {
-  transform: translateY(-4px);
+  transform: perspective(920px)
+    rotateX(calc(var(--my, 0) * -6.5deg))
+    rotateY(calc(var(--mx, 0) * 7.5deg))
+    translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 5px - 3px), 0);
+  box-shadow:
+    0 0 0 5px #ffffff,
+    0 0 0 6.5px var(--ink),
+    0 30px 56px -16px rgba(17, 19, 24, 0.28);
 }
 
-/* Floating Vertical Bauhaus Triad Capsule (● ■ ▲) */
+.orbital-sculpture:hover .orbital-photo-dome img {
+  transform: scale(1.035);
+}
+
+.orbital-dome-sheen {
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 34%,
+    transparent 64%
+  );
+  mix-blend-mode: soft-light;
+  transform: translate3d(calc(var(--mx, 0) * -22%), calc(var(--my, 0) * -18%), 0);
+}
+
 .orbital-triad-float {
   position: absolute;
   top: 32px;
@@ -612,15 +874,24 @@ body {
   background: #ffffff;
   border: 1.5px solid var(--ink);
   box-shadow: 0 12px 24px -8px rgba(17, 19, 24, 0.18);
-  animation: orbitalFloat 5.5s ease-in-out infinite;
+  transform: translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 12px), 0);
+  transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-/* Floating Space Age Role Pill at Bottom-Left */
+.orbital-triad-float span {
+  transition: transform 0.35s var(--ease);
+}
+
+.orbital-sculpture:hover .orbital-triad-float .triad-square {
+  transform: rotate(45deg);
+}
+
 .orbital-exp-pill {
   position: absolute;
   bottom: 4px;
   left: -18px;
   z-index: 4;
+  min-width: 196px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -633,7 +904,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.05em;
   box-shadow: 0 12px 26px -8px rgba(17, 19, 24, 0.28);
-  animation: orbitalFloat 6.2s ease-in-out 0.8s infinite;
+  transform: translate3d(calc(var(--mx, 0) * 13px), calc(var(--my, 0) * -9px), 0);
 }
 
 .orbital-exp-dot {
@@ -641,15 +912,26 @@ body {
   height: 8px;
   border-radius: 50%;
   background: var(--marigold);
+  flex-shrink: 0;
 }
 
-@keyframes orbitalFloat {
+.orbital-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  background: var(--marigold);
+  border-radius: 1px;
+  margin-left: 1px;
+  animation: cursorBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
   0%,
   100% {
-    transform: translateY(0);
+    opacity: 1;
   }
   50% {
-    transform: translateY(-5px);
+    opacity: 0;
   }
 }
 
@@ -666,11 +948,29 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--ink);
   letter-spacing: -0.01em;
+  transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.bauhaus-marquee-item .marquee-geo {
+  transition: transform 0.35s var(--ease);
+}
+
+.bauhaus-marquee-item:hover {
+  background: var(--marigold);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.bauhaus-marquee-item:hover .marquee-geo {
+  transform: rotate(180deg) scale(1.18);
 }
 
 /* Summary Dossier Modal */
@@ -782,25 +1082,36 @@ body {
 .unified-sub-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1.5px solid var(--line-soft);
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--line);
 }
 
 .unified-sub-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink);
   margin: 0;
+}
+
+.unified-sub-head h3::before {
+  content: "";
+  width: 6px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--klein) 0%, var(--klein) 65%, var(--sun) 65%);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
    4. BAUHAUS × SPACE AGE BENTO PODS (Core & Ambassadors)
    ========================================================================== */
-/* Neutralize legacy pseudo-elements from src/index.css */
 .trajetoria-dual-card::before,
 .trajetoria-dual-card::after,
 #card-experiencia::before,
@@ -811,6 +1122,7 @@ body {
 
 .trajetoria-dual-card {
   position: relative;
+  overflow: hidden !important;
   border: 1.5px solid var(--line) !important;
   border-radius: 24px !important;
   background: #ffffff !important;
@@ -824,6 +1136,13 @@ body {
   box-shadow: 0 18px 34px -16px rgba(17, 19, 24, 0.22) !important;
 }
 
+.trajetoria-dual-card.is-standby,
+.trajetoria-dual-card:disabled {
+  opacity: 0.62;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
 .trajetoria-dual-icon {
   width: 44px !important;
   height: 44px !important;
@@ -832,6 +1151,11 @@ body {
   background: var(--bg) !important;
   color: var(--ink) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.3s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease) !important;
+}
+
+.trajetoria-dual-card:hover .trajetoria-dual-icon {
+  transform: scale(1.08) rotate(-5deg);
 }
 
 .trajetoria-dual-title {
@@ -849,6 +1173,11 @@ body {
   border: 1.5px solid var(--ink) !important;
   background: #ffffff !important;
   color: var(--ink) !important;
+  transition: transform 0.28s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease) !important;
+}
+
+.trajetoria-dual-card:hover .trajetoria-dual-open-icon {
+  transform: translate(2px, -2px) scale(1.06) !important;
 }
 
 .trajetoria-dual-cta-pill {
@@ -863,6 +1192,77 @@ body {
 .trajetoria-dual-card:hover .trajetoria-dual-cta-pill {
   background: var(--ink) !important;
   color: #ffffff !important;
+}
+
+.bento-company-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.bento-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+}
+
+.bento-mini-pill.pill-light {
+  background: #ffffff;
+  border: 1px solid rgba(17, 19, 24, 0.22);
+  color: var(--ink);
+}
+
+.bento-kinetic-geo {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 144px;
+  height: 144px;
+  pointer-events: none;
+  opacity: 0.22;
+  transition: transform 0.55s var(--ease), opacity 0.35s var(--ease);
+}
+
+.bento-kinetic-geo.geo-exp {
+  color: #ffffff;
+  opacity: 0.26;
+}
+
+.bento-kinetic-geo.geo-acad {
+  color: var(--coral);
+  opacity: 0.24;
+}
+
+.bento-kinetic-geo.geo-skills {
+  right: 120px;
+  bottom: -18px;
+  width: 168px;
+  height: 112px;
+  color: var(--klein);
+  opacity: 0.16;
+}
+
+.trajetoria-dual-card:hover .bento-kinetic-geo.geo-exp {
+  transform: rotate(22deg) scale(1.1);
+  opacity: 0.42;
+}
+
+.trajetoria-dual-card:hover .bento-kinetic-geo.geo-acad {
+  transform: rotate(-14deg) scale(1.08);
+  opacity: 0.38;
+}
+
+.trajetoria-dual-card:hover .bento-kinetic-geo.geo-skills {
+  transform: translateX(10px) scale(1.08);
+  opacity: 0.3;
 }
 
 /* Pod 1: Experiência — Committed Bauhaus Klein Blue */
@@ -971,10 +1371,27 @@ body {
   color: #ffffff !important;
 }
 
-/* Ambassador Bento Pods — Distinct Dopamine Minimalist Icon Wells */
+/* Ambassador Bento Pods */
 #card-ambassador-google .trajetoria-dual-icon {
   background: var(--klein) !important;
   color: #ffffff !important;
+}
+
+.amb-card-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+}
+
+.amb-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
 
 #card-ambassador-google:hover .trajetoria-dual-cta-pill {
@@ -1045,6 +1462,48 @@ body {
   color: #ffffff !important;
   border-color: var(--ink) !important;
   box-shadow: 0 4px 10px -4px rgba(17, 19, 24, 0.28) !important;
+}
+
+.roadmap-switch-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.roadmap-track-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+}
+
+.meter-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.meter-bar {
+  width: 68px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  border: 1px solid var(--ink);
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--mint);
+  transition: width 0.45s var(--ease);
 }
 
 .roadmap-card {
@@ -1168,7 +1627,7 @@ body {
 }
 
 /* ==========================================================================
-   6. ALL MODALS & POPUPS — SPACE AGE INSTRUMENT DECK (ZERO LEGACY BLEED)
+   6. ALL MODALS & POPUPS — SPACE AGE INSTRUMENT DECK (WITH SCROLL-LOCK)
    ========================================================================== */
 html.modal-open,
 body.modal-open {
@@ -1438,7 +1897,6 @@ body.modal-open {
   color: #ffffff !important;
 }
 
-/* Community & Gallery Modal Viewers */
 .comm-modal-main-photo,
 .year-lightbox-frame,
 .instagram-embed-wrap {
@@ -1670,6 +2128,10 @@ body.modal-open {
   transform: translateY(0) !important;
 }
 
+.store-media-badges {
+  z-index: 3 !important;
+}
+
 .store-pill-badge {
   border: 1.5px solid var(--ink) !important;
   font-weight: 700 !important;
@@ -1683,10 +2145,6 @@ body.modal-open {
 .store-pill-badge.is-accent {
   background: var(--marigold) !important;
   color: var(--ink) !important;
-}
-
-.store-media-badges {
-  z-index: 3 !important;
 }
 
 .store-fav-btn {
@@ -1885,7 +2343,6 @@ body.modal-open {
   border: 1px solid rgba(17, 19, 24, 0.25);
 }
 
-/* Media Kit Bauhaus 3-Cell Counter Bar */
 .mediakit-clean-stats {
   background: #ffffff !important;
   border: 1.5px solid var(--line) !important;
@@ -1974,7 +2431,6 @@ body.modal-open {
   color: #ffffff !important;
 }
 
-/* Perforated Ticket Coupon Pods */
 .partner-mini-head {
   padding-bottom: 12px;
   margin-bottom: 4px;
@@ -2004,7 +2460,6 @@ body.modal-open {
   color: var(--ink) !important;
 }
 
-/* Galeria dos Anos — Bauhaus Chronological Archive */
 .year-card-header {
   padding-bottom: 14px;
   border-bottom: 1.5px solid var(--line-soft);
@@ -2189,6 +2644,8 @@ button.contact-line:hover {
 
 .btn-yudi-primary,
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   background: var(--klein) !important;
   border: 1.5px solid var(--ink) !important;
   color: #ffffff !important;
@@ -2230,117 +2687,8 @@ button.contact-line:hover {
 }
 
 /* ==========================================================================
-   10. RESPONSIVE POLISH & MOBILE MODAL OVERRIDE PROTECTION
+   10. CHOREOGRAPHED TRANSITIONS & LIGHT SWEEP
    ========================================================================== */
-@media (max-width: 900px) {
-  .hero-orbital-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 40px;
-  }
-
-  .hero-orbital-copy {
-    align-items: center;
-    order: 2;
-  }
-
-  .hero-orbital-visual {
-    order: 1;
-  }
-
-  .hero-cta-row,
-  .hero-orbital-socials {
-    justify-content: center;
-  }
-
-  .contact-simple-info {
-    border-right: none;
-    border-bottom: 1.5px solid var(--line);
-  }
-}
-
-@media (max-width: 680px) {
-  .nav-floating-capsule {
-    top: 12px;
-    gap: 5px;
-    padding: 5px 7px;
-  }
-
-  .nav-bauhaus-triad {
-    display: none;
-  }
-
-  .nav-capsule-logo {
-    width: 32px;
-    height: 32px;
-    font-size: 0.78rem;
-  }
-
-  .nav-capsule-link {
-    padding: 6px 10px;
-    font-size: 0.8rem;
-  }
-
-  .hero-orbital-section {
-    padding-top: 90px;
-  }
-
-  .orbital-sculpture {
-    width: 248px;
-  }
-
-  .orbital-photo-dome {
-    width: 216px;
-  }
-
-  .orbital-exp-pill {
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: -10px;
-    animation: none;
-    white-space: nowrap;
-  }
-
-  .summary-dossier-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  /* Protect mobile modals from legacy index.css !important rules */
-  .modal-backdrop {
-    padding: 12px 10px !important;
-  }
-
-  .modal,
-  .modal.wide {
-    border-radius: 22px !important;
-    max-height: calc(100dvh - 24px) !important;
-  }
-
-  .modal-top-bar {
-    padding: 11px 14px !important;
-  }
-
-  .modal-close {
-    position: static !important;
-    width: 32px !important;
-    height: 32px !important;
-  }
-
-  .modal-inner {
-    padding: 20px 18px 24px !important;
-  }
-
-  .modal-inner h2 {
-    padding-right: 0 !important;
-  }
-}
-
-/* ==========================================================================
-   11. CHOREOGRAPHED BAUHAUS × SPACE AGE MOTION & INTERACTIVE PHYSICS
-   ========================================================================== */
-
-/* Top 3.5px Bauhaus Tri-Color Scroll Progress Bar */
 .bauhaus-scroll-bar {
   position: fixed;
   top: 0;
@@ -2362,71 +2710,6 @@ button.contact-line:hover {
   pointer-events: none;
 }
 
-@supports (animation-timeline: scroll()) {
-  .bauhaus-scroll-bar {
-    transform: scaleX(0);
-    animation: bauhausScrollGrow linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-@keyframes bauhausScrollGrow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Dynamic Floating Capsule Navbar on Scroll + Pinned View Transition */
-.nav-floating-capsule {
-  view-transition-name: floating-nav;
-  transition:
-    top 0.3s var(--ease),
-    box-shadow 0.3s var(--ease),
-    background-color 0.3s var(--ease);
-}
-
-.nav-floating-capsule.is-scrolled {
-  top: 10px;
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 18px 36px -10px rgba(17, 19, 24, 0.24);
-}
-
-.nav-bauhaus-triad span {
-  transition: transform 0.35s var(--ease);
-}
-
-.nav-floating-capsule:hover .nav-bauhaus-triad .triad-circle {
-  transform: translateY(-2px) scale(1.12);
-}
-
-.nav-floating-capsule:hover .nav-bauhaus-triad .triad-square {
-  transform: rotate(45deg) scale(1.06);
-}
-
-.nav-floating-capsule:hover .nav-bauhaus-triad .triad-triangle {
-  transform: translateY(-2px) rotate(12deg);
-}
-
-.nav-select-led {
-  animation: ledPulse 2.6s ease-in-out infinite;
-}
-
-@keyframes ledPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.55);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(255, 210, 63, 0);
-  }
-}
-
-/* Native View Transitions API — Cinematic Space Age Page Morph */
 ::view-transition-old(root) {
   animation: vtPageOut 0.2s cubic-bezier(0.4, 0, 1, 1) both;
 }
@@ -2461,193 +2744,6 @@ button.contact-line:hover {
   }
 }
 
-/* 3D Multi-Plane Interactive Space Age Orbital Sculpture */
-.orbital-sculpture {
-  --mx: 0;
-  --my: 0;
-  perspective: 960px;
-}
-
-.orbital-sun-disc {
-  transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -14px), 0);
-  will-change: transform;
-}
-
-.orbital-sculpture:hover .orbital-sun-disc {
-  transform: translate3d(calc(var(--mx, 0) * -18px - 4px), calc(var(--my, 0) * -16px - 4px), 0)
-    scale(1.05);
-}
-
-.orbital-coral-block {
-  transform: translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * 12px), 0)
-    rotate(calc(10deg + var(--mx, 0) * 10deg));
-  will-change: transform;
-}
-
-.orbital-sculpture:hover .orbital-coral-block {
-  transform: translate3d(calc(var(--mx, 0) * -14px + 4px), calc(var(--my, 0) * 14px + 4px), 0)
-    rotate(calc(18deg + var(--mx, 0) * 10deg));
-}
-
-.orbital-spark-badge {
-  position: absolute;
-  top: 52px;
-  left: -12px;
-  z-index: 4;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid var(--ink);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 20px -6px rgba(17, 19, 24, 0.18);
-  transform: translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * -10px), 0);
-  transition: background-color 0.25s var(--ease);
-}
-
-.orbital-sculpture:hover .orbital-spark-badge {
-  background: var(--marigold);
-}
-
-.orbital-ring-svg {
-  transform: translate3d(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -7px), 0);
-}
-
-.orbital-sculpture:hover .orbital-ring-svg {
-  color: var(--klein);
-  transform: translate3d(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -7px), 0) rotate(2deg);
-}
-
-.orbital-track-dash {
-  animation: orbitalDashFlow 18s linear infinite;
-}
-
-@keyframes orbitalDashFlow {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -140;
-  }
-}
-
-.orbital-node-blue {
-  transform-origin: 52px 54px;
-  animation: satellitePulse 3.4s ease-in-out infinite;
-}
-
-.orbital-node-coral {
-  transform-origin: 279px 309px;
-  animation: satelliteSpin 9s linear infinite;
-}
-
-@keyframes satellitePulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.24);
-  }
-}
-
-@keyframes satelliteSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.orbital-photo-dome {
-  transform: perspective(920px)
-    rotateX(calc(var(--my, 0) * -6.5deg))
-    rotateY(calc(var(--mx, 0) * 7.5deg))
-    translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 5px), 0);
-  transition: box-shadow 0.4s var(--ease);
-  will-change: transform;
-}
-
-.orbital-sculpture:hover .orbital-photo-dome {
-  transform: perspective(920px)
-    rotateX(calc(var(--my, 0) * -6.5deg))
-    rotateY(calc(var(--mx, 0) * 7.5deg))
-    translate3d(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 5px - 3px), 0);
-  box-shadow:
-    0 0 0 5px #ffffff,
-    0 0 0 6.5px var(--ink),
-    0 30px 56px -16px rgba(17, 19, 24, 0.28);
-}
-
-.orbital-photo-dome img {
-  transition: transform 0.55s var(--ease);
-}
-
-.orbital-sculpture:hover .orbital-photo-dome img {
-  transform: scale(1.035);
-}
-
-.orbital-dome-sheen {
-  position: absolute;
-  inset: -35%;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 35%,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.08) 34%,
-    transparent 64%
-  );
-  mix-blend-mode: soft-light;
-  transform: translate3d(calc(var(--mx, 0) * -22%), calc(var(--my, 0) * -18%), 0);
-}
-
-.orbital-triad-float {
-  animation: none;
-  transform: translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 12px), 0);
-  transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-
-.orbital-sculpture:hover .orbital-triad-float .triad-square {
-  transform: rotate(45deg);
-}
-
-.orbital-triad-float span {
-  transition: transform 0.35s var(--ease);
-}
-
-.orbital-exp-pill {
-  animation: none;
-  transform: translate3d(calc(var(--mx, 0) * 13px), calc(var(--my, 0) * -9px), 0);
-}
-
-/* Interactive Kinetic Bauhaus Marquee Items */
-.bauhaus-marquee-item {
-  padding: 5px 13px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid transparent;
-  transition:
-    background-color 0.22s var(--ease),
-    border-color 0.22s var(--ease),
-    transform 0.22s var(--ease);
-}
-
-.bauhaus-marquee-item .marquee-geo {
-  transition: transform 0.35s var(--ease);
-}
-
-.bauhaus-marquee-item:hover {
-  background: var(--marigold);
-  border-color: var(--ink);
-  transform: translateY(-2px);
-}
-
-.bauhaus-marquee-item:hover .marquee-geo {
-  transform: rotate(180deg) scale(1.18);
-}
-
-/* Tactile Light Sweep on Primary Space Age Capsules */
 .btn-studio-primary::before,
 .btn-yudi-primary::before {
   content: '';
@@ -2664,86 +2760,14 @@ button.contact-line:hover {
   pointer-events: none;
 }
 
-.btn-yudi-primary {
-  position: relative;
-  overflow: hidden;
-}
-
 .btn-studio-primary:hover::before,
 .btn-yudi-primary:hover::before {
   transform: translateX(130%);
 }
 
-/* Kinetic Geometric Watermarks inside the 3 Signature Bento Pods */
-.trajetoria-dual-card {
-  overflow: hidden !important;
-}
-
-.bento-kinetic-geo {
-  position: absolute;
-  right: -12px;
-  bottom: -14px;
-  width: 144px;
-  height: 144px;
-  pointer-events: none;
-  opacity: 0.22;
-  transition: transform 0.55s var(--ease), opacity 0.35s var(--ease);
-}
-
-.bento-kinetic-geo.geo-exp {
-  color: #ffffff;
-  opacity: 0.26;
-}
-
-.bento-kinetic-geo.geo-acad {
-  color: var(--coral);
-  opacity: 0.24;
-}
-
-.bento-kinetic-geo.geo-skills {
-  right: 120px;
-  bottom: -18px;
-  width: 168px;
-  height: 112px;
-  color: var(--klein);
-  opacity: 0.16;
-}
-
-.trajetoria-dual-card:hover .bento-kinetic-geo.geo-exp {
-  transform: rotate(22deg) scale(1.1);
-  opacity: 0.42;
-}
-
-.trajetoria-dual-card:hover .bento-kinetic-geo.geo-acad {
-  transform: rotate(-14deg) scale(1.08);
-  opacity: 0.38;
-}
-
-.trajetoria-dual-card:hover .bento-kinetic-geo.geo-skills {
-  transform: translateX(10px) scale(1.08);
-  opacity: 0.34;
-}
-
-.trajetoria-dual-icon {
-  transition: transform 0.3s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease) !important;
-}
-
-.trajetoria-dual-card:hover .trajetoria-dual-icon {
-  transform: scale(1.08) rotate(-5deg);
-}
-
-.trajetoria-dual-open-icon {
-  transition: transform 0.28s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease) !important;
-}
-
-.trajetoria-dual-card:hover .trajetoria-dual-open-icon {
-  transform: translate(2px, -2px) scale(1.06) !important;
-}
-
-/* Velvety Blur-Morph for Tabs, Roadmap Tracks, and Filtered Lists */
 .panel-morph,
 .view-panel.fade-in {
-  animation: panelMorphIn 0.38s var(--ease) both;
+  animation: panelMorphIn 0.36s var(--ease) both;
 }
 
 @keyframes panelMorphIn {
@@ -2759,74 +2783,199 @@ button.contact-line:hover {
   }
 }
 
-.roadmap-grid.panel-morph .roadmap-card:nth-child(1) {
-  animation: panelMorphIn 0.36s var(--ease) 0.02s both;
-}
-
-.roadmap-grid.panel-morph .roadmap-card:nth-child(2) {
-  animation: panelMorphIn 0.38s var(--ease) 0.07s both;
-}
-
-.roadmap-grid.panel-morph .roadmap-card:nth-child(3) {
-  animation: panelMorphIn 0.4s var(--ease) 0.12s both;
-}
-
-/* Staggered Bauhaus Triad Pop-In Inside Instrument-Deck Modals */
-.modal-bauhaus-triad .triad-circle {
-  animation: triadPop 0.32s var(--ease) 0.06s both;
-}
-
-.modal-bauhaus-triad .triad-square {
-  animation: triadPop 0.32s var(--ease) 0.12s both;
-}
-
-.modal-bauhaus-triad .triad-triangle {
-  animation: triadPop 0.32s var(--ease) 0.18s both;
-}
-
-@keyframes triadPop {
-  from {
-    opacity: 0;
-    transform: scale(0.4) translateY(4px);
+/* ==========================================================================
+   11. AGENT SKILLS SHOWCASE (LARI-SKILLS CLEAN INDEX PATTERN)
+   ========================================================================== */
+  .agent-skills-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+
+  .agent-skills-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .agent-skills-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .agent-skills-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .agent-skill-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .agent-skill-action-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .agent-skill-action-btn:hover {
+    background: var(--marigold);
+    transform: translateY(-1px);
+  }
+
+  .agent-skill-action-btn.is-github {
+    background: var(--marigold-soft);
+  }
+
+  .agent-skill-action-btn.is-github:hover {
+    background: var(--klein);
+    color: #ffffff;
+  }
+
+  .agent-skill-count {
+    padding-left: 8px;
+    border-left: 1.5px solid rgba(17, 19, 24, 0.22);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .agent-skill-action-btn.is-github:hover .agent-skill-count {
+    border-left-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .agent-skills-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1.5px solid var(--line-soft);
+  }
+
+  .agent-skill-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 8px;
+    border-bottom: 1.5px solid var(--line-soft);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease), padding-inline 0.2s var(--ease);
+  }
+
+  .agent-skill-row:hover {
+    background: rgba(255, 255, 255, 0.86);
+    padding-inline: 14px;
+  }
+
+  .agent-skill-cmd {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .agent-skill-desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+.agent-skill-arrow {
+  display: inline-flex;
+  color: var(--faint);
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.agent-skill-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.agent-skill-row:hover .agent-skill-cmd {
+  color: var(--klein);
+}
+
+.agent-skill-row:hover .agent-skill-arrow {
+  color: var(--klein);
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   12. RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero-resources-wrap {
+    position: static;
+    justify-content: center;
+    padding: 86px 16px 0;
+    margin-bottom: -48px;
+  }
+
+  .hero-orbital-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-orbital-copy {
+    align-items: center;
+    order: 2;
+  }
+
+  .hero-orbital-visual {
+    order: 1;
+  }
+
+  .hero-cta-row,
+  .hero-orbital-socials {
+    justify-content: center;
+  }
+
+  .contact-simple-info {
+    border-right: none;
+    border-bottom: 1.5px solid var(--line);
   }
 }
 
-/* Dopamine Tactile Action Confirmation Pop (Cart, Favorites, Copy Toast, Floating Bag) */
-.store-add-btn.in-cart,
-.store-fav-btn.is-fav,
-.store-bag-btn.has-items .store-bag-count,
-.copy-toast {
-  animation: dopaminePop 0.34s var(--ease);
-}
+@media (max-width: 720px) {
+  .agent-skill-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 15px 4px;
+  }
 
-.store-floating-bar {
-  animation: floatingBarArrive 0.36s var(--ease) both;
-}
+  .agent-skill-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
 
-@keyframes dopaminePop {
-  0% {
-    transform: scale(0.88);
+  .agent-skill-row:hover .agent-skill-cmd {
+    color: var(--klein);
   }
-  55% {
-    transform: scale(1.08);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
 
-@keyframes floatingBarArrive {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 18px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+  .agent-skill-row:hover .agent-skill-arrow {
+    color: var(--klein);
+    transform: translateX(4px);
   }
 }
 
@@ -2839,136 +2988,80 @@ button.contact-line:hover {
     right: -14px;
   }
 
+  .nav-floating-capsule {
+    top: 12px;
+    right: 12px;
+    left: auto;
+    gap: 5px;
+    padding: 5px 7px;
+  }
+
+  .nav-bauhaus-triad {
+    display: none;
+  }
+
+  .nav-capsule-logo {
+    width: 32px;
+    height: 32px;
+    font-size: 0.78rem;
+  }
+
+  .nav-capsule-link {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+  }
+
+  .hero-orbital-section {
+    padding-top: 90px;
+  }
+
+  .orbital-sculpture {
+    width: 248px;
+  }
+
+  .orbital-photo-dome {
+    width: 216px;
+  }
+
   .orbital-exp-pill {
+    left: 50%;
     transform: translateX(-50%) !important;
+    bottom: -10px;
+    white-space: nowrap;
   }
-}
 
-/* ==========================================================================
-   12. YUDI GANEKO-INSPIRED INLINE BADGES, TYPEWRITER & TRACK METER
-   ========================================================================== */
-.hero-inline-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 10px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--ink);
-  font-weight: 800;
-  font-size: 0.9em;
-  line-height: 1.35;
-  vertical-align: baseline;
-  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-
-.hero-inline-badge:hover {
-  transform: translateY(-1px);
-}
-
-.hero-inline-badge.badge-klein {
-  background: var(--klein-soft);
-  color: var(--klein);
-  border-color: var(--klein);
-}
-
-.hero-inline-badge.badge-coral {
-  background: var(--coral-soft);
-  color: var(--coral-ink);
-  border-color: var(--coral-ink);
-}
-
-/* Typewriter Blinking Cursor inside Space Age Role Pill */
-.orbital-exp-pill {
-  min-width: 196px;
-}
-
-.orbital-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 12px;
-  background: var(--marigold);
-  border-radius: 1px;
-  margin-left: 1px;
-  animation: cursorBlink 0.9s steps(2, start) infinite;
-}
-
-@keyframes cursorBlink {
-  0%,
-  100% {
-    opacity: 1;
+  .summary-dossier-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  50% {
-    opacity: 0;
+
+  .modal-backdrop {
+    padding: 12px 10px !important;
   }
-}
 
-/* Bento Company / Institution Mini-Strip */
-.bento-company-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 2px;
-}
+  .modal,
+  .modal.wide {
+    border-radius: 22px !important;
+    max-height: calc(100dvh - 24px) !important;
+  }
 
-.bento-mini-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  color: #ffffff;
-}
+  .modal-top-bar {
+    padding: 11px 14px !important;
+  }
 
-.bento-mini-pill.pill-light {
-  background: #ffffff;
-  border: 1px solid rgba(17, 19, 24, 0.22);
-  color: var(--ink);
-}
+  .modal-close {
+    position: static !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
 
-/* Space Age Track Progress Meter */
-.roadmap-switch-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-}
+  .modal-inner {
+    padding: 20px 18px 24px !important;
+  }
 
-.roadmap-track-meter {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  background: #ffffff;
-  border: 1.5px solid var(--line);
-}
-
-.meter-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.meter-bar {
-  width: 68px;
-  height: 7px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-soft);
-  border: 1px solid var(--ink);
-  overflow: hidden;
-}
-
-.meter-fill {
-  display: block;
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: var(--mint);
-  transition: width 0.45s var(--ease);
+  .modal-inner h2 {
+    padding-right: 0 !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2979,11 +3072,6 @@ button.contact-line:hover {
   .bauhaus-marquee-track,
   .panel-morph,
   .view-panel.fade-in,
-  .roadmap-grid.panel-morph .roadmap-card,
-  .modal-bauhaus-triad span,
-  .store-add-btn.in-cart,
-  .store-fav-btn.is-fav,
-  .store-floating-bar,
   .orbital-cursor,
   .modal {
     animation: none !important;

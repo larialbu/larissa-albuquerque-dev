@@ -8,6 +8,7 @@ import { Modal } from '../organisms/Modal';
 interface ProdutosProps {
   u: UI;
   lang: Lang;
+  embedded?: boolean;
 }
 
 type CategoryFilter = 'all' | 'favorites' | ProductFilterKey;
@@ -39,13 +40,6 @@ const BagIcon = (
     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
     <line x1="3" y1="6" x2="21" y2="6" />
     <path d="M16 10a4 4 0 0 1-8 0" />
-  </svg>
-);
-
-const SearchIcon = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="11" cy="11" r="8" />
-    <line x1="21" y1="21" x2="16.65" y2="16.65" />
   </svg>
 );
 
@@ -84,9 +78,8 @@ const HeartIcon = ({ filled }: { filled: boolean }) => (
   </svg>
 );
 
-export function Produtos({ u, lang }: ProdutosProps) {
+export function Produtos({ u, lang, embedded = false }: ProdutosProps) {
   const isPt = lang === 'pt';
-  const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<CategoryFilter>('all');
   const [favorites, setFavorites] = useState<string[]>([]);
   const [cartIds, setCartIds] = useState<string[]>([]);
@@ -124,19 +117,12 @@ export function Produtos({ u, lang }: ProdutosProps) {
   ];
 
   const filteredProducts = useMemo(() => {
-    const q = search.trim().toLowerCase();
     return products.filter((p) => {
       if (filter === 'favorites' && !favorites.includes(p.id)) return false;
       if (filter !== 'all' && filter !== 'favorites' && p.filterKey !== filter) return false;
-      if (!q) return true;
-      return (
-        p.title[lang].toLowerCase().includes(q) ||
-        p.short[lang].toLowerCase().includes(q) ||
-        p.category[lang].toLowerCase().includes(q) ||
-        p.stack.some((s) => s.toLowerCase().includes(q))
-      );
+      return true;
     });
-  }, [search, filter, favorites, lang]);
+  }, [filter, favorites]);
 
   const toggleCart = (id: string) => {
     setCartIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -190,46 +176,36 @@ export function Produtos({ u, lang }: ProdutosProps) {
   )}&body=${encodeURIComponent(buildOrderSummary())}`;
 
   return (
-    <section id="produtos" className="section view-panel-section">
+    <section
+      id="produtos"
+      className={embedded ? 'section' : 'section view-panel-section'}
+      style={embedded ? { paddingTop: 0 } : undefined}
+    >
       <div className="container">
-        {/* Cabeçalho estilo Lojinha */}
-        <div className="section-head reveal in" style={{ marginBottom: 24 }}>
-          <div>
-            <h2 className="section-title">{u.products_title}</h2>
-            <p className="section-sub" style={{ maxWidth: 560 }}>
+        {/* Cabeçalho + texto curto explicando os serviços prestados */}
+        {embedded ? (
+          <div style={{ marginBottom: 18 }}>
+            <div className="unified-sub-head" style={{ marginBottom: 6 }}>
+              <h3>{u.products_title}</h3>
+            </div>
+            <p className="section-sub" style={{ marginTop: 0, fontSize: '0.88rem' }}>
               {isPt
-                ? 'Explore cases reais e soluções sob demanda. Monte sua sacola de orçamento e personalize o que precisa.'
-                : 'Explore real cases and custom solutions. Build your quote bag and customize what you need.'}
+                ? 'Serviços que presto sob demanda — clique em um item para ver os detalhes ou solicitar orçamento.'
+                : 'Services I provide on demand — click any item to view details or request a quote.'}
             </p>
           </div>
-        </div>
-
-        {/* Barra da Loja: Busca + Filtros + Sacola */}
-        <div className="store-toolbar reveal in">
-          <div className="store-search-wrap">
-            <span className="store-search-icon" aria-hidden="true">{SearchIcon}</span>
-            <input
-              type="search"
-              className="store-search-input"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={isPt ? 'Buscar SaaS, IA, Landing Page, E-commerce...' : 'Search SaaS, AI, Landing Page, E-commerce...'}
-              aria-label={isPt ? 'Buscar produtos e serviços' : 'Search products and services'}
-              id="store-search-input"
-            />
+        ) : (
+          <div className="section-head reveal in" style={{ marginBottom: 20 }}>
+            <div>
+              <h2 className="section-title">{u.products_title}</h2>
+              <p className="section-sub" style={{ maxWidth: 560, fontSize: '0.9rem' }}>
+                {isPt
+                  ? 'Serviços que presto sob demanda — clique em um item para ver os detalhes ou solicitar orçamento.'
+                  : 'Services I provide on demand — click any item to view details or request a quote.'}
+              </p>
+            </div>
           </div>
-
-          <button
-            type="button"
-            className={`store-bag-btn ${cartIds.length > 0 ? 'has-items' : ''}`}
-            onClick={openBag}
-            id="btn-open-store-bag"
-          >
-            {BagIcon}
-            <span>{isPt ? 'Sacola' : 'Bag'}</span>
-            <span className="store-bag-count">{cartIds.length}</span>
-          </button>
-        </div>
+        )}
 
         {/* Filtros de Categoria + Favoritos */}
         <div className="store-filters-row reveal in">
@@ -263,7 +239,6 @@ export function Produtos({ u, lang }: ProdutosProps) {
               type="button"
               className="btn btn-yudi-secondary"
               onClick={() => {
-                setSearch('');
                 setFilter('all');
               }}
             >

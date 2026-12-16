@@ -1,7 +1,14 @@
 import type { UI } from '../../ui';
 import { Icon } from '../atoms/Icons';
 
-export type PortfolioTab = 'core' | 'produtos' | 'comunidades' | 'mediakit' | 'galeria' | 'projetos';
+export type PortfolioTab =
+  | 'core'
+  | 'hub'
+  | 'produtos'
+  | 'comunidades'
+  | 'mediakit'
+  | 'galeria'
+  | 'projetos';
 
 interface ViewSelectorProps {
   u: UI;

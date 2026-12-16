@@ -3,7 +3,14 @@ import type { TranslationSet } from '../../translations';
 import type { UI, Lang } from '../../ui';
 import { Icon } from '../atoms/Icons';
 import { HardSkills } from '../sections/HardSkills';
+import { CuponsSection } from '../sections/CuponsSection';
 import { Modal } from '../organisms/Modal';
+import {
+  AGENT_SKILLS,
+  LARI_SKILLS_INSTALL_PROMPT,
+  LARI_SKILLS_REPO,
+} from '../../data/agentSkills';
+import { LAB_PROJECTS, type LabProject } from '../../data/labProjects';
 
 interface SkillsRoadmapProjetosViewProps {
   t: TranslationSet;
@@ -11,108 +18,25 @@ interface SkillsRoadmapProjetosViewProps {
   lang: Lang;
 }
 
-type LabTab = 'all' | 'skills' | 'roadmaps' | 'pessoais' | 'opensource';
-
-interface LabProject {
-  id: string;
-  kind: 'pessoais' | 'opensource';
-  badge: { pt: string; en: string };
-  title: { pt: string; en: string };
-  short: { pt: string; en: string };
-  desc: { pt: string; en: string };
-  stack: string[];
-  github?: string;
-  live?: string;
-}
-
-const LAB_PROJECTS: LabProject[] = [
-  {
-    id: 'portfolio-dev',
-    kind: 'pessoais',
-    badge: { pt: 'Projeto Pessoal', en: 'Personal Project' },
-    title: {
-      pt: 'Portfólio Interativo & Lojinha Sob Demanda',
-      en: 'Interactive Portfolio & On-Demand Storefront',
-    },
-    short: {
-      pt: 'Site pessoal em React e TypeScript com vitrine e-commerce interativa, galeria dos anos e bilingue (PT/EN).',
-      en: 'Personal React & TypeScript site with interactive storefront, yearly gallery, and bilingual support (PT/EN).',
-    },
-    desc: {
-      pt: 'Projeto pessoal desenvolvido do zero em React, TypeScript e CSS customizado, combinando apresentação profissional, timeline de carreira, roadmap de estudos, galeria cronológica desde 2021 e uma vitrine interativa estilo e-commerce com sacola de orçamento.',
-      en: 'Personal project built from scratch in React, TypeScript, and custom CSS, combining professional profile, career timeline, study roadmap, chronological gallery since 2021, and an interactive storefront with quote bag.',
-    },
-    stack: ['React', 'TypeScript', 'Vite', 'Design System'],
-    github: 'https://github.com/larialbu',
-  },
-  {
-    id: 'ai-second-brain',
-    kind: 'pessoais',
-    badge: { pt: 'IA & Produtividade', en: 'AI & Productivity' },
-    title: {
-      pt: 'Agentes Autônomos, RAG & Second Brain',
-      en: 'Autonomous Agents, RAG & Second Brain',
-    },
-    short: {
-      pt: 'Experimentos práticos com Context Engineering, Rules, Skills, Mastra e pipelines RAG para organização de conhecimento.',
-      en: 'Hands-on experiments with Context Engineering, Rules, Skills, Mastra, and RAG pipelines for knowledge workflows.',
-    },
-    desc: {
-      pt: 'Laboratório pessoal para testar arquiteturas de agentes autônomos com Mastra, servidores MCP customizados, Context Engineering e recuperação semântica (RAG) aplicada a fluxos reais de engenharia de software.',
-      en: 'Personal lab to prototype autonomous agent architectures with Mastra, custom MCP servers, Context Engineering, and semantic retrieval (RAG) applied to real software engineering workflows.',
-    },
-    stack: ['Mastra', 'MCPs', 'RAG', 'TypeScript', 'AI Agents'],
-    github: 'https://github.com/larialbu',
-  },
-  {
-    id: 'mcp-starter-oss',
-    kind: 'opensource',
-    badge: { pt: 'Open Source', en: 'Open Source' },
-    title: {
-      pt: 'Templates Full Stack, MCP & Agentes IA',
-      en: 'Full Stack, MCP & AI Agents Starters',
-    },
-    short: {
-      pt: 'Repositórios públicos no GitHub com arquiteturas limpas em React, Next.js, NestJS e integrações com IA.',
-      en: 'Public GitHub repositories with clean architectures in React, Next.js, NestJS, and AI integrations.',
-    },
-    desc: {
-      pt: 'Conjunto de repositórios e boilerplates abertos mantidos no GitHub (@larialbu) para ajudar desenvolvedores a estruturar aplicações escaláveis com TypeScript, Clean Architecture, servidores MCP e boas práticas de código.',
-      en: 'Collection of open boilerplates and repositories maintained on GitHub (@larialbu) to help developers structure scalable apps with TypeScript, Clean Architecture, MCP servers, and clean code.',
-    },
-    stack: ['TypeScript', 'NestJS', 'Next.js', 'MCP', 'Clean Arch'],
-    github: 'https://github.com/larialbu',
-  },
-  {
-    id: 'rfec-oss',
-    kind: 'opensource',
-    badge: { pt: 'Comunidade & OSS', en: 'Community & OSS' },
-    title: {
-      pt: 'Materiais & Desafios RFEC Open Source',
-      en: 'RFEC Open Source Guides & Challenges',
-    },
-    short: {
-      pt: 'Guias de estudo, desafios práticos de front-end e exemplos de workshops compartilhados com a comunidade.',
-      en: 'Study guides, hands-on front-end challenges, and workshop code shared with the community.',
-    },
-    desc: {
-      pt: 'Códigos de workshops, palestras e trilhas abertas criadas para encontros da Recife Front-End Community (RFEC) e mentorias tech, facilitando a entrada de novas pessoas na programação.',
-      en: 'Workshop repositories, talk demos, and open study tracks built for Recife Front-End Community (RFEC) meetups and tech mentorships.',
-    },
-    stack: ['React', 'JavaScript', 'Acessibilidade', 'Comunidade'],
-    github: 'https://github.com/larialbu',
-  },
-];
+type LabTab = 'all' | 'skills' | 'cupons' | 'roadmaps' | 'pessoais' | 'opensource';
 
 export function SkillsRoadmapProjetosView({ t, u, lang }: SkillsRoadmapProjetosViewProps) {
   const isPt = lang === 'pt';
   const [activeTab, setActiveTab] = useState<LabTab>('all');
   const [selectedProject, setSelectedProject] = useState<LabProject | null>(null);
+  const [copiedInstall, setCopiedInstall] = useState(false);
+
+  const handleCopyInstall = () => {
+    navigator.clipboard.writeText(LARI_SKILLS_INSTALL_PROMPT[lang]);
+    setCopiedInstall(true);
+    setTimeout(() => setCopiedInstall(false), 2000);
+  };
 
   const personalProjects = LAB_PROJECTS.filter((p) => p.kind === 'pessoais');
   const openSourceProjects = LAB_PROJECTS.filter((p) => p.kind === 'opensource');
 
   const showSkills = activeTab === 'all' || activeTab === 'skills';
+  const showCoupons = activeTab === 'all' || activeTab === 'cupons';
   const showRoadmaps = activeTab === 'all' || activeTab === 'roadmaps';
   const showPersonal = activeTab === 'all' || activeTab === 'pessoais';
   const showOpenSource = activeTab === 'all' || activeTab === 'opensource';
@@ -168,7 +92,7 @@ export function SkillsRoadmapProjetosView({ t, u, lang }: SkillsRoadmapProjetosV
           <div className="section-head reveal in" style={{ marginBottom: 20 }}>
             <div>
               <h2 className="section-title">
-                {isPt ? 'Skills, Roadmaps & Projetos' : 'Skills, Roadmaps & Projects'}
+                {isPt ? 'Recursos: Skills, Cupons & Projetos' : 'Resources: Skills, Coupons & Projects'}
               </h2>
               <p className="section-sub" style={{ maxWidth: 600 }}>
                 {isPt
@@ -202,6 +126,15 @@ export function SkillsRoadmapProjetosView({ t, u, lang }: SkillsRoadmapProjetosV
               <button
                 type="button"
                 role="tab"
+                aria-selected={activeTab === 'cupons'}
+                className={`acad-tab-btn ${activeTab === 'cupons' ? 'active' : ''}`}
+                onClick={() => setActiveTab('cupons')}
+              >
+                {isPt ? 'Cupons (5)' : 'Coupons (5)'}
+              </button>
+              <button
+                type="button"
+                role="tab"
                 aria-selected={activeTab === 'roadmaps'}
                 className={`acad-tab-btn ${activeTab === 'roadmaps' ? 'active' : ''}`}
                 onClick={() => setActiveTab('roadmaps')}
@@ -229,15 +162,80 @@ export function SkillsRoadmapProjetosView({ t, u, lang }: SkillsRoadmapProjetosV
             </div>
           </div>
 
-          {/* 1. SKILLS */}
+          {/* 1. SKILLS (Todas as 13 skills do lari-skills no padrão limpo) */}
           {showSkills && (
-            <div className="fade-in" style={{ marginBottom: activeTab === 'all' ? 44 : 0 }}>
+            <div className="fade-in" style={{ marginBottom: activeTab === 'all' ? 52 : 0 }}>
+              <div className="agent-skills-showcase">
+                <div className="agent-skills-head">
+                  <h3 className="agent-skills-title">Skills</h3>
+                  <div className="agent-skills-actions">
+                    <button
+                      type="button"
+                      className="agent-skill-action-btn"
+                      onClick={handleCopyInstall}
+                      id="btn-copy-skills-install"
+                    >
+                      {Icon.copy}
+                      <span>
+                        {copiedInstall
+                          ? isPt
+                            ? 'Pedido copiado!'
+                            : 'Prompt copied!'
+                          : isPt
+                            ? 'Copiar pedido de instalação pro seu agente'
+                            : 'Copy install prompt for your agent'}
+                      </span>
+                    </button>
+
+                    <a
+                      href={LARI_SKILLS_REPO}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="agent-skill-action-btn is-github"
+                      id="btn-open-lari-skills"
+                    >
+                      {Icon.github}
+                      <span>{isPt ? 'Abrir no GitHub' : 'Open on GitHub'}</span>
+                      <span className="agent-skill-count mono">{AGENT_SKILLS.length}</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="agent-skills-list">
+                  {AGENT_SKILLS.map((skill) => (
+                    <a
+                      key={skill.id}
+                      href={skill.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="agent-skill-row"
+                      id={`skill-row-${skill.id}`}
+                    >
+                      <span className="agent-skill-cmd mono">{skill.command}</span>
+                      <span className="agent-skill-desc">{skill.desc[lang]}</span>
+                      <span className="agent-skill-arrow" aria-hidden="true">
+                        {Icon.arrow}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ marginTop: 28 }}>
+                <HardSkills t={t} u={u} lang={lang} mode="skills-only" embedded />
+              </div>
+            </div>
+          )}
+
+          {/* 1b. CUPONS EXCLUSIVOS (na mesma página das Skills) */}
+          {showCoupons && (
+            <div className="fade-in" style={{ marginBottom: activeTab === 'all' ? 52 : 0 }}>
               {activeTab === 'all' && (
                 <div className="unified-sub-head">
-                  <h3>{isPt ? 'Skills & Stack Técnica' : 'Skills & Tech Stack'}</h3>
+                  <h3>{isPt ? 'Cupons Exclusivos' : 'Exclusive Coupons'}</h3>
                 </div>
               )}
-              <HardSkills t={t} u={u} lang={lang} mode="skills-only" embedded />
+              <CuponsSection t={t} u={u} lang={lang} idPrefix="resources-" />
             </div>
           )}
 

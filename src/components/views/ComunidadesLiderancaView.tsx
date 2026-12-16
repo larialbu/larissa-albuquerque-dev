@@ -8,6 +8,7 @@ interface ComunidadesLiderancaViewProps {
   t: TranslationSet;
   u: UI;
   lang: Lang;
+  embedded?: boolean;
 }
 
 interface CommunityPhoto {
@@ -30,7 +31,7 @@ interface CommunityDetail {
   links?: { label: string; href: string }[];
 }
 
-export function ComunidadesLiderancaView({ t, u, lang }: ComunidadesLiderancaViewProps) {
+export function ComunidadesLiderancaView({ t, u, lang, embedded = false }: ComunidadesLiderancaViewProps) {
   const [selectedDetail, setSelectedDetail] = useState<CommunityDetail | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const isPt = lang === 'pt';
@@ -122,21 +123,32 @@ export function ComunidadesLiderancaView({ t, u, lang }: ComunidadesLiderancaVie
   ];
 
   return (
-    <div id="view-panel-comunidades" className="view-panel fade-in">
-      <section className="section view-panel-section">
+    <div id="view-panel-comunidades" className={embedded ? 'fade-in' : 'view-panel fade-in'}>
+      <section
+        className={embedded ? 'section' : 'section view-panel-section'}
+        style={embedded ? { paddingTop: 0 } : undefined}
+      >
         <div className="container">
-          <div className="section-head reveal in">
-            <div>
-              <h2 className="section-title">
-                {isPt ? 'Liderança, Comunidades & Impacto Social' : 'Leadership, Communities & Social Impact'}
-              </h2>
-              <p className="section-sub" style={{ maxWidth: 660 }}>
-                {isPt
-                  ? 'Fortalecimento do ecossistema de tecnologia, capacitação de mulheres e multiplicação de conhecimento através de comunidades e eventos.'
-                  : 'Fostering tech ecosystems, empowering women in engineering, and scaling knowledge across developer communities and conferences.'}
-              </p>
+          {embedded ? (
+            <div className="unified-sub-head" style={{ marginBottom: 18 }}>
+              <h3>
+                {isPt ? 'Comunidades & Liderança' : 'Communities & Leadership'}
+              </h3>
             </div>
-          </div>
+          ) : (
+            <div className="section-head reveal in">
+              <div>
+                <h2 className="section-title">
+                  {isPt ? 'Liderança, Comunidades & Impacto Social' : 'Leadership, Communities & Social Impact'}
+                </h2>
+                <p className="section-sub" style={{ maxWidth: 660 }}>
+                  {isPt
+                    ? 'Fortalecimento do ecossistema de tecnologia, capacitação de mulheres e multiplicação de conhecimento através de comunidades e eventos.'
+                    : 'Fostering tech ecosystems, empowering women in engineering, and scaling knowledge across developer communities and conferences.'}
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="comm-grid">
             {initiatives.map((item) => {

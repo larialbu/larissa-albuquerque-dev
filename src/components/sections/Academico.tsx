@@ -200,7 +200,7 @@ export function Academico({ t, lang }: AcademicoProps) {
                   {t.acad_mestrado_research}
                 </p>
                 <div className="tags">
-                  {['Engenharia de Software', 'Inteligência Artificial', 'Maturidade de Projetos', 'CIn-UFPE'].map((tag) => (
+                  {['Observatórios de Projetos', 'Colaboração & Engajamento', 'Modelo MPO · DSR', 'CIn-UFPE'].map((tag) => (
                     <span key={tag} className="tag tag-sm">
                       {tag}
                     </span>
