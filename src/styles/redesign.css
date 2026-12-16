@@ -357,7 +357,7 @@ body {
    2. HERO — OPEN UNBOXED EDITORIAL × SPACE AGE DOME & BAUHAUS ORBITALS
    ========================================================================== */
 .hero-orbital-section {
-  padding-top: clamp(108px, 10.5vw, 132px);
+  padding-top: clamp(124px, 11vw, 144px);
   padding-bottom: 0;
   position: relative;
   overflow: hidden;
@@ -1053,7 +1053,7 @@ body {
 }
 
 .view-panel-section {
-  padding-top: 104px !important;
+  padding-top: 134px !important;
   padding-bottom: 36px;
 }
 
@@ -2927,8 +2927,16 @@ button.contact-line:hover {
   .hero-resources-wrap {
     position: static;
     justify-content: center;
-    padding: 86px 16px 0;
-    margin-bottom: -48px;
+    padding: 84px 16px 0;
+    margin-bottom: 0;
+  }
+
+  .hero-orbital-section {
+    padding-top: 24px;
+  }
+
+  .view-panel-section {
+    padding-top: 28px !important;
   }
 
   .hero-orbital-grid {
@@ -3011,8 +3019,17 @@ button.contact-line:hover {
     font-size: 0.76rem;
   }
 
+  .hero-resources-wrap {
+    padding: 72px 12px 0;
+  }
+
+  .hero-resources-text,
+  .hero-resources-link {
+    font-size: 0.84rem;
+  }
+
   .hero-orbital-section {
-    padding-top: 90px;
+    padding-top: 20px;
   }
 
   .orbital-sculpture {
