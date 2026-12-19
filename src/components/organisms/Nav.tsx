@@ -66,6 +66,18 @@ export function Nav({
           {u.tab_hub}
         </button>
 
+        <button
+          type="button"
+          id="nav-recursos"
+          className={`nav-capsule-link ${activeTab === 'projetos' ? 'is-active' : ''}`}
+          onClick={() => {
+            onSelectTab('projetos');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          {lang === 'pt' ? 'Meus recursos' : 'My resources'}
+        </button>
+
         <a
           id="nav-contato"
           href="#contato"

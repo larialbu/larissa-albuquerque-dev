@@ -1,6 +1,7 @@
 export interface LabProject {
   id: string;
   kind: 'pessoais' | 'opensource';
+  comingSoon?: boolean;
   badge: { pt: string; en: string };
   title: { pt: string; en: string };
   short: { pt: string; en: string };
@@ -12,46 +13,9 @@ export interface LabProject {
 
 export const LAB_PROJECTS: LabProject[] = [
   {
-    id: 'portfolio-dev',
-    kind: 'pessoais',
-    badge: { pt: 'Projeto Pessoal', en: 'Personal Project' },
-    title: {
-      pt: 'Portfólio Interativo & Lojinha Sob Demanda',
-      en: 'Interactive Portfolio & On-Demand Storefront',
-    },
-    short: {
-      pt: 'Site pessoal em React e TypeScript com vitrine e-commerce interativa, galeria dos anos e bilingue (PT/EN).',
-      en: 'Personal React & TypeScript site with interactive storefront, yearly gallery, and bilingual support (PT/EN).',
-    },
-    desc: {
-      pt: 'Projeto pessoal desenvolvido do zero em React, TypeScript e CSS customizado, combinando apresentação profissional, timeline de carreira, roadmap de estudos, galeria cronológica desde 2021 e uma vitrine interativa estilo e-commerce com sacola de orçamento.',
-      en: 'Personal project built from scratch in React, TypeScript, and custom CSS, combining professional profile, career timeline, study roadmap, chronological gallery since 2021, and an interactive storefront with quote bag.',
-    },
-    stack: ['React', 'TypeScript', 'Vite', 'Design System'],
-    github: 'https://github.com/larialbu',
-  },
-  {
-    id: 'ai-second-brain',
-    kind: 'pessoais',
-    badge: { pt: 'IA & Produtividade', en: 'AI & Productivity' },
-    title: {
-      pt: 'Agentes Autônomos, RAG & Second Brain',
-      en: 'Autonomous Agents, RAG & Second Brain',
-    },
-    short: {
-      pt: 'Experimentos práticos com Context Engineering, Rules, Skills, Mastra e pipelines RAG para organização de conhecimento.',
-      en: 'Hands-on experiments with Context Engineering, Rules, Skills, Mastra, and RAG pipelines for knowledge workflows.',
-    },
-    desc: {
-      pt: 'Laboratório pessoal para testar arquiteturas de agentes autônomos com Mastra, servidores MCP customizados, Context Engineering e recuperação semântica (RAG) aplicada a fluxos reais de engenharia de software.',
-      en: 'Personal lab to prototype autonomous agent architectures with Mastra, custom MCP servers, Context Engineering, and semantic retrieval (RAG) applied to real software engineering workflows.',
-    },
-    stack: ['Mastra', 'MCPs', 'RAG', 'TypeScript', 'AI Agents'],
-    github: 'https://github.com/larialbu',
-  },
-  {
-    id: 'socratic-code-mentor',
+    id: 'lari-skills',
     kind: 'opensource',
+    comingSoon: false,
     badge: { pt: 'Agent Skill · Open Source', en: 'Agent Skill · Open Source' },
     title: {
       pt: 'lari-skills (13 Agent Skills)',
@@ -69,8 +33,49 @@ export const LAB_PROJECTS: LabProject[] = [
     github: 'https://github.com/larialbu/lari-skills',
   },
   {
+    id: 'lari-sdd',
+    kind: 'opensource',
+    comingSoon: false,
+    badge: { pt: 'SDD · Open Source', en: 'SDD · Open Source' },
+    title: {
+      pt: 'lari-sdd (Spec-Driven Development)',
+      en: 'lari-sdd (Spec-Driven Development)',
+    },
+    short: {
+      pt: 'Framework open source de Spec-Driven Development para especificar, planejar e validar entregas com agentes de IA.',
+      en: 'Open-source Spec-Driven Development framework to specify, plan, and validate software delivery with AI agents.',
+    },
+    desc: {
+      pt: 'Metodologia e templates em larialbu/lari-sdd para estruturar especificações técnicas, contratos e tarefas antes da geração de código com agentes de IA.',
+      en: 'Methodology and templates at larialbu/lari-sdd to structure technical specifications, contracts, and tasks before AI-assisted code generation.',
+    },
+    stack: ['SDD', 'Spec-Driven', 'AI Agents', 'Architecture'],
+    github: 'https://github.com/larialbu/lari-sdd',
+  },
+  {
+    id: 'ai-second-brain',
+    kind: 'pessoais',
+    comingSoon: true,
+    badge: { pt: 'IA & Produtividade', en: 'AI & Productivity' },
+    title: {
+      pt: 'Agentes Autônomos, RAG & Second Brain',
+      en: 'Autonomous Agents, RAG & Second Brain',
+    },
+    short: {
+      pt: 'Experimentos práticos com Context Engineering, Rules, Skills, Mastra e pipelines RAG para organização de conhecimento.',
+      en: 'Hands-on experiments with Context Engineering, Rules, Skills, Mastra, and RAG pipelines for knowledge workflows.',
+    },
+    desc: {
+      pt: 'Laboratório pessoal para testar arquiteturas de agentes autônomos com Mastra, servidores MCP customizados, Context Engineering e recuperação semântica (RAG) aplicada a fluxos reais de engenharia de software.',
+      en: 'Personal lab to prototype autonomous agent architectures with Mastra, custom MCP servers, Context Engineering, and semantic retrieval (RAG) applied to real software engineering workflows.',
+    },
+    stack: ['Mastra', 'MCPs', 'RAG', 'TypeScript', 'AI Agents'],
+    github: 'https://github.com/larialbu',
+  },
+  {
     id: 'mcp-starter-oss',
     kind: 'opensource',
+    comingSoon: true,
     badge: { pt: 'Open Source', en: 'Open Source' },
     title: {
       pt: 'Templates Full Stack, MCP & Agentes IA',

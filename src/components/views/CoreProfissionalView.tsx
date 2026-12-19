@@ -62,48 +62,78 @@ export function CoreProfissionalView({ t, u, lang }: CoreProfissionalViewProps) 
           </div>
 
           <div className="trajetoria-dual-grid">
-            {LAB_PROJECTS.map((proj) => (
-              <button
-                type="button"
-                key={proj.id}
-                id={`home-project-${proj.id}`}
-                className="trajetoria-dual-card is-standby reveal in"
-                disabled
-                aria-disabled="true"
-                title={isPt ? 'Em breve' : 'Coming soon'}
-              >
-                <div className="trajetoria-dual-head">
-                  <div className="trajetoria-dual-title-group">
-                    <span className="trajetoria-dual-icon" aria-hidden="true">
-                      {proj.kind === 'opensource' ? Icon.github : Icon.sparkles}
-                    </span>
-                    <div className="amb-card-head-text">
-                      <span className="amb-card-brand mono">{proj.badge[lang]}</span>
-                      <h3 className="trajetoria-dual-title">{proj.title[lang]}</h3>
+            {LAB_PROJECTS.map((proj) => {
+              const cardContent = (
+                <>
+                  <div className="trajetoria-dual-head">
+                    <div className="trajetoria-dual-title-group">
+                      <span className="trajetoria-dual-icon" aria-hidden="true">
+                        {proj.kind === 'opensource' ? Icon.github : Icon.sparkles}
+                      </span>
+                      <div className="amb-card-head-text">
+                        <span className="amb-card-brand mono">{proj.badge[lang]}</span>
+                        <h3 className="trajetoria-dual-title">{proj.title[lang]}</h3>
+                      </div>
                     </div>
-                  </div>
-                  <span className="trajetoria-dual-open-icon" aria-hidden="true">
-                    {Icon.external}
-                  </span>
-                </div>
-
-                <p className="trajetoria-dual-desc">{proj.short[lang]}</p>
-
-                <div className="tags">
-                  {proj.stack.slice(0, 4).map((stk) => (
-                    <span key={stk} className="tag tag-sm mono">
-                      {stk}
+                    <span className="trajetoria-dual-open-icon" aria-hidden="true">
+                      {Icon.external}
                     </span>
-                  ))}
-                </div>
+                  </div>
 
-                <div className="trajetoria-dual-footer">
-                  <span className="trajetoria-dual-cta-pill">
-                    <span>{isPt ? 'Em breve' : 'Coming soon'}</span>
-                  </span>
-                </div>
-              </button>
-            ))}
+                  <p className="trajetoria-dual-desc">{proj.short[lang]}</p>
+
+                  <div className="tags">
+                    {proj.stack.slice(0, 4).map((stk) => (
+                      <span key={stk} className="tag tag-sm mono">
+                        {stk}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="trajetoria-dual-footer">
+                    <span className="trajetoria-dual-cta-pill">
+                      {proj.comingSoon ? (
+                        <span>{isPt ? 'Em breve' : 'Coming soon'}</span>
+                      ) : (
+                        <>
+                          <span>{isPt ? 'Ver repositório' : 'View repository'}</span>
+                          <span className="arrow-shift" aria-hidden="true">{Icon.arrow}</span>
+                        </>
+                      )}
+                    </span>
+                  </div>
+                </>
+              );
+
+              if (proj.comingSoon) {
+                return (
+                  <button
+                    type="button"
+                    key={proj.id}
+                    id={`home-project-${proj.id}`}
+                    className="trajetoria-dual-card is-standby reveal in"
+                    disabled
+                    aria-disabled="true"
+                    title={isPt ? 'Em breve' : 'Coming soon'}
+                  >
+                    {cardContent}
+                  </button>
+                );
+              }
+
+              return (
+                <a
+                  key={proj.id}
+                  id={`home-project-${proj.id}`}
+                  href={proj.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="trajetoria-dual-card reveal in"
+                >
+                  {cardContent}
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>

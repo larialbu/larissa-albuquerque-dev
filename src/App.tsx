@@ -10,7 +10,6 @@ import { ParceriasMediaKitView } from './components/views/ParceriasMediaKitView'
 import { SkillsRoadmapProjetosView } from './components/views/SkillsRoadmapProjetosView';
 import { Produtos } from './components/sections/Produtos';
 import { Contato } from './components/sections/Contato';
-import profileImg from './assets/larissa.jpeg';
 
 import './index.css';
 import './styles/redesign.css';
@@ -159,24 +158,6 @@ function App() {
         onSelectTab={handleTabChange}
         onContactClick={handleContactClick}
       />
-
-      {/* Link global no topo direito em todas as telas: Skills & Cupons */}
-      <div className="hero-resources-wrap">
-        <button
-          type="button"
-          className={`hero-resources-pill ${activeTab === 'projetos' ? 'is-active' : ''}`}
-          id="btn-resources-skills"
-          onClick={() => handleTabChange('projetos')}
-        >
-          <img src={profileImg} alt="" className="hero-resources-avatar" aria-hidden="true" />
-          <span className="hero-resources-text mono">
-            {lang === 'pt' ? 'Todos os meus recursos:' : 'All my resources:'}
-          </span>
-          <span className="hero-resources-link mono">
-            {lang === 'pt' ? 'Skills & Cupons →' : 'Skills & Coupons →'}
-          </span>
-        </button>
-      </div>
 
       <main>
         {/* Visão 1: Core Profissional / Início (Default) */}

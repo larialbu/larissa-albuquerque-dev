@@ -174,10 +174,11 @@ export function Sobre({ t, u }: SobreProps) {
             </h1>
 
             <p className="hero-statement hero-stagger-3">
+              Líder <span className="hero-inline-badge badge-sun">GEG Recife</span>,
               Desenvolvedora de Software Sênior{' '}
               <span className="hero-inline-badge badge-klein">@ BBTS</span> e mestranda em Ciência
               da Computação no{' '}
-              <span className="hero-inline-badge badge-coral">CIn/UFPE</span> — construindo sistemas
+              <span className="hero-inline-badge badge-coral">CIn/UFPE</span>, construindo sistemas
               escaláveis com <strong>IA Generativa, AI Agents, RAG &amp; MCP</strong>.
             </p>
 
