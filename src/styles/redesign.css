@@ -167,14 +167,14 @@ body {
 .nav-floating-capsule {
   position: fixed;
   top: 16px;
-  right: 20px;
-  left: auto;
-  transform: none;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
   z-index: 200;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
-  max-width: calc(100vw - 24px);
+  width: min(var(--container), calc(100% - 44px));
   padding: 6px 8px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.96);
@@ -227,6 +227,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  margin-left: auto;
+  min-width: 0;
 }
 
 .nav-bauhaus-triad span {
@@ -3004,12 +3006,11 @@ button.contact-line:hover {
 
   .nav-floating-capsule {
     top: 12px;
-    right: 10px;
-    left: auto;
-    transform: none;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     gap: 4px;
-    width: auto;
-    max-width: calc(100vw - 20px);
+    width: calc(100% - 20px);
     padding: 5px 6px;
   }
 

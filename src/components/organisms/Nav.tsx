@@ -73,7 +73,7 @@ export function Nav({
           rel="noreferrer"
           className="nav-capsule-link"
         >
-          {lang === 'pt' ? 'Meus recursos' : 'My resources'}{' '}
+          {lang === 'pt' ? 'Recursos' : 'Resources'}{' '}
           <span aria-hidden="true">↗</span>
         </a>
 
@@ -84,8 +84,7 @@ export function Nav({
           rel="noreferrer"
           className="nav-capsule-link"
         >
-          {lang === 'pt' ? 'Meus apps' : 'My apps'}{' '}
-          <span aria-hidden="true">↗</span>
+          Apps <span aria-hidden="true">↗</span>
         </a>
 
         <a
