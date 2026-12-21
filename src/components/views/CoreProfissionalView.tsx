@@ -96,7 +96,15 @@ export function CoreProfissionalView({ t, u, lang }: CoreProfissionalViewProps) 
                         <span>{isPt ? 'Em breve' : 'Coming soon'}</span>
                       ) : (
                         <>
-                          <span>{isPt ? 'Ver repositório' : 'View repository'}</span>
+                          <span>
+                            {proj.live
+                              ? isPt
+                                ? 'Acessar site'
+                                : 'Visit site'
+                              : isPt
+                                ? 'Ver repositório'
+                                : 'View repository'}
+                          </span>
                           <span className="arrow-shift" aria-hidden="true">{Icon.arrow}</span>
                         </>
                       )}
@@ -125,7 +133,7 @@ export function CoreProfissionalView({ t, u, lang }: CoreProfissionalViewProps) 
                 <a
                   key={proj.id}
                   id={`home-project-${proj.id}`}
-                  href={proj.github}
+                  href={proj.live ?? proj.github}
                   target="_blank"
                   rel="noreferrer"
                   className="trajetoria-dual-card reveal in"

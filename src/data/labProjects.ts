@@ -13,6 +13,27 @@ export interface LabProject {
 
 export const LAB_PROJECTS: LabProject[] = [
   {
+    id: 'lari-recursos',
+    kind: 'pessoais',
+    comingSoon: false,
+    badge: { pt: 'Portal · Recursos & Comunidade', en: 'Portal · Resources & Community' },
+    title: {
+      pt: 'Lari Recursos (Skills, Cupons & Roadmaps)',
+      en: 'Lari Resources (Skills, Coupons & Roadmaps)',
+    },
+    short: {
+      pt: 'Portal centralizando Agent Skills para IA, cupons exclusivos de parceiros (Alura, HostGator), roadmaps de estudo e ferramentas dev.',
+      en: 'Central hub featuring AI Agent Skills, exclusive partner coupons (Alura, HostGator), study roadmaps, and dev tools.',
+    },
+    desc: {
+      pt: 'Site dedicado em larialbu.github.io/lari-recursos/ que reúne em um só lugar minhas Agent Skills open source, cupons exclusivos de parceiros tech, trilhas de estudo, links úteis e materiais para desenvolvedores.',
+      en: 'Dedicated site at larialbu.github.io/lari-recursos/ bringing together my open-source Agent Skills, exclusive tech partner coupons, study tracks, useful links, and developer materials.',
+    },
+    stack: ['Agent Skills', 'Cupons', 'Roadmaps', 'Recursos Tech'],
+    live: 'https://larialbu.github.io/lari-recursos/',
+    github: 'https://github.com/larialbu/lari-recursos',
+  },
+  {
     id: 'lari-skills',
     kind: 'opensource',
     comingSoon: false,
