@@ -73,7 +73,19 @@ export function Nav({
           rel="noreferrer"
           className="nav-capsule-link"
         >
-          {lang === 'pt' ? 'Meus recursos' : 'My resources'}
+          {lang === 'pt' ? 'Meus recursos' : 'My resources'}{' '}
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          id="nav-apps"
+          href="https://larialbu.github.io/lari-apps/"
+          target="_blank"
+          rel="noreferrer"
+          className="nav-capsule-link"
+        >
+          {lang === 'pt' ? 'Meus apps' : 'My apps'}{' '}
+          <span aria-hidden="true">↗</span>
         </a>
 
         <a
