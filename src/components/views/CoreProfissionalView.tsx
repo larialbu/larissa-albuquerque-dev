@@ -5,7 +5,6 @@ import { Experiencia } from '../sections/Experiencia';
 import { Academico } from '../sections/Academico';
 import { HardSkills } from '../sections/HardSkills';
 import { CuponsSection } from '../sections/CuponsSection';
-import { LAB_PROJECTS } from '../../data/labProjects';
 import { Icon } from '../atoms/Icons';
 
 interface CoreProfissionalViewProps {
@@ -61,88 +60,55 @@ export function CoreProfissionalView({ t, u, lang }: CoreProfissionalViewProps) 
             </a>
           </div>
 
-          <div className="trajetoria-dual-grid">
-            {LAB_PROJECTS.map((proj) => {
-              const cardContent = (
-                <>
-                  <div className="trajetoria-dual-head">
-                    <div className="trajetoria-dual-title-group">
-                      <span className="trajetoria-dual-icon" aria-hidden="true">
-                        {proj.kind === 'opensource' ? Icon.github : Icon.sparkles}
-                      </span>
-                      <div className="amb-card-head-text">
-                        <span className="amb-card-brand mono">{proj.badge[lang]}</span>
-                        <h3 className="trajetoria-dual-title">{proj.title[lang]}</h3>
-                      </div>
-                    </div>
-                    <span className="trajetoria-dual-open-icon" aria-hidden="true">
-                      {Icon.external}
-                    </span>
-                  </div>
+          <a
+            id="home-project-lari-recursos"
+            href="https://larialbu.github.io/lari-recursos/"
+            target="_blank"
+            rel="noreferrer"
+            className="trajetoria-dual-card reveal in"
+          >
+            <div className="trajetoria-dual-head">
+              <div className="trajetoria-dual-title-group">
+                <span className="trajetoria-dual-icon" aria-hidden="true">
+                  {Icon.sparkles}
+                </span>
+                <div className="amb-card-head-text">
+                  <span className="amb-card-brand mono">
+                    {isPt ? 'Portal · Meus Recursos' : 'Portal · My Resources'}
+                  </span>
+                  <h3 className="trajetoria-dual-title">
+                    {isPt
+                      ? 'Lari Recursos — Skills, Cupons & Roadmaps'
+                      : 'Lari Resources — Skills, Coupons & Roadmaps'}
+                  </h3>
+                </div>
+              </div>
+              <span className="trajetoria-dual-open-icon" aria-hidden="true">
+                {Icon.external}
+              </span>
+            </div>
 
-                  <p className="trajetoria-dual-desc">{proj.short[lang]}</p>
+            <p className="trajetoria-dual-desc">
+              {isPt
+                ? 'Portal dedicado reunindo minhas Agent Skills open source para IA, framework SDD, cupons exclusivos de parceiros (Alura, HostGator), roadmaps de estudo e ferramentas para devs.'
+                : 'Dedicated hub bringing together my open-source AI Agent Skills, SDD framework, exclusive partner coupons (Alura, HostGator), study roadmaps, and developer tools.'}
+            </p>
 
-                  <div className="tags">
-                    {proj.stack.slice(0, 4).map((stk) => (
-                      <span key={stk} className="tag tag-sm mono">
-                        {stk}
-                      </span>
-                    ))}
-                  </div>
+            <div className="tags">
+              {['Agent Skills', 'SDD', 'Cupons', 'Roadmaps', 'Open Source'].map((stk) => (
+                <span key={stk} className="tag tag-sm mono">
+                  {stk}
+                </span>
+              ))}
+            </div>
 
-                  <div className="trajetoria-dual-footer">
-                    <span className="trajetoria-dual-cta-pill">
-                      {proj.comingSoon ? (
-                        <span>{isPt ? 'Em breve' : 'Coming soon'}</span>
-                      ) : (
-                        <>
-                          <span>
-                            {proj.live
-                              ? isPt
-                                ? 'Acessar site'
-                                : 'Visit site'
-                              : isPt
-                                ? 'Ver repositório'
-                                : 'View repository'}
-                          </span>
-                          <span className="arrow-shift" aria-hidden="true">{Icon.arrow}</span>
-                        </>
-                      )}
-                    </span>
-                  </div>
-                </>
-              );
-
-              if (proj.comingSoon) {
-                return (
-                  <button
-                    type="button"
-                    key={proj.id}
-                    id={`home-project-${proj.id}`}
-                    className="trajetoria-dual-card is-standby reveal in"
-                    disabled
-                    aria-disabled="true"
-                    title={isPt ? 'Em breve' : 'Coming soon'}
-                  >
-                    {cardContent}
-                  </button>
-                );
-              }
-
-              return (
-                <a
-                  key={proj.id}
-                  id={`home-project-${proj.id}`}
-                  href={proj.live ?? proj.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="trajetoria-dual-card reveal in"
-                >
-                  {cardContent}
-                </a>
-              );
-            })}
-          </div>
+            <div className="trajetoria-dual-footer">
+              <span className="trajetoria-dual-cta-pill">
+                <span>{isPt ? 'Acessar meus recursos' : 'Visit my resources'}</span>
+                <span className="arrow-shift" aria-hidden="true">{Icon.arrow}</span>
+              </span>
+            </div>
+          </a>
         </div>
       </section>
 
