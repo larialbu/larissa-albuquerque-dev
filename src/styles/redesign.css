@@ -167,12 +167,14 @@ body {
 .nav-floating-capsule {
   position: fixed;
   top: 16px;
-  right: 20px;
-  left: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
   z-index: 200;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
+  width: min(var(--container), calc(100% - 44px));
   padding: 6px 8px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.96);
@@ -183,7 +185,6 @@ body {
     inset 0 1px 0 #ffffff,
     inset 0 -2px 0 rgba(17, 19, 24, 0.06),
     0 14px 30px -12px rgba(17, 19, 24, 0.2);
-  max-width: calc(100vw - 20px);
   view-transition-name: floating-nav;
   transition: top 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
 }
@@ -220,6 +221,13 @@ body {
 
 .nav-bauhaus-triad {
   padding: 0 4px 0 2px;
+}
+
+.nav-capsule-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline: auto;
 }
 
 .nav-bauhaus-triad span {
@@ -2997,11 +3005,12 @@ button.contact-line:hover {
 
   .nav-floating-capsule {
     top: 12px;
-    right: 10px;
-    left: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     gap: 4px;
+    width: calc(100% - 20px);
     padding: 5px 6px;
-    max-width: calc(100vw - 20px);
   }
 
   .nav-bauhaus-triad {
