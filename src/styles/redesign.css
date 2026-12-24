@@ -1073,7 +1073,36 @@ body {
 }
 
 .section-head {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  text-align: left;
   margin-bottom: 26px;
+}
+
+.section-head.is-reversed {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.section-head.is-reversed .section-sub {
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .section-head,
+  .section-head.is-reversed {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .section-head.is-reversed .section-sub {
+    margin-left: 0;
+  }
 }
 
 .section-title {
@@ -2933,6 +2962,86 @@ button.contact-line:hover {
 .agent-skill-row:hover .agent-skill-arrow {
   color: var(--klein);
   transform: translateX(4px);
+}
+
+.geg-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.geg-cert-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.geg-cert-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink);
+  box-shadow: 0 14px 28px -12px rgba(17, 19, 24, 0.16);
+}
+
+.geg-cert-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.geg-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.geg-modal-cert {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.geg-modal-cert-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.geg-modal-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.geg-modal-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--klein);
+}
+
+.geg-modal-pdf-link svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 820px) {
+  .geg-showcase-grid,
+  .geg-modal-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================================================================

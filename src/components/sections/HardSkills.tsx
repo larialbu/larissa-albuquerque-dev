@@ -446,7 +446,7 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
       {/* 2. O que estou estudando — ABERTO diretamente na página */}
       {showRoadmap && (
         <div className={mode === 'roadmap-only' ? '' : 'roadmap-open-section'}>
-          <div className="section-head reveal in" style={{ marginBottom: 24 }}>
+          <div className="section-head is-reversed reveal in" style={{ marginBottom: 24 }}>
             <div>
               <h2 className="section-title">
                 {isPt ? 'O que estou estudando' : "What I'm Studying"}
@@ -457,6 +457,9 @@ export function HardSkills({ t, lang = 'pt', mode = 'full', embedded = false }: 
                   : 'My study roadmap across applied AI, Context Engineering, Autonomous Agents, RAG, MCP, and Full Stack Architecture.'}
               </p>
             </div>
+            <span className="tag mono">
+              {isPt ? 'Roadmap · IA & Full Stack' : 'Roadmap · AI & Full Stack'}
+            </span>
           </div>
 
           <div className="roadmap-container fade-in">
