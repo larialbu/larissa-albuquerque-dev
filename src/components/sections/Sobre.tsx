@@ -175,7 +175,7 @@ export function Sobre({ t, u }: SobreProps) {
 
             <p className="hero-statement hero-stagger-3">
               Líder <span className="hero-inline-badge badge-sun">GEG Recife</span>,
-              Desenvolvedora de Software Sênior{' '}
+              Desenvolvedora de Software{' '}
               <span className="hero-inline-badge badge-klein">@ BBTS</span> e mestranda em Ciência
               da Computação no{' '}
               <span className="hero-inline-badge badge-coral">CIn/UFPE</span>, construindo sistemas
@@ -346,7 +346,7 @@ export function Sobre({ t, u }: SobreProps) {
               <span className="mono summary-dossier-loc">RECIFE · BR · DEV {devYears} ANOS</span>
               <h2>Larissa Albuquerque</h2>
               <div className="summary-dossier-pills">
-                <span className="chip mint">Dev Sênior @ BBTS</span>
+                <span className="chip mint">Dev @ BBTS</span>
                 <span className="chip peach">Mestrado CIn/UFPE</span>
                 <span className="chip">Google Student Ambassador</span>
               </div>

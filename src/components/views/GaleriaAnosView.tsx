@@ -24,16 +24,16 @@ const YEAR_GALLERY: YearEntry[] = [
   {
     year: '2026',
     title: {
-      pt: 'Sênior, IA Generativa, Docência & Embaixadorias',
-      en: 'Senior Engineer, Generative AI, Teaching & Ambassadorships',
+      pt: 'IA Generativa, Docência & Embaixadorias',
+      en: 'Generative AI, Teaching & Ambassadorships',
     },
     summary: {
-      pt: 'Um ano de consolidação técnica e impacto em múltiplas frentes: atuação como Desenvolvedora Sênior na BBTS construindo soluções com IA Generativa, AI Agents, RAG e MCP; passagem pelo Banco do Brasil (NTT DATA); experiência como docente no SENAC Pernambuco; conquista do Google Student Ambassador e certificação Google AI, além da expansão da RFEC e do Mestrado no CIn/UFPE.',
-      en: 'A milestone year of technical consolidation and community impact: Senior Software Engineer at BBTS building Generative AI, AI Agents, RAG, and MCP solutions; Banco do Brasil (NTT DATA); teaching tech at SENAC Pernambuco; Google Student Ambassador & Google AI Professional Certificate; expanding RFEC and advancing the MSc at CIn/UFPE.',
+      pt: 'Um ano de consolidação técnica e impacto em múltiplas frentes: atuação como Desenvolvedora na BBTS construindo soluções com IA Generativa, AI Agents, RAG e MCP; passagem pelo Banco do Brasil (NTT DATA); experiência como docente no SENAC Pernambuco; conquista do Google Student Ambassador e certificação Google AI, além da expansão da RFEC e do Mestrado no CIn/UFPE.',
+      en: 'A milestone year of technical consolidation and community impact: Software Engineer at BBTS building Generative AI, AI Agents, RAG, and MCP solutions; Banco do Brasil (NTT DATA); teaching tech at SENAC Pernambuco; Google Student Ambassador & Google AI Professional Certificate; expanding RFEC and advancing the MSc at CIn/UFPE.',
     },
     highlights: {
-      pt: ['Dev Sênior @ BBTS', 'Docência SENAC PE', 'Google Student Ambassador', 'RFEC & Tech Woman'],
-      en: ['Senior Dev @ BBTS', 'Teaching at SENAC PE', 'Google Student Ambassador', 'RFEC & Tech Woman'],
+      pt: ['Dev @ BBTS', 'Docência SENAC PE', 'Google Student Ambassador', 'RFEC & Tech Woman'],
+      en: ['Dev @ BBTS', 'Teaching at SENAC PE', 'Google Student Ambassador', 'RFEC & Tech Woman'],
     },
     photos: [
       {
